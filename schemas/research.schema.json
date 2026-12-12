@@ -1,0 +1,879 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "KRI Research Registry Schema",
+  "description": "JSON Schema for research projects, hypotheses, research groups, validation plans, and research activation requirements within Kazene Research Institute.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "registry_id",
+    "institute_id",
+    "version",
+    "registry_type",
+    "status",
+    "metadata",
+    "registry_policy",
+    "status_model",
+    "research_defaults",
+    "project_count",
+    "projects",
+    "research_groups",
+    "research_activation_policy",
+    "resource_governance",
+    "reference_policy",
+    "integrity_rules",
+    "implementation"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "registry_id": {
+      "const": "KRI-RESEARCH-REGISTRY-001"
+    },
+    "institute_id": {
+      "const": "kri-001"
+    },
+    "version": {
+      "$ref": "#/$defs/version"
+    },
+    "registry_type": {
+      "const": "research-project-registry"
+    },
+    "status": {
+      "$ref": "#/$defs/researchStatus"
+    },
+    "metadata": {
+      "type": "object"
+    },
+    "registry_policy": {
+      "type": "object"
+    },
+    "status_model": {
+      "type": "object"
+    },
+    "research_defaults": {
+      "$ref": "#/$defs/researchDefaults"
+    },
+    "project_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "projects": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/researchProject"
+      }
+    },
+    "research_groups": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/researchGroup"
+      }
+    },
+    "research_activation_policy": {
+      "type": "object"
+    },
+    "resource_governance": {
+      "type": "object"
+    },
+    "reference_policy": {
+      "type": "object"
+    },
+    "integrity_rules": {
+      "type": "object"
+    },
+    "implementation": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": true,
+  "$defs": {
+    "nonEmptyString": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "researchId": {
+      "type": "string",
+      "pattern": "^KRI-RES-[0-9]{3,}$"
+    },
+    "hypothesisId": {
+      "type": "string",
+      "pattern": "^KRI-HYP-[0-9]{3,}$"
+    },
+    "domainId": {
+      "type": "string",
+      "pattern": "^RD-[0-9]{3,}$"
+    },
+    "conceptId": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_-]*$",
+      "maxLength": 128
+    },
+    "experimentId": {
+      "type": "string",
+      "pattern": "^KRI-EXP-[0-9]{3,}$"
+    },
+    "evidenceId": {
+      "type": "string",
+      "pattern": "^KRI-EVD-[0-9]{3,}$"
+    },
+    "reasoningId": {
+      "type": "string",
+      "pattern": "^KRI-RSN-[0-9]{3,}$"
+    },
+    "attributionId": {
+      "type": "string",
+      "pattern": "^KRI-ATR-[0-9]{3,}$"
+    },
+    "researchGroupId": {
+      "type": "string",
+      "pattern": "^RG-[0-9]{3,}$"
+    },
+    "humanResearcherId": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+    },
+    "researchStatus": {
+      "type": "string",
+      "enum": [
+        "proposed",
+        "hypothesis",
+        "draft",
+        "experimental",
+        "validated",
+        "refuted",
+        "deprecated",
+        "archived"
+      ]
+    },
+    "operationalStatus": {
+      "type": "string",
+      "enum": [
+        "unassessed",
+        "planned",
+        "active",
+        "paused",
+        "completed",
+        "terminated"
+      ]
+    },
+    "approvalStatus": {
+      "type": "string",
+      "enum": [
+        "pending-human-approval",
+        "approved",
+        "rejected",
+        "revoked"
+      ]
+    },
+    "stringArray": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/nonEmptyString"
+      }
+    },
+    "nonEmptyStringArray": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/nonEmptyString"
+      }
+    },
+    "conceptReferenceArray": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/conceptId"
+      }
+    },
+    "researchReferenceArray": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/researchId"
+      }
+    },
+    "experimentReferenceArray": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/experimentId"
+      }
+    },
+    "evidenceReferenceArray": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/evidenceId"
+      }
+    },
+    "reasoningReferenceArray": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/reasoningId"
+      }
+    },
+    "nullableAttributionReference": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/attributionId"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "nullableResourceBudget": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/resourceBudget"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "resourceBudget": {
+      "title": "Research Resource Budget",
+      "description": "An explicit and finite budget for the applicable research resources.",
+      "type": "object",
+      "minProperties": 1,
+      "properties": {
+        "maximum_human_time_seconds": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "maximum_model_invocations": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "maximum_input_tokens": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "maximum_output_tokens": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "maximum_elapsed_time_seconds": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "maximum_energy_wh": {
+          "type": "number",
+          "minimum": 0
+        },
+        "maximum_financial_cost": {
+          "type": "number",
+          "minimum": 0
+        },
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        },
+        "maximum_coordination_rounds": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "anyOf": [
+        {
+          "required": ["maximum_human_time_seconds"]
+        },
+        {
+          "required": ["maximum_model_invocations"]
+        },
+        {
+          "required": ["maximum_input_tokens"]
+        },
+        {
+          "required": ["maximum_output_tokens"]
+        },
+        {
+          "required": ["maximum_elapsed_time_seconds"]
+        },
+        {
+          "required": ["maximum_energy_wh"]
+        },
+        {
+          "required": ["maximum_financial_cost"]
+        },
+        {
+          "required": ["maximum_coordination_rounds"]
+        }
+      ],
+      "dependentRequired": {
+        "maximum_financial_cost": [
+          "currency"
+        ]
+      },
+      "additionalProperties": true
+    },
+    "researchDefaults": {
+      "type": "object",
+      "required": [
+        "responsible_researcher",
+        "approval_status",
+        "operational_status",
+        "priority",
+        "resource_budget",
+        "activation_authorized",
+        "continuous_operation_required",
+        "external_execution_authorized"
+      ],
+      "properties": {
+        "responsible_researcher": {
+          "$ref": "#/$defs/humanResearcherId"
+        },
+        "approval_status": {
+          "const": "pending-human-approval"
+        },
+        "operational_status": {
+          "enum": [
+            "unassessed",
+            "planned"
+          ]
+        },
+        "priority": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "resource_budget": {
+          "type": "null"
+        },
+        "activation_authorized": {
+          "const": false
+        },
+        "continuous_operation_required": {
+          "const": false
+        },
+        "external_execution_authorized": {
+          "const": false
+        }
+      },
+      "additionalProperties": true
+    },
+    "hypothesis": {
+      "title": "KRI Research Hypothesis",
+      "description": "A persistent research hypothesis associated with a research project.",
+      "type": "object",
+      "required": [
+        "id",
+        "statement",
+        "status"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/hypothesisId"
+        },
+        "statement": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "statement_ja": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "status": {
+          "$ref": "#/$defs/researchStatus"
+        },
+        "conditions": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "limitations": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "evidence_refs": {
+          "$ref": "#/$defs/evidenceReferenceArray"
+        },
+        "experiment_refs": {
+          "$ref": "#/$defs/experimentReferenceArray"
+        }
+      },
+      "additionalProperties": true,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "validated",
+                  "refuted"
+                ]
+              }
+            },
+            "required": ["status"]
+          },
+          "then": {
+            "required": [
+              "evidence_refs",
+              "conditions",
+              "limitations"
+            ],
+            "properties": {
+              "evidence_refs": {
+                "minItems": 1
+              },
+              "conditions": {
+                "minItems": 1
+              },
+              "limitations": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "validationPlan": {
+      "title": "KRI Research Validation Plan",
+      "type": "object",
+      "required": [
+        "methods",
+        "metrics",
+        "success_criteria",
+        "thresholds_defined"
+      ],
+      "properties": {
+        "methods": {
+          "$ref": "#/$defs/nonEmptyStringArray"
+        },
+        "metrics": {
+          "$ref": "#/$defs/nonEmptyStringArray"
+        },
+        "success_criteria": {
+          "$ref": "#/$defs/nonEmptyStringArray"
+        },
+        "thresholds_defined": {
+          "type": "boolean"
+        },
+        "thresholds": {
+          "anyOf": [
+            {
+              "type": "object",
+              "minProperties": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "baseline_ref": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "evaluation_method_version": {
+          "$ref": "#/$defs/version"
+        },
+        "independent_review_required": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": true,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "thresholds_defined": {
+                "const": true
+              }
+            },
+            "required": ["thresholds_defined"]
+          },
+          "then": {
+            "required": ["thresholds"],
+            "properties": {
+              "thresholds": {
+                "type": "object",
+                "minProperties": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "researchProject": {
+      "title": "KRI Research Project",
+      "description": "A research project with explicit objectives, hypotheses, validation plans, boundaries, and termination conditions.",
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "name_ja",
+        "domain_id",
+        "registry_entry_version",
+        "status",
+        "research_type",
+        "primary_concept",
+        "concept_refs",
+        "objective",
+        "objective_ja",
+        "research_questions",
+        "hypotheses",
+        "validation_plan",
+        "expected_outputs",
+        "termination_conditions",
+        "limitations",
+        "experiment_refs",
+        "evidence_refs",
+        "reasoning_refs",
+        "source_refs",
+        "attribution_ref"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/researchId"
+        },
+        "name": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "name_ja": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "domain_id": {
+          "$ref": "#/$defs/domainId"
+        },
+        "registry_entry_version": {
+          "$ref": "#/$defs/version"
+        },
+        "status": {
+          "$ref": "#/$defs/researchStatus"
+        },
+        "research_type": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "primary_concept": {
+          "$ref": "#/$defs/conceptId"
+        },
+        "concept_refs": {
+          "$ref": "#/$defs/conceptReferenceArray",
+          "minItems": 1
+        },
+        "objective": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "objective_ja": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "research_questions": {
+          "$ref": "#/$defs/nonEmptyStringArray"
+        },
+        "hypotheses": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/hypothesis"
+          }
+        },
+        "validation_plan": {
+          "$ref": "#/$defs/validationPlan"
+        },
+        "expected_outputs": {
+          "$ref": "#/$defs/nonEmptyStringArray"
+        },
+        "termination_conditions": {
+          "$ref": "#/$defs/nonEmptyStringArray",
+          "contains": {
+            "const": "human-termination"
+          }
+        },
+        "limitations": {
+          "$ref": "#/$defs/nonEmptyStringArray"
+        },
+        "experiment_refs": {
+          "$ref": "#/$defs/experimentReferenceArray"
+        },
+        "evidence_refs": {
+          "$ref": "#/$defs/evidenceReferenceArray"
+        },
+        "reasoning_refs": {
+          "$ref": "#/$defs/reasoningReferenceArray"
+        },
+        "source_refs": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "attribution_ref": {
+          "$ref": "#/$defs/nullableAttributionReference"
+        },
+        "responsible_researcher": {
+          "$ref": "#/$defs/humanResearcherId"
+        },
+        "operational_status": {
+          "$ref": "#/$defs/operationalStatus"
+        },
+        "approval_status": {
+          "$ref": "#/$defs/approvalStatus"
+        },
+        "priority": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "resource_budget": {
+          "$ref": "#/$defs/nullableResourceBudget"
+        },
+        "activation_authorized": {
+          "type": "boolean"
+        },
+        "continuous_operation_required": {
+          "const": false
+        },
+        "external_execution_authorized": {
+          "type": "boolean"
+        },
+        "validation_conditions": {
+          "$ref": "#/$defs/nonEmptyStringArray"
+        },
+        "approved_by": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/humanResearcherId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "approved_at": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": true,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "validated",
+                  "refuted"
+                ]
+              }
+            },
+            "required": ["status"]
+          },
+          "then": {
+            "required": [
+              "validation_conditions"
+            ],
+            "properties": {
+              "evidence_refs": {
+                "minItems": 1
+              },
+              "limitations": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "operational_status": {
+                "const": "active"
+              }
+            },
+            "required": [
+              "operational_status"
+            ]
+          },
+          "then": {
+            "required": [
+              "approval_status",
+              "responsible_researcher",
+              "resource_budget",
+              "activation_authorized",
+              "approved_by",
+              "approved_at"
+            ],
+            "properties": {
+              "approval_status": {
+                "const": "approved"
+              },
+              "activation_authorized": {
+                "const": true
+              },
+              "resource_budget": {
+                "$ref": "#/$defs/resourceBudget"
+              },
+              "approved_by": {
+                "$ref": "#/$defs/humanResearcherId"
+              },
+              "approved_at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "validation_plan": {
+                "properties": {
+                  "thresholds_defined": {
+                    "const": true
+                  }
+                }
+              },
+              "termination_conditions": {
+                "allOf": [
+                  {
+                    "contains": {
+                      "const": "human-termination"
+                    }
+                  },
+                  {
+                    "contains": {
+                      "const": "resource-budget-exhausted"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "activation_authorized": {
+                "const": true
+              }
+            },
+            "required": [
+              "activation_authorized"
+            ]
+          },
+          "then": {
+            "required": [
+              "approval_status",
+              "responsible_researcher",
+              "resource_budget",
+              "approved_by",
+              "approved_at"
+            ],
+            "properties": {
+              "approval_status": {
+                "const": "approved"
+              },
+              "resource_budget": {
+                "$ref": "#/$defs/resourceBudget"
+              },
+              "approved_by": {
+                "$ref": "#/$defs/humanResearcherId"
+              },
+              "approved_at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "validation_plan": {
+                "properties": {
+                  "thresholds_defined": {
+                    "const": true
+                  }
+                }
+              },
+              "termination_conditions": {
+                "contains": {
+                  "const": "resource-budget-exhausted"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "external_execution_authorized": {
+                "const": true
+              }
+            },
+            "required": [
+              "external_execution_authorized"
+            ]
+          },
+          "then": {
+            "required": [
+              "activation_authorized"
+            ],
+            "properties": {
+              "activation_authorized": {
+                "const": true
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "operational_status": {
+                "enum": [
+                  "completed",
+                  "terminated"
+                ]
+              }
+            },
+            "required": [
+              "operational_status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "activation_authorized": {
+                "const": false
+              },
+              "external_execution_authorized": {
+                "const": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    "researchGroup": {
+      "title": "KRI Research Group",
+      "description": "A logical grouping of research projects within a research domain.",
+      "type": "object",
+      "required": [
+        "id",
+        "domain_id",
+        "name",
+        "name_ja",
+        "project_refs"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/researchGroupId"
+        },
+        "domain_id": {
+          "$ref": "#/$defs/domainId"
+        },
+        "name": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "name_ja": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "project_refs": {
+          "$ref": "#/$defs/researchReferenceArray",
+          "minItems": 1
+        }
+      },
+      "additionalProperties": true
+    }
+  }
+}
