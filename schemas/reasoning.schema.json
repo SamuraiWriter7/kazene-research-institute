@@ -1,0 +1,2274 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "KRI Reasoning Registry Schema",
+  "description": "JSON Schema for documented reasoning summaries, research questions, assumptions, reasoning topology, counterarguments, decisions, lineage, revisions, resource usage, and reasoning reuse within Kazene Research Institute.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "registry_id",
+    "institute_id",
+    "version",
+    "registry_type",
+    "status",
+    "metadata",
+    "registry_policy",
+    "record_types",
+    "status_model",
+    "record_defaults",
+    "record_count",
+    "records",
+    "reasoning_record_model",
+    "reasoning_topology",
+    "reasoning_lineage",
+    "reasoning_reuse_policy",
+    "reasoning_resource_accounting",
+    "negative_reasoning_policy",
+    "revision_policy",
+    "reasoning_boundary_policy",
+    "observable_reasoning_policy",
+    "validation_policy",
+    "reference_policy",
+    "integrity_rules",
+    "implementation"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "registry_id": {
+      "const": "KRI-REASONING-REGISTRY-001"
+    },
+    "institute_id": {
+      "const": "kri-001"
+    },
+    "version": {
+      "$ref": "#/$defs/version"
+    },
+    "registry_type": {
+      "const": "research-reasoning-registry"
+    },
+    "status": {
+      "$ref": "#/$defs/researchStatus"
+    },
+    "metadata": {
+      "type": "object"
+    },
+    "registry_policy": {
+      "type": "object",
+      "properties": {
+        "private_internal_reasoning_collection": {
+          "const": false
+        },
+        "registration_implies_correctness": {
+          "const": false
+        },
+        "registration_implies_validation": {
+          "const": false
+        },
+        "registration_implies_execution_authority": {
+          "const": false
+        },
+        "automatic_reasoning_reuse_allowed": {
+          "const": false
+        }
+      }
+    },
+    "record_types": {
+      "type": "object"
+    },
+    "status_model": {
+      "type": "object"
+    },
+    "record_defaults": {
+      "$ref": "#/$defs/recordDefaults"
+    },
+    "record_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "records": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/reasoningRecord"
+      }
+    },
+    "reasoning_record_model": {
+      "type": "object"
+    },
+    "reasoning_topology": {
+      "type": "object",
+      "properties": {
+        "topology_represents_private_model_computation": {
+          "const": false
+        },
+        "unbounded_traversal_allowed": {
+          "const": false
+        },
+        "automatic_execution_from_graph_allowed": {
+          "const": false
+        }
+      }
+    },
+    "reasoning_lineage": {
+      "type": "object",
+      "properties": {
+        "self_derivation_allowed": {
+          "const": false
+        },
+        "derivation_cycles_allowed": {
+          "const": false
+        },
+        "revision_cycles_allowed": {
+          "const": false
+        }
+      }
+    },
+    "reasoning_reuse_policy": {
+      "type": "object",
+      "properties": {
+        "automatic_reuse_allowed": {
+          "const": false
+        },
+        "reuse_does_not_inherit_validation_automatically": {
+          "const": true
+        }
+      }
+    },
+    "reasoning_resource_accounting": {
+      "type": "object"
+    },
+    "negative_reasoning_policy": {
+      "type": "object"
+    },
+    "revision_policy": {
+      "type": "object"
+    },
+    "reasoning_boundary_policy": {
+      "type": "object"
+    },
+    "observable_reasoning_policy": {
+      "type": "object"
+    },
+    "validation_policy": {
+      "type": "object"
+    },
+    "reference_policy": {
+      "type": "object"
+    },
+    "integrity_rules": {
+      "type": "object"
+    },
+    "implementation": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": true,
+  "$defs": {
+    "nonEmptyString": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "nullableString": {
+      "anyOf": [
+        {"$ref": "#/$defs/nonEmptyString"},
+        {"type": "null"}
+      ]
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "dateTime": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "nullableDateTime": {
+      "anyOf": [
+        {"$ref": "#/$defs/dateTime"},
+        {"type": "null"}
+      ]
+    },
+    "reasoningId": {
+      "type": "string",
+      "pattern": "^KRI-RSN-[0-9]{3,}$"
+    },
+    "researchId": {
+      "type": "string",
+      "pattern": "^KRI-RES-[0-9]{3,}$"
+    },
+    "hypothesisId": {
+      "type": "string",
+      "pattern": "^KRI-HYP-[0-9]{3,}$"
+    },
+    "claimId": {
+      "type": "string",
+      "pattern": "^KRI-CLM-[0-9]{3,}$"
+    },
+    "experimentId": {
+      "type": "string",
+      "pattern": "^KRI-EXP-[0-9]{3,}$"
+    },
+    "evidenceId": {
+      "type": "string",
+      "pattern": "^KRI-EVD-[0-9]{3,}$"
+    },
+    "assessmentId": {
+      "type": "string",
+      "pattern": "^KRI-ASM-[0-9]{3,}$"
+    },
+    "attributionId": {
+      "type": "string",
+      "pattern": "^KRI-ATR-[0-9]{3,}$"
+    },
+    "conceptId": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_-]*$",
+      "maxLength": 128
+    },
+    "contributorId": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+    },
+    "stepId": {
+      "type": "string",
+      "pattern": "^STEP-[0-9]{3,}$"
+    },
+    "researchStatus": {
+      "enum": [
+        "proposed",
+        "hypothesis",
+        "draft",
+        "experimental",
+        "validated",
+        "refuted",
+        "deprecated",
+        "archived"
+      ]
+    },
+    "recordType": {
+      "enum": [
+        "question-analysis",
+        "hypothesis-formation",
+        "conceptual-reasoning",
+        "mathematical-reasoning",
+        "architectural-reasoning",
+        "comparative-reasoning",
+        "counterargument-analysis",
+        "boundary-analysis",
+        "experimental-interpretation",
+        "evidence-assessment",
+        "decision-record",
+        "failure-analysis",
+        "reasoning-revision",
+        "reasoning-reuse"
+      ]
+    },
+    "recordStatus": {
+      "enum": [
+        "draft",
+        "under-review",
+        "approved",
+        "superseded",
+        "withdrawn",
+        "archived"
+      ]
+    },
+    "validationStatus": {
+      "enum": [
+        "unverified",
+        "under-review",
+        "partially-verified",
+        "verified-within-scope",
+        "verification-failed"
+      ]
+    },
+    "conclusionStatus": {
+      "enum": [
+        "not-established",
+        "provisional",
+        "supported",
+        "partially-supported",
+        "inconclusive",
+        "contested",
+        "not-supported",
+        "refuted"
+      ]
+    },
+    "reuseStatus": {
+      "enum": [
+        "not-assessed",
+        "candidate",
+        "conditionally-reusable",
+        "reusable-within-scope",
+        "not-reusable",
+        "deprecated"
+      ]
+    },
+    "approvalStatus": {
+      "enum": [
+        "pending-human-approval",
+        "approved",
+        "rejected",
+        "revoked"
+      ]
+    },
+    "stringArray": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/nonEmptyString"
+      }
+    },
+    "nonEmptyStringArray": {
+      "$ref": "#/$defs/stringArray",
+      "minItems": 1
+    },
+    "conceptReferenceArray": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/conceptId"
+      }
+    },
+    "researchReferenceArray": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/researchId"
+      }
+    },
+    "hypothesisReferenceArray": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/hypothesisId"
+      }
+    },
+    "claimReferenceArray": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/claimId"
+      }
+    },
+    "experimentReferenceArray": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/experimentId"
+      }
+    },
+    "evidenceReferenceArray": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/evidenceId"
+      }
+    },
+    "assessmentReferenceArray": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/assessmentId"
+      }
+    },
+    "reasoningReferenceArray": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/reasoningId"
+      }
+    },
+    "stepReferenceArray": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/stepId"
+      }
+    },
+    "contributorReferenceArray": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/contributorId"
+      }
+    },
+    "nullableAttributionReference": {
+      "anyOf": [
+        {"$ref": "#/$defs/attributionId"},
+        {"type": "null"}
+      ]
+    },
+    "nullableConfidence": {
+      "anyOf": [
+        {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        {"type": "null"}
+      ]
+    },
+    "recordDefaults": {
+      "type": "object",
+      "required": [
+        "record_status",
+        "validation_status",
+        "conclusion_status",
+        "reuse_status",
+        "approval_status",
+        "responsible_researcher",
+        "confidence",
+        "resource_usage",
+        "experiment_refs",
+        "evidence_refs",
+        "assessment_refs",
+        "parent_reasoning_refs",
+        "derived_from",
+        "attribution_ref",
+        "approved_by",
+        "approved_at"
+      ],
+      "properties": {
+        "record_status": {"const": "draft"},
+        "validation_status": {"const": "unverified"},
+        "conclusion_status": {"const": "not-established"},
+        "reuse_status": {"const": "not-assessed"},
+        "approval_status": {"const": "pending-human-approval"},
+        "responsible_researcher": {
+          "$ref": "#/$defs/contributorId"
+        },
+        "confidence": {"type": "null"},
+        "resource_usage": {"type": "null"},
+        "experiment_refs": {"const": []},
+        "evidence_refs": {"const": []},
+        "assessment_refs": {"const": []},
+        "parent_reasoning_refs": {"const": []},
+        "derived_from": {"const": []},
+        "attribution_ref": {"type": "null"},
+        "approved_by": {"type": "null"},
+        "approved_at": {"type": "null"}
+      },
+      "additionalProperties": true
+    },
+    "question": {
+      "title": "Originating Research Question",
+      "type": "object",
+      "required": [
+        "text",
+        "origin_type",
+        "research_purpose"
+      ],
+      "properties": {
+        "text": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "origin_type": {
+          "enum": [
+            "human-question",
+            "ai-proposed-question",
+            "research-derived-question",
+            "experiment-derived-question",
+            "evidence-derived-question",
+            "external-research-question"
+          ]
+        },
+        "research_purpose": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "question_id": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "question_ref": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "originator_ref": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "parent_question_ref": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "context": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "constraints": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "qrs_assessment_ref": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "adoption_status": {
+          "enum": [
+            "not-assessed",
+            "proposed",
+            "adopted",
+            "rejected",
+            "deferred"
+          ]
+        },
+        "adopted_by": {
+          "$ref": "#/$defs/contributorId"
+        },
+        "adopted_at": {
+          "$ref": "#/$defs/dateTime"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "origin_type": {"const": "ai-proposed-question"},
+              "adoption_status": {"const": "adopted"}
+            },
+            "required": ["origin_type", "adoption_status"]
+          },
+          "then": {
+            "required": ["adopted_by", "adopted_at"]
+          }
+        }
+      ],
+      "additionalProperties": true
+    },
+    "assumption": {
+      "type": "object",
+      "required": [
+        "id",
+        "statement",
+        "assumption_status"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "statement": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "assumption_status": {
+          "enum": [
+            "unverified",
+            "explicitly-assumed",
+            "supported",
+            "contested",
+            "invalidated"
+          ]
+        },
+        "source_refs": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "evidence_refs": {
+          "$ref": "#/$defs/evidenceReferenceArray"
+        },
+        "applicable_scope": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "limitations": {
+          "$ref": "#/$defs/stringArray"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "assumption_status": {
+                "enum": ["supported", "invalidated"]
+              }
+            }
+          },
+          "then": {
+            "anyOf": [
+              {
+                "required": ["source_refs"],
+                "properties": {
+                  "source_refs": {"minItems": 1}
+                }
+              },
+              {
+                "required": ["evidence_refs"],
+                "properties": {
+                  "evidence_refs": {"minItems": 1}
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "additionalProperties": true
+    },
+    "reasoningStep": {
+      "title": "Documented Reasoning Step",
+      "description": "A reviewable research step, not a private model execution trace.",
+      "type": "object",
+      "required": [
+        "id",
+        "step_type",
+        "summary",
+        "epistemic_status"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/stepId"
+        },
+        "step_type": {
+          "enum": [
+            "question-definition",
+            "problem-decomposition",
+            "assumption-definition",
+            "information-retrieval",
+            "hypothesis-formation",
+            "deductive-inference",
+            "inductive-inference",
+            "abductive-inference",
+            "analogical-inference",
+            "mathematical-derivation",
+            "comparison",
+            "counterargument",
+            "boundary-check",
+            "evidence-review",
+            "decision",
+            "revision",
+            "conclusion"
+          ]
+        },
+        "summary": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "epistemic_status": {
+          "enum": [
+            "observed",
+            "documented",
+            "inferred",
+            "assumed",
+            "hypothetical",
+            "contested",
+            "unknown"
+          ]
+        },
+        "input_refs": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "output_refs": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "assumption_refs": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "claim_refs": {
+          "$ref": "#/$defs/claimReferenceArray"
+        },
+        "evidence_refs": {
+          "$ref": "#/$defs/evidenceReferenceArray"
+        },
+        "contributor_refs": {
+          "$ref": "#/$defs/contributorReferenceArray"
+        },
+        "limitations": {
+          "$ref": "#/$defs/stringArray"
+        }
+      },
+      "additionalProperties": true
+    },
+    "reasoningEdge": {
+      "type": "object",
+      "required": [
+        "source",
+        "target",
+        "relationship"
+      ],
+      "properties": {
+        "source": {
+          "$ref": "#/$defs/stepId"
+        },
+        "target": {
+          "$ref": "#/$defs/stepId"
+        },
+        "relationship": {
+          "enum": [
+            "precedes",
+            "branches_to",
+            "depends_on",
+            "supports",
+            "challenges",
+            "revises",
+            "constrains",
+            "converges_to"
+          ]
+        },
+        "rationale": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "conditions": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "evidence_refs": {
+          "$ref": "#/$defs/evidenceReferenceArray"
+        }
+      },
+      "additionalProperties": true
+    },
+    "counterargument": {
+      "type": "object",
+      "required": [
+        "id",
+        "target_ref",
+        "statement",
+        "status"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "target_ref": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "statement": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "status": {
+          "enum": [
+            "open",
+            "addressed",
+            "partially-addressed",
+            "accepted",
+            "rejected",
+            "unresolved"
+          ]
+        },
+        "alternative_explanation": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "evidence_refs": {
+          "$ref": "#/$defs/evidenceReferenceArray"
+        },
+        "response_summary": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "remaining_uncertainty": {
+          "$ref": "#/$defs/stringArray"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "addressed",
+                  "partially-addressed",
+                  "accepted",
+                  "rejected"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": ["response_summary"]
+          }
+        }
+      ],
+      "additionalProperties": true
+    },
+    "alternativePath": {
+      "type": "object",
+      "required": [
+        "id",
+        "description",
+        "status",
+        "rationale"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "description": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "status": {
+          "enum": [
+            "considered",
+            "selected",
+            "deferred",
+            "rejected",
+            "abandoned"
+          ]
+        },
+        "rationale": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "step_refs": {
+          "$ref": "#/$defs/stepReferenceArray"
+        },
+        "expected_benefits": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "observed_limitations": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "estimated_resource_cost": {
+          "anyOf": [
+            {"$ref": "#/$defs/resourceMeasurement"},
+            {"type": "null"}
+          ]
+        },
+        "reconsideration_conditions": {
+          "$ref": "#/$defs/stringArray"
+        }
+      },
+      "additionalProperties": true
+    },
+    "decision": {
+      "type": "object",
+      "required": [
+        "id",
+        "decision",
+        "decision_status",
+        "rationale",
+        "proposed_by"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "decision": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "decision_status": {
+          "enum": [
+            "proposed",
+            "accepted",
+            "revised",
+            "deferred",
+            "rejected",
+            "terminated"
+          ]
+        },
+        "rationale": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "proposed_by": {
+          "$ref": "#/$defs/contributorId"
+        },
+        "alternatives": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "supporting_refs": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "approved_by": {
+          "$ref": "#/$defs/contributorId"
+        },
+        "approved_at": {
+          "$ref": "#/$defs/dateTime"
+        },
+        "reconsideration_conditions": {
+          "$ref": "#/$defs/stringArray"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "decision_status": {
+                "enum": ["accepted", "terminated"]
+              }
+            }
+          },
+          "then": {
+            "required": ["approved_by", "approved_at"]
+          }
+        }
+      ],
+      "additionalProperties": true
+    },
+    "conclusion": {
+      "type": "object",
+      "required": [
+        "summary",
+        "applicable_scope",
+        "limitations"
+      ],
+      "properties": {
+        "summary": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "applicable_scope": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "limitations": {
+          "$ref": "#/$defs/nonEmptyStringArray"
+        },
+        "claim_refs": {
+          "$ref": "#/$defs/claimReferenceArray"
+        },
+        "evidence_refs": {
+          "$ref": "#/$defs/evidenceReferenceArray"
+        },
+        "assessment_refs": {
+          "$ref": "#/$defs/assessmentReferenceArray"
+        },
+        "conditions": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "counterevidence_refs": {
+          "$ref": "#/$defs/evidenceReferenceArray"
+        },
+        "basis_type": {
+          "enum": [
+            "empirical",
+            "mathematical",
+            "logical",
+            "conceptual",
+            "structural-validation",
+            "mixed"
+          ]
+        },
+        "documented_basis_refs": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "confidence": {
+          "$ref": "#/$defs/nullableConfidence"
+        },
+        "confidence_method": {
+          "$ref": "#/$defs/nullableString"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "confidence": {"type": "number"}
+            },
+            "required": ["confidence"]
+          },
+          "then": {
+            "required": ["confidence_method"],
+            "properties": {
+              "confidence_method": {
+                "$ref": "#/$defs/nonEmptyString"
+              }
+            }
+          }
+        }
+      ],
+      "additionalProperties": true
+    },
+    "contributor": {
+      "type": "object",
+      "required": [
+        "contributor_ref",
+        "contributor_type",
+        "contribution_roles"
+      ],
+      "properties": {
+        "contributor_ref": {
+          "$ref": "#/$defs/contributorId"
+        },
+        "contributor_type": {
+          "enum": ["human", "ai-agent"]
+        },
+        "contribution_roles": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "question-origin",
+              "research-direction",
+              "hypothesis-proposal",
+              "structural-design",
+              "information-retrieval",
+              "reasoning-assistance",
+              "counterargument",
+              "review",
+              "validation-assistance",
+              "documentation",
+              "final-approval"
+            ]
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "contributor_type": {"const": "ai-agent"}
+            }
+          },
+          "then": {
+            "properties": {
+              "contribution_roles": {
+                "not": {
+                  "contains": {"const": "final-approval"}
+                }
+              }
+            }
+          }
+        }
+      ],
+      "additionalProperties": true
+    },
+    "provenance": {
+      "type": "object",
+      "required": [
+        "origin_type",
+        "source_refs",
+        "recorded_by",
+        "recording_method"
+      ],
+      "properties": {
+        "origin_type": {
+          "enum": [
+            "human-research-note",
+            "human-ai-dialogue",
+            "research-document",
+            "experiment-record",
+            "evidence-assessment",
+            "architectural-decision",
+            "derived-reasoning-record"
+          ]
+        },
+        "source_refs": {
+          "$ref": "#/$defs/nonEmptyStringArray"
+        },
+        "recorded_by": {
+          "$ref": "#/$defs/contributorId"
+        },
+        "recording_method": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "model_identifiers": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "model_versions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/nullableString"
+          }
+        },
+        "conversation_ref": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "repository_revision": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "content_hash": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "hash_algorithm": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "original_record_ref": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "transformation_history": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/nonEmptyString"
+          }
+        },
+        "source_access_conditions": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "source_access_status": {
+          "enum": [
+            "available",
+            "restricted",
+            "unavailable",
+            "unverified"
+          ]
+        },
+        "source_access_limitation": {
+          "$ref": "#/$defs/nonEmptyString"
+        }
+      },
+      "dependentRequired": {
+        "content_hash": ["hash_algorithm"]
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "source_access_status": {
+                "enum": ["restricted", "unavailable"]
+              }
+            },
+            "required": ["source_access_status"]
+          },
+          "then": {
+            "required": ["source_access_limitation"]
+          }
+        }
+      ],
+      "additionalProperties": true
+    },
+    "validationRecord": {
+      "type": "object",
+      "required": [
+        "method",
+        "scope",
+        "conditions",
+        "reviewed_by",
+        "reviewed_at",
+        "result",
+        "documented_basis_refs",
+        "limitations"
+      ],
+      "properties": {
+        "method": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "scope": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "conditions": {
+          "$ref": "#/$defs/nonEmptyStringArray"
+        },
+        "reviewed_by": {
+          "$ref": "#/$defs/contributorId"
+        },
+        "reviewed_at": {
+          "$ref": "#/$defs/dateTime"
+        },
+        "result": {
+          "enum": [
+            "partially-verified",
+            "verified-within-scope",
+            "verification-failed"
+          ]
+        },
+        "documented_basis_refs": {
+          "$ref": "#/$defs/nonEmptyStringArray"
+        },
+        "limitations": {
+          "$ref": "#/$defs/nonEmptyStringArray"
+        },
+        "independent_review_confirmed": {
+          "type": "boolean"
+        },
+        "remaining_uncertainty": {
+          "$ref": "#/$defs/stringArray"
+        }
+      },
+      "additionalProperties": true
+    },
+    "reuseCheck": {
+      "type": "object",
+      "required": [
+        "check_id",
+        "result",
+        "rationale"
+      ],
+      "properties": {
+        "check_id": {
+          "enum": [
+            "RU-01",
+            "RU-02",
+            "RU-03",
+            "RU-04",
+            "RU-05",
+            "RU-06",
+            "RU-07",
+            "RU-08"
+          ]
+        },
+        "result": {
+          "enum": [
+            "pass",
+            "fail",
+            "conditional",
+            "not-assessed",
+            "not-applicable"
+          ]
+        },
+        "rationale": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "supporting_refs": {
+          "$ref": "#/$defs/stringArray"
+        }
+      },
+      "additionalProperties": true
+    },
+    "reuseConditions": {
+      "title": "Reasoning Reuse Conditions",
+      "type": "object",
+      "required": [
+        "applicable_scope",
+        "required_assumptions",
+        "checks",
+        "assessment_result",
+        "limitations",
+        "assessed_by",
+        "assessed_at"
+      ],
+      "properties": {
+        "applicable_scope": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "required_assumptions": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "checks": {
+          "type": "array",
+          "minItems": 8,
+          "maxItems": 8,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/reuseCheck"
+          },
+          "allOf": [
+            {"contains": {"properties": {"check_id": {"const": "RU-01"}}, "required": ["check_id"]}},
+            {"contains": {"properties": {"check_id": {"const": "RU-02"}}, "required": ["check_id"]}},
+            {"contains": {"properties": {"check_id": {"const": "RU-03"}}, "required": ["check_id"]}},
+            {"contains": {"properties": {"check_id": {"const": "RU-04"}}, "required": ["check_id"]}},
+            {"contains": {"properties": {"check_id": {"const": "RU-05"}}, "required": ["check_id"]}},
+            {"contains": {"properties": {"check_id": {"const": "RU-06"}}, "required": ["check_id"]}},
+            {"contains": {"properties": {"check_id": {"const": "RU-07"}}, "required": ["check_id"]}},
+            {"contains": {"properties": {"check_id": {"const": "RU-08"}}, "required": ["check_id"]}}
+          ]
+        },
+        "assessment_result": {
+          "enum": [
+            "reuse",
+            "adapt",
+            "revalidate",
+            "reject",
+            "defer"
+          ]
+        },
+        "reuse_purpose": {
+          "enum": [
+            "valid-guidance",
+            "negative-knowledge",
+            "comparative-research",
+            "historical-reference"
+          ]
+        },
+        "limitations": {
+          "$ref": "#/$defs/nonEmptyStringArray"
+        },
+        "assessed_by": {
+          "$ref": "#/$defs/contributorId"
+        },
+        "assessed_at": {
+          "$ref": "#/$defs/dateTime"
+        },
+        "additional_validation_required": {
+          "type": "boolean"
+        },
+        "operational_reuse_authorized": {
+          "type": "boolean"
+        },
+        "approved_by": {
+          "$ref": "#/$defs/contributorId"
+        },
+        "approved_at": {
+          "$ref": "#/$defs/dateTime"
+        },
+        "authorization_ref": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "expires_at": {
+          "$ref": "#/$defs/dateTime"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "assessment_result": {"const": "reuse"}
+            }
+          },
+          "then": {
+            "properties": {
+              "checks": {
+                "items": {
+                  "properties": {
+                    "result": {
+                      "enum": ["pass", "not-applicable"]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "operational_reuse_authorized": {"const": true}
+            },
+            "required": ["operational_reuse_authorized"]
+          },
+          "then": {
+            "required": [
+              "approved_by",
+              "approved_at",
+              "authorization_ref",
+              "expires_at",
+              "reuse_purpose"
+            ],
+            "properties": {
+              "assessment_result": {"const": "reuse"}
+            }
+          }
+        }
+      ],
+      "additionalProperties": true
+    },
+    "resourceMeasurement": {
+      "type": "object",
+      "required": [
+        "value",
+        "measurement_type"
+      ],
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {"type": "null"}
+          ]
+        },
+        "unit": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "measurement_type": {
+          "enum": [
+            "directly-measured",
+            "provider-reported",
+            "derived",
+            "estimated",
+            "simulated",
+            "unavailable"
+          ]
+        },
+        "measurement_method": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "source_ref": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "unavailable_reason": {
+          "$ref": "#/$defs/nonEmptyString"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "measurement_type": {"const": "unavailable"}
+            }
+          },
+          "then": {
+            "required": ["unavailable_reason"],
+            "properties": {
+              "value": {"type": "null"}
+            }
+          },
+          "else": {
+            "required": [
+              "unit",
+              "measurement_method",
+              "source_ref"
+            ],
+            "properties": {
+              "value": {"type": "number"},
+              "source_ref": {
+                "$ref": "#/$defs/nonEmptyString"
+              }
+            }
+          }
+        }
+      ],
+      "additionalProperties": true
+    },
+    "resourceCount": {
+      "$ref": "#/$defs/resourceMeasurement",
+      "properties": {
+        "value": {
+          "type": ["integer", "null"]
+        }
+      }
+    },
+    "resourceUsage": {
+      "type": "object",
+      "minProperties": 1,
+      "properties": {
+        "resource_event_refs": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "accounting_receipt_refs": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "model_invocations": {
+          "$ref": "#/$defs/resourceCount"
+        },
+        "input_tokens": {
+          "$ref": "#/$defs/resourceCount"
+        },
+        "output_tokens": {
+          "$ref": "#/$defs/resourceCount"
+        },
+        "elapsed_time_seconds": {
+          "$ref": "#/$defs/resourceMeasurement"
+        },
+        "human_time_seconds": {
+          "$ref": "#/$defs/resourceMeasurement"
+        },
+        "estimated_energy_wh": {
+          "$ref": "#/$defs/resourceMeasurement",
+          "properties": {
+            "measurement_type": {
+              "enum": ["estimated", "unavailable"]
+            }
+          }
+        },
+        "measured_energy_wh": {
+          "$ref": "#/$defs/resourceMeasurement",
+          "properties": {
+            "measurement_type": {
+              "enum": [
+                "directly-measured",
+                "provider-reported",
+                "unavailable"
+              ]
+            }
+          }
+        },
+        "financial_cost": {
+          "$ref": "#/$defs/resourceMeasurement"
+        },
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        },
+        "measurement_method": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "accounting_profile_version": {
+          "$ref": "#/$defs/version"
+        }
+      },
+      "dependentRequired": {
+        "financial_cost": ["currency"]
+      },
+      "additionalProperties": true
+    },
+    "resourceSavings": {
+      "type": "object",
+      "required": [
+        "baseline_resource_usage",
+        "actual_resource_usage",
+        "reuse_validation_cost",
+        "adaptation_cost",
+        "net_resource_savings",
+        "comparison_conditions",
+        "unit",
+        "measurement_method"
+      ],
+      "properties": {
+        "baseline_resource_usage": {
+          "type": "number",
+          "minimum": 0
+        },
+        "actual_resource_usage": {
+          "type": "number",
+          "minimum": 0
+        },
+        "reuse_validation_cost": {
+          "type": "number",
+          "minimum": 0
+        },
+        "adaptation_cost": {
+          "type": "number",
+          "minimum": 0
+        },
+        "net_resource_savings": {
+          "type": "number"
+        },
+        "comparison_conditions": {
+          "$ref": "#/$defs/nonEmptyStringArray"
+        },
+        "unit": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "measurement_method": {
+          "$ref": "#/$defs/nonEmptyString"
+        }
+      },
+      "additionalProperties": true
+    },
+    "failureRecord": {
+      "type": "object",
+      "required": [
+        "failed_step_refs",
+        "failure_category",
+        "observed_problem",
+        "confirmed_causes",
+        "suspected_causes",
+        "remaining_uncertainty",
+        "corrective_action",
+        "lessons_learned",
+        "reconsideration_conditions"
+      ],
+      "properties": {
+        "failed_step_refs": {
+          "$ref": "#/$defs/stepReferenceArray"
+        },
+        "failure_category": {
+          "enum": [
+            "question-definition-error",
+            "invalid-assumption",
+            "insufficient-evidence",
+            "incorrect-inference",
+            "logical-contradiction",
+            "scope-violation",
+            "authority-boundary-violation",
+            "resource-exhaustion",
+            "unsupported-generalization",
+            "obsolete-source",
+            "semantic-inconsistency"
+          ]
+        },
+        "observed_problem": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "confirmed_causes": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "suspected_causes": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "remaining_uncertainty": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "corrective_action": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "lessons_learned": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "reconsideration_conditions": {
+          "$ref": "#/$defs/stringArray"
+        }
+      },
+      "additionalProperties": true
+    },
+    "revisionRecord": {
+      "type": "object",
+      "required": [
+        "previous_version",
+        "new_version",
+        "revision_date",
+        "revision_reason",
+        "changed_sections",
+        "affected_claim_refs",
+        "affected_reasoning_refs",
+        "review_status"
+      ],
+      "properties": {
+        "previous_version": {
+          "$ref": "#/$defs/version"
+        },
+        "new_version": {
+          "$ref": "#/$defs/version"
+        },
+        "revision_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "revision_reason": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "changed_sections": {
+          "$ref": "#/$defs/nonEmptyStringArray"
+        },
+        "affected_claim_refs": {
+          "$ref": "#/$defs/claimReferenceArray"
+        },
+        "affected_reasoning_refs": {
+          "$ref": "#/$defs/reasoningReferenceArray"
+        },
+        "review_status": {
+          "enum": [
+            "draft",
+            "under-review",
+            "human-approved",
+            "rejected"
+          ]
+        },
+        "approved_by": {
+          "$ref": "#/$defs/contributorId"
+        },
+        "approved_at": {
+          "$ref": "#/$defs/dateTime"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "review_status": {"const": "human-approved"}
+            }
+          },
+          "then": {
+            "required": ["approved_by", "approved_at"]
+          }
+        }
+      ],
+      "additionalProperties": true
+    },
+    "reasoningRecord": {
+      "title": "KRI Reasoning Record",
+      "description": "A documented and reviewable research reasoning asset.",
+      "type": "object",
+      "required": [
+        "id",
+        "record_version",
+        "title",
+        "record_type",
+        "record_status",
+        "validation_status",
+        "conclusion_status",
+        "reuse_status",
+        "research_refs",
+        "concept_refs",
+        "question",
+        "assumptions",
+        "reasoning_summary",
+        "reasoning_steps",
+        "counterarguments",
+        "conclusion",
+        "limitations",
+        "remaining_uncertainty",
+        "contributors",
+        "provenance",
+        "recorded_at"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/reasoningId"
+        },
+        "record_version": {
+          "$ref": "#/$defs/version"
+        },
+        "title": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "title_ja": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "record_type": {
+          "$ref": "#/$defs/recordType"
+        },
+        "record_status": {
+          "$ref": "#/$defs/recordStatus"
+        },
+        "validation_status": {
+          "$ref": "#/$defs/validationStatus"
+        },
+        "conclusion_status": {
+          "$ref": "#/$defs/conclusionStatus"
+        },
+        "reuse_status": {
+          "$ref": "#/$defs/reuseStatus"
+        },
+        "approval_status": {
+          "$ref": "#/$defs/approvalStatus"
+        },
+        "responsible_researcher": {
+          "$ref": "#/$defs/contributorId"
+        },
+        "research_refs": {
+          "$ref": "#/$defs/researchReferenceArray",
+          "minItems": 1
+        },
+        "concept_refs": {
+          "$ref": "#/$defs/conceptReferenceArray",
+          "minItems": 1
+        },
+        "hypothesis_refs": {
+          "$ref": "#/$defs/hypothesisReferenceArray"
+        },
+        "claim_refs": {
+          "$ref": "#/$defs/claimReferenceArray"
+        },
+        "experiment_refs": {
+          "$ref": "#/$defs/experimentReferenceArray"
+        },
+        "evidence_refs": {
+          "$ref": "#/$defs/evidenceReferenceArray"
+        },
+        "assessment_refs": {
+          "$ref": "#/$defs/assessmentReferenceArray"
+        },
+        "question": {
+          "$ref": "#/$defs/question"
+        },
+        "assumptions": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/assumption"
+          }
+        },
+        "reasoning_summary": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "reasoning_steps": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/reasoningStep"
+          }
+        },
+        "reasoning_edges": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/reasoningEdge"
+          }
+        },
+        "topology_type": {
+          "enum": [
+            "linear",
+            "hierarchical",
+            "branching",
+            "convergent",
+            "cyclic",
+            "distributed",
+            "hybrid"
+          ]
+        },
+        "entry_points": {
+          "$ref": "#/$defs/stepReferenceArray"
+        },
+        "exit_points": {
+          "$ref": "#/$defs/stepReferenceArray"
+        },
+        "counterarguments": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/counterargument"
+          }
+        },
+        "alternative_paths": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/alternativePath"
+          }
+        },
+        "decisions": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/decision"
+          }
+        },
+        "conclusion": {
+          "$ref": "#/$defs/conclusion"
+        },
+        "limitations": {
+          "$ref": "#/$defs/nonEmptyStringArray"
+        },
+        "remaining_uncertainty": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "boundary_conditions": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "contributors": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/contributor"
+          }
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        },
+        "validation_record": {
+          "$ref": "#/$defs/validationRecord"
+        },
+        "reuse_conditions": {
+          "$ref": "#/$defs/reuseConditions"
+        },
+        "confidence": {
+          "$ref": "#/$defs/nullableConfidence"
+        },
+        "confidence_method": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "resource_usage": {
+          "anyOf": [
+            {"$ref": "#/$defs/resourceUsage"},
+            {"type": "null"}
+          ]
+        },
+        "resource_savings": {
+          "$ref": "#/$defs/resourceSavings"
+        },
+        "failure_record": {
+          "$ref": "#/$defs/failureRecord"
+        },
+        "parent_reasoning_refs": {
+          "$ref": "#/$defs/reasoningReferenceArray"
+        },
+        "derived_from": {
+          "$ref": "#/$defs/reasoningReferenceArray"
+        },
+        "supersedes": {
+          "$ref": "#/$defs/reasoningId"
+        },
+        "revision_history": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/revisionRecord"
+          }
+        },
+        "attribution_ref": {
+          "$ref": "#/$defs/nullableAttributionReference"
+        },
+        "approved_by": {
+          "anyOf": [
+            {"$ref": "#/$defs/contributorId"},
+            {"type": "null"}
+          ]
+        },
+        "approved_at": {
+          "$ref": "#/$defs/nullableDateTime"
+        },
+        "withdrawal_reason": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "recorded_at": {
+          "$ref": "#/$defs/dateTime"
+        },
+        "private_internal_reasoning": false,
+        "private_internal_reasoning_trace": false,
+        "hidden_chain_of_thought": false
+      },
+      "additionalProperties": true,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "record_status": {"const": "approved"}
+            }
+          },
+          "then": {
+            "required": [
+              "approval_status",
+              "approved_by",
+              "approved_at",
+              "responsible_researcher"
+            ],
+            "properties": {
+              "approval_status": {"const": "approved"},
+              "approved_by": {
+                "$ref": "#/$defs/contributorId"
+              },
+              "approved_at": {
+                "$ref": "#/$defs/dateTime"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "record_status": {"const": "approved"},
+              "question": {
+                "properties": {
+                  "origin_type": {"const": "ai-proposed-question"}
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "question": {
+                "required": [
+                  "adoption_status",
+                  "adopted_by",
+                  "adopted_at"
+                ],
+                "properties": {
+                  "adoption_status": {"const": "adopted"}
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "validation_status": {
+                "enum": [
+                  "partially-verified",
+                  "verified-within-scope",
+                  "verification-failed"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": ["validation_record"]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "validation_status": {
+                "const": "verified-within-scope"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "validation_record": {
+                "properties": {
+                  "result": {"const": "verified-within-scope"}
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "validation_status": {
+                "const": "partially-verified"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "validation_record": {
+                "properties": {
+                  "result": {"const": "partially-verified"}
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "validation_status": {
+                "const": "verification-failed"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "validation_record": {
+                "properties": {
+                  "result": {"const": "verification-failed"}
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "conclusion_status": {
+                "enum": [
+                  "supported",
+                  "partially-supported",
+                  "not-supported",
+                  "refuted"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "conclusion": {
+                "required": [
+                  "basis_type",
+                  "conditions",
+                  "documented_basis_refs"
+                ],
+                "properties": {
+                  "conditions": {"minItems": 1},
+                  "documented_basis_refs": {"minItems": 1}
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "conclusion_status": {
+                "enum": [
+                  "supported",
+                  "partially-supported",
+                  "not-supported",
+                  "refuted"
+                ]
+              },
+              "conclusion": {
+                "properties": {
+                  "basis_type": {
+                    "enum": ["empirical", "mixed"]
+                  }
+                },
+                "required": ["basis_type"]
+              }
+            }
+          },
+          "then": {
+            "anyOf": [
+              {
+                "required": ["evidence_refs"],
+                "properties": {
+                  "evidence_refs": {"minItems": 1}
+                }
+              },
+              {
+                "properties": {
+                  "conclusion": {
+                    "required": ["evidence_refs"],
+                    "properties": {
+                      "evidence_refs": {"minItems": 1}
+                    }
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "conclusion": {
+                    "required": ["counterevidence_refs"],
+                    "properties": {
+                      "counterevidence_refs": {"minItems": 1}
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "reuse_status": {
+                "enum": [
+                  "conditionally-reusable",
+                  "reusable-within-scope"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": ["reuse_conditions"],
+            "properties": {
+              "reuse_conditions": {
+                "required": ["reuse_purpose"],
+                "properties": {
+                  "assessment_result": {
+                    "enum": ["reuse", "adapt", "revalidate"]
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "reuse_status": {"const": "reusable-within-scope"}
+            }
+          },
+          "then": {
+            "properties": {
+              "reuse_conditions": {
+                "properties": {
+                  "assessment_result": {"const": "reuse"}
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "record_status": {"const": "withdrawn"}
+            }
+          },
+          "then": {
+            "required": ["withdrawal_reason"],
+            "properties": {
+              "reuse_status": {
+                "enum": ["not-reusable", "deprecated"]
+              },
+              "reuse_conditions": {
+                "properties": {
+                  "operational_reuse_authorized": {"const": false}
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "record_status": {
+                "enum": ["superseded", "archived"]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "reuse_conditions": {
+                "properties": {
+                  "operational_reuse_authorized": {"const": false}
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "conclusion_status": {"const": "refuted"},
+              "reuse_status": {
+                "enum": [
+                  "conditionally-reusable",
+                  "reusable-within-scope"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "reuse_conditions": {
+                "properties": {
+                  "reuse_purpose": {
+                    "enum": [
+                      "negative-knowledge",
+                      "comparative-research",
+                      "historical-reference"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "record_type": {"const": "failure-analysis"}
+            }
+          },
+          "then": {
+            "required": ["failure_record"]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "record_type": {"const": "decision-record"}
+            }
+          },
+          "then": {
+            "required": ["decisions"],
+            "properties": {
+              "decisions": {"minItems": 1}
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "record_type": {"const": "reasoning-revision"}
+            }
+          },
+          "then": {
+            "required": ["revision_history"],
+            "properties": {
+              "revision_history": {"minItems": 1}
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "record_type": {"const": "reasoning-reuse"}
+            }
+          },
+          "then": {
+            "required": ["reuse_conditions"],
+            "anyOf": [
+              {
+                "required": ["parent_reasoning_refs"],
+                "properties": {
+                  "parent_reasoning_refs": {"minItems": 1}
+                }
+              },
+              {
+                "required": ["derived_from"],
+                "properties": {
+                  "derived_from": {"minItems": 1}
+                }
+              }
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "record_type": {"const": "experimental-interpretation"}
+            }
+          },
+          "then": {
+            "required": ["experiment_refs"],
+            "properties": {
+              "experiment_refs": {"minItems": 1}
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "record_type": {"const": "evidence-assessment"}
+            }
+          },
+          "then": {
+            "required": ["evidence_refs"],
+            "properties": {
+              "evidence_refs": {"minItems": 1}
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "confidence": {"type": "number"}
+            },
+            "required": ["confidence"]
+          },
+          "then": {
+            "required": ["confidence_method"],
+            "properties": {
+              "confidence_method": {
+                "$ref": "#/$defs/nonEmptyString"
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
