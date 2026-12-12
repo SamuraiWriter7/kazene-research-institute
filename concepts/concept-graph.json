@@ -1,0 +1,515 @@
+{
+  "schema_version": "0.1.0",
+  "graph_id": "KRI-CONCEPT-GRAPH-001",
+  "institute_id": "kri-001",
+  "version": "0.1.0",
+  "graph_type": "directed-typed-concept-graph",
+  "status": "draft",
+  "metadata": {
+    "name": "KRI Concept Graph",
+    "name_ja": "Kazene研究所概念関係ネットワーク",
+    "description": "A machine-readable network connecting concepts, reasoning frameworks, governance protocols, and knowledge circulation models.",
+    "maintainer": "human-director",
+    "created_at": "2026-12-13",
+    "last_updated": "2026-12-13",
+    "approval_status": "pending-human-approval",
+    "governing_document": "CHARTER.md",
+    "identity_manifest": "institute/identity.json",
+    "mission_manifest": "institute/mission.yaml",
+    "concept_registry": "concepts/registry.json"
+  },
+  "graph_policy": {
+    "directed": true,
+    "weighted": false,
+    "cycles_allowed": true,
+    "self_loops_allowed": false,
+    "duplicate_edges_allowed": false,
+    "multiple_relationship_types_allowed": true,
+    "relationship_symmetry_required": false,
+    "relationship_implies_causality": false,
+    "relationship_implies_validation": false,
+    "node_ids_must_resolve": true,
+    "edge_ids_are_persistent": true,
+    "edge_direction_is_significant": true,
+    "transitive_inference_automatic": false,
+    "central_node_required": false,
+    "registry_reference_coverage_required": true,
+    "human_approval_required": true
+  },
+  "relationship_types": {
+    "related_to": {
+      "description": "A general conceptual association or navigation link.",
+      "description_ja": "一般的な概念間の関連または探索経路。",
+      "directional": false,
+      "evidence_required_for_validation": true
+    },
+    "depends_on": {
+      "description": "The source concept requires the target concept within a defined scope.",
+      "description_ja": "定義された適用範囲において、起点概念が対象概念に依存する。",
+      "directional": true,
+      "evidence_required_for_validation": true
+    },
+    "derived_from": {
+      "description": "The source concept is derived from the target concept.",
+      "description_ja": "起点概念が対象概念から派生する。",
+      "directional": true,
+      "provenance_required": true,
+      "evidence_required_for_validation": true
+    },
+    "complements": {
+      "description": "The source concept provides a complementary function to the target concept.",
+      "description_ja": "起点概念が対象概念の機能を補完する。",
+      "directional": true,
+      "evidence_required_for_validation": true
+    },
+    "constrains": {
+      "description": "The source concept defines constraints applicable to the target concept.",
+      "description_ja": "起点概念が対象概念に適用される制約を定義する。",
+      "directional": true,
+      "evidence_required_for_validation": true
+    },
+    "extends": {
+      "description": "The source concept extends the defined scope or functionality of the target concept.",
+      "description_ja": "起点概念が対象概念の適用範囲または機能を拡張する。",
+      "directional": true,
+      "evidence_required_for_validation": true
+    },
+    "integrates": {
+      "description": "The source concept is designed to integrate elements of the target concept.",
+      "description_ja": "起点概念が対象概念の構成要素を統合する設計を持つ。",
+      "directional": true,
+      "evidence_required_for_validation": true
+    },
+    "evaluates": {
+      "description": "The source concept provides evaluation methods applicable to the target concept.",
+      "description_ja": "起点概念が対象概念に適用可能な評価方法を提供する。",
+      "directional": true,
+      "evidence_required_for_validation": true
+    },
+    "supports": {
+      "description": "Evidence associated with the source supports a specified claim of the target concept.",
+      "description_ja": "起点概念に関連する証拠が対象概念の特定の主張を支持する。",
+      "directional": true,
+      "claim_reference_required": true,
+      "evidence_required_for_validation": true
+    },
+    "contradicts": {
+      "description": "Evidence associated with the source contradicts a specified claim of the target concept.",
+      "description_ja": "起点概念に関連する証拠が対象概念の特定の主張と矛盾する。",
+      "directional": true,
+      "claim_reference_required": true,
+      "evidence_required_for_validation": true
+    }
+  },
+  "relationship_status_model": {
+    "allowed_statuses": [
+      "proposed",
+      "hypothesis",
+      "draft",
+      "experimental",
+      "validated",
+      "refuted",
+      "deprecated",
+      "archived"
+    ],
+    "validated_requires_evidence": true,
+    "validated_requires_scope": true,
+    "validated_requires_conditions": true
+  },
+  "edge_defaults": {
+    "status": "draft",
+    "evidence_refs": [],
+    "attribution_ref": null,
+    "claim_ref": null,
+    "scope": "conceptual-design",
+    "verification_status": "unverified"
+  },
+  "edge_basis_policy": {
+    "related_to": "concept-registry-related-concepts",
+    "typed_relationships": "provisional-design-interpretation",
+    "defaults_apply_when_field_omitted": true,
+    "reverse_edges_are_not_implicitly_created": true
+  },
+  "node_count": 25,
+  "edge_count": 100,
+  "nodes": [
+    {"id": "RTL", "domain_id": "RD-001"},
+    {"id": "AHR", "domain_id": "RD-001"},
+    {"id": "RDS", "domain_id": "RD-001"},
+    {"id": "QEA", "domain_id": "RD-001"},
+    {"id": "QRS", "domain_id": "RD-001"},
+
+    {"id": "Wind-AI", "domain_id": "RD-002"},
+    {"id": "FSP", "domain_id": "RD-002"},
+    {"id": "Zero-Type-AI", "domain_id": "RD-002"},
+    {"id": "Burst-Intelligence", "domain_id": "RD-002"},
+
+    {"id": "RRG", "domain_id": "RD-003"},
+    {"id": "RRAP", "domain_id": "RD-003"},
+    {"id": "RP-LOG", "domain_id": "RD-003"},
+
+    {"id": "Kazene", "domain_id": "RD-004"},
+    {"id": "Structural-DNA", "domain_id": "RD-004"},
+    {"id": "SAP", "domain_id": "RD-004"},
+    {"id": "Royalty-OS", "domain_id": "RD-004"},
+    {"id": "RCV-Ledger", "domain_id": "RD-004"},
+    {"id": "KTP", "domain_id": "RD-004"},
+
+    {"id": "DIAP", "domain_id": "RD-005"},
+    {"id": "CAP", "domain_id": "RD-005"},
+    {"id": "Boundary-Recognition", "domain_id": "RD-005"},
+
+    {"id": "Civilization-OS", "domain_id": "RD-006"},
+    {"id": "Wind-Civilization", "domain_id": "RD-006"},
+    {"id": "Co-Intelligence", "domain_id": "RD-006"},
+    {"id": "AIP", "domain_id": "RD-006"}
+  ],
+  "edges": [
+    {"id": "CE-001", "source": "RTL", "target": "AHR", "type": "related_to"},
+    {"id": "CE-002", "source": "RTL", "target": "RDS", "type": "related_to"},
+    {"id": "CE-003", "source": "RTL", "target": "RRG", "type": "related_to"},
+    {"id": "CE-004", "source": "RTL", "target": "FSP", "type": "related_to"},
+    {"id": "CE-005", "source": "RTL", "target": "Boundary-Recognition", "type": "related_to"},
+
+    {"id": "CE-006", "source": "AHR", "target": "RTL", "type": "complements"},
+    {"id": "CE-007", "source": "AHR", "target": "RRG", "type": "related_to"},
+    {"id": "CE-008", "source": "AHR", "target": "Boundary-Recognition", "type": "related_to"},
+
+    {"id": "CE-009", "source": "RDS", "target": "RTL", "type": "complements"},
+    {"id": "CE-010", "source": "RDS", "target": "QEA", "type": "related_to"},
+    {"id": "CE-011", "source": "RDS", "target": "QRS", "type": "related_to"},
+
+    {"id": "CE-012", "source": "QEA", "target": "QRS", "type": "related_to"},
+    {"id": "CE-013", "source": "QEA", "target": "RDS", "type": "related_to"},
+    {"id": "CE-014", "source": "QEA", "target": "RTL", "type": "complements"},
+
+    {"id": "CE-015", "source": "QRS", "target": "QEA", "type": "related_to"},
+    {"id": "CE-016", "source": "QRS", "target": "RDS", "type": "related_to"},
+    {"id": "CE-017", "source": "QRS", "target": "AIP", "type": "complements"},
+
+    {"id": "CE-018", "source": "Wind-AI", "target": "FSP", "type": "related_to"},
+    {"id": "CE-019", "source": "Wind-AI", "target": "Zero-Type-AI", "type": "related_to"},
+    {"id": "CE-020", "source": "Wind-AI", "target": "Burst-Intelligence", "type": "related_to"},
+    {"id": "CE-021", "source": "Wind-AI", "target": "Wind-Civilization", "type": "related_to"},
+
+    {"id": "CE-022", "source": "FSP", "target": "Wind-AI", "type": "complements"},
+    {"id": "CE-023", "source": "FSP", "target": "RTL", "type": "related_to"},
+    {"id": "CE-024", "source": "FSP", "target": "RRG", "type": "related_to"},
+    {"id": "CE-025", "source": "FSP", "target": "Burst-Intelligence", "type": "complements"},
+
+    {"id": "CE-026", "source": "Zero-Type-AI", "target": "Wind-AI", "type": "constrains"},
+    {"id": "CE-027", "source": "Zero-Type-AI", "target": "RRG", "type": "related_to"},
+    {"id": "CE-028", "source": "Zero-Type-AI", "target": "RRAP", "type": "related_to"},
+    {"id": "CE-029", "source": "Zero-Type-AI", "target": "Burst-Intelligence", "type": "constrains"},
+    {"id": "CE-030", "source": "Zero-Type-AI", "target": "Boundary-Recognition", "type": "related_to"},
+
+    {"id": "CE-031", "source": "Burst-Intelligence", "target": "Zero-Type-AI", "type": "related_to"},
+    {"id": "CE-032", "source": "Burst-Intelligence", "target": "FSP", "type": "related_to"},
+    {"id": "CE-033", "source": "Burst-Intelligence", "target": "RRG", "type": "related_to"},
+    {"id": "CE-034", "source": "Burst-Intelligence", "target": "RRAP", "type": "related_to"},
+
+    {"id": "CE-035", "source": "RRG", "target": "RTL", "type": "constrains"},
+    {"id": "CE-036", "source": "RRG", "target": "RRAP", "type": "related_to"},
+    {"id": "CE-037", "source": "RRG", "target": "RP-LOG", "type": "related_to"},
+    {"id": "CE-038", "source": "RRG", "target": "Zero-Type-AI", "type": "complements"},
+
+    {"id": "CE-039", "source": "RRAP", "target": "RRG", "type": "complements"},
+    {"id": "CE-040", "source": "RRAP", "target": "RP-LOG", "type": "related_to"},
+    {"id": "CE-041", "source": "RRAP", "target": "RCV-Ledger", "type": "complements"},
+
+    {"id": "CE-042", "source": "RP-LOG", "target": "RRAP", "type": "complements"},
+    {"id": "CE-043", "source": "RP-LOG", "target": "RRG", "type": "related_to"},
+    {"id": "CE-044", "source": "RP-LOG", "target": "RCV-Ledger", "type": "related_to"},
+
+    {"id": "CE-045", "source": "Kazene", "target": "Structural-DNA", "type": "related_to"},
+    {"id": "CE-046", "source": "Kazene", "target": "SAP", "type": "related_to"},
+    {"id": "CE-047", "source": "Kazene", "target": "Royalty-OS", "type": "related_to"},
+    {"id": "CE-048", "source": "Kazene", "target": "RCV-Ledger", "type": "related_to"},
+    {"id": "CE-049", "source": "Kazene", "target": "KTP", "type": "related_to"},
+    {"id": "CE-050", "source": "Kazene", "target": "Wind-Civilization", "type": "related_to"},
+
+    {"id": "CE-051", "source": "Structural-DNA", "target": "Kazene", "type": "complements"},
+    {"id": "CE-052", "source": "Structural-DNA", "target": "SAP", "type": "complements"},
+    {"id": "CE-053", "source": "Structural-DNA", "target": "KTP", "type": "complements"},
+
+    {"id": "CE-054", "source": "SAP", "target": "Kazene", "type": "complements"},
+    {"id": "CE-055", "source": "SAP", "target": "Structural-DNA", "type": "related_to"},
+    {"id": "CE-056", "source": "SAP", "target": "Royalty-OS", "type": "complements"},
+    {"id": "CE-057", "source": "SAP", "target": "RCV-Ledger", "type": "related_to"},
+
+    {"id": "CE-058", "source": "Royalty-OS", "target": "Kazene", "type": "complements"},
+    {"id": "CE-059", "source": "Royalty-OS", "target": "SAP", "type": "related_to"},
+    {"id": "CE-060", "source": "Royalty-OS", "target": "Structural-DNA", "type": "related_to"},
+    {"id": "CE-061", "source": "Royalty-OS", "target": "RCV-Ledger", "type": "related_to"},
+    {"id": "CE-062", "source": "Royalty-OS", "target": "KTP", "type": "related_to"},
+
+    {"id": "CE-063", "source": "RCV-Ledger", "target": "RRAP", "type": "integrates"},
+    {"id": "CE-064", "source": "RCV-Ledger", "target": "RP-LOG", "type": "integrates"},
+    {"id": "CE-065", "source": "RCV-Ledger", "target": "SAP", "type": "integrates"},
+    {"id": "CE-066", "source": "RCV-Ledger", "target": "Royalty-OS", "type": "integrates"},
+    {"id": "CE-067", "source": "RCV-Ledger", "target": "Kazene", "type": "complements"},
+
+    {"id": "CE-068", "source": "KTP", "target": "Kazene", "type": "complements"},
+    {"id": "CE-069", "source": "KTP", "target": "Structural-DNA", "type": "related_to"},
+    {"id": "CE-070", "source": "KTP", "target": "Royalty-OS", "type": "complements"},
+
+    {"id": "CE-071", "source": "DIAP", "target": "CAP", "type": "complements"},
+    {"id": "CE-072", "source": "DIAP", "target": "QRS", "type": "related_to"},
+    {"id": "CE-073", "source": "DIAP", "target": "Boundary-Recognition", "type": "related_to"},
+    {"id": "CE-074", "source": "DIAP", "target": "RTL", "type": "related_to"},
+
+    {"id": "CE-075", "source": "CAP", "target": "DIAP", "type": "related_to"},
+    {"id": "CE-076", "source": "CAP", "target": "Boundary-Recognition", "type": "related_to"},
+    {"id": "CE-077", "source": "CAP", "target": "Co-Intelligence", "type": "related_to"},
+
+    {"id": "CE-078", "source": "Boundary-Recognition", "target": "RTL", "type": "constrains"},
+    {"id": "CE-079", "source": "Boundary-Recognition", "target": "DIAP", "type": "constrains"},
+    {"id": "CE-080", "source": "Boundary-Recognition", "target": "CAP", "type": "constrains"},
+    {"id": "CE-081", "source": "Boundary-Recognition", "target": "RRG", "type": "constrains"},
+    {"id": "CE-082", "source": "Boundary-Recognition", "target": "Zero-Type-AI", "type": "complements"},
+
+    {"id": "CE-083", "source": "Civilization-OS", "target": "Wind-Civilization", "type": "related_to"},
+    {"id": "CE-084", "source": "Civilization-OS", "target": "Co-Intelligence", "type": "related_to"},
+    {"id": "CE-085", "source": "Civilization-OS", "target": "AIP", "type": "related_to"},
+    {"id": "CE-086", "source": "Civilization-OS", "target": "RCV-Ledger", "type": "related_to"},
+    {"id": "CE-087", "source": "Civilization-OS", "target": "Kazene", "type": "related_to"},
+
+    {"id": "CE-088", "source": "Wind-Civilization", "target": "Wind-AI", "type": "related_to"},
+    {"id": "CE-089", "source": "Wind-Civilization", "target": "Civilization-OS", "type": "related_to"},
+    {"id": "CE-090", "source": "Wind-Civilization", "target": "Kazene", "type": "related_to"},
+    {"id": "CE-091", "source": "Wind-Civilization", "target": "Co-Intelligence", "type": "related_to"},
+
+    {"id": "CE-092", "source": "Co-Intelligence", "target": "QRS", "type": "related_to"},
+    {"id": "CE-093", "source": "Co-Intelligence", "target": "RTL", "type": "related_to"},
+    {"id": "CE-094", "source": "Co-Intelligence", "target": "Kazene", "type": "related_to"},
+    {"id": "CE-095", "source": "Co-Intelligence", "target": "Zero-Type-AI", "type": "related_to"},
+    {"id": "CE-096", "source": "Co-Intelligence", "target": "AIP", "type": "related_to"},
+
+    {"id": "CE-097", "source": "AIP", "target": "QRS", "type": "related_to"},
+    {"id": "CE-098", "source": "AIP", "target": "Co-Intelligence", "type": "related_to"},
+    {"id": "CE-099", "source": "AIP", "target": "Royalty-OS", "type": "related_to"},
+    {"id": "CE-100", "source": "AIP", "target": "Civilization-OS", "type": "related_to"}
+  ],
+  "concept_clusters": [
+    {
+      "id": "CC-001",
+      "name": "Reasoning Structure Cluster",
+      "name_ja": "推論構造群",
+      "domain_id": "RD-001",
+      "members": [
+        "RTL",
+        "AHR",
+        "RDS",
+        "QEA",
+        "QRS"
+      ]
+    },
+    {
+      "id": "CC-002",
+      "name": "Distributed Intelligence Cluster",
+      "name_ja": "分散知能群",
+      "domain_id": "RD-002",
+      "members": [
+        "Wind-AI",
+        "FSP",
+        "Zero-Type-AI",
+        "Burst-Intelligence"
+      ]
+    },
+    {
+      "id": "CC-003",
+      "name": "Reasoning Resource Cluster",
+      "name_ja": "推論資源群",
+      "domain_id": "RD-003",
+      "members": [
+        "RRG",
+        "RRAP",
+        "RP-LOG"
+      ]
+    },
+    {
+      "id": "CC-004",
+      "name": "Knowledge Circulation Cluster",
+      "name_ja": "知識循環群",
+      "domain_id": "RD-004",
+      "members": [
+        "Kazene",
+        "Structural-DNA",
+        "SAP",
+        "Royalty-OS",
+        "RCV-Ledger",
+        "KTP"
+      ]
+    },
+    {
+      "id": "CC-005",
+      "name": "Governance and Safety Cluster",
+      "name_ja": "ガバナンス・安全群",
+      "domain_id": "RD-005",
+      "members": [
+        "DIAP",
+        "CAP",
+        "Boundary-Recognition"
+      ]
+    },
+    {
+      "id": "CC-006",
+      "name": "AI Civilization Cluster",
+      "name_ja": "AI文明群",
+      "domain_id": "RD-006",
+      "members": [
+        "Civilization-OS",
+        "Wind-Civilization",
+        "Co-Intelligence",
+        "AIP"
+      ]
+    }
+  ],
+  "exploration_policy": {
+    "supported_by_design": [
+      "concept-discovery",
+      "neighbor-exploration",
+      "cross-domain-exploration",
+      "relationship-type-filtering",
+      "dependency-analysis",
+      "provenance-exploration",
+      "constraint-discovery",
+      "research-gap-discovery"
+    ],
+    "default_max_depth": 3,
+    "default_max_nodes": 25,
+    "default_max_edges": 100,
+    "allow_reverse_traversal": true,
+    "reverse_traversal_preserves_original_direction": true,
+    "visited_nodes_tracking_required": true,
+    "visited_edges_tracking_required": true,
+    "cycle_detection_required": true,
+    "resource_budget_required_for_expansion": true,
+    "unverified_relationships_must_be_identified": true,
+    "exploration_implies_causal_proof": false,
+    "exploration_implies_new_authority": false,
+    "automatic_execution_allowed": false
+  },
+  "exploration_examples": [
+    {
+      "id": "EP-001",
+      "name": "Reasoning Resource Exploration",
+      "name_ja": "推論資源探索",
+      "path": [
+        "RTL",
+        "RRG",
+        "RRAP",
+        "RCV-Ledger"
+      ],
+      "edge_refs": [
+        "CE-003",
+        "CE-036",
+        "CE-041"
+      ],
+      "status": "illustrative"
+    },
+    {
+      "id": "EP-002",
+      "name": "Knowledge Value Circulation Exploration",
+      "name_ja": "知識価値循環探索",
+      "path": [
+        "Kazene",
+        "Structural-DNA",
+        "SAP",
+        "Royalty-OS"
+      ],
+      "edge_refs": [
+        "CE-045",
+        "CE-052",
+        "CE-056"
+      ],
+      "status": "illustrative"
+    },
+    {
+      "id": "EP-003",
+      "name": "Distributed Intelligence Exploration",
+      "name_ja": "分散知能探索",
+      "path": [
+        "Wind-AI",
+        "FSP",
+        "Burst-Intelligence",
+        "Zero-Type-AI"
+      ],
+      "edge_refs": [
+        "CE-018",
+        "CE-025",
+        "CE-031"
+      ],
+      "status": "illustrative"
+    },
+    {
+      "id": "EP-004",
+      "name": "AI Governance Exploration",
+      "name_ja": "AIガバナンス探索",
+      "path": [
+        "DIAP",
+        "CAP",
+        "Boundary-Recognition",
+        "Zero-Type-AI"
+      ],
+      "edge_refs": [
+        "CE-071",
+        "CE-076",
+        "CE-082"
+      ],
+      "status": "illustrative"
+    },
+    {
+      "id": "EP-005",
+      "name": "Public Participation Exploration",
+      "name_ja": "社会参加制度探索",
+      "path": [
+        "AIP",
+        "QRS",
+        "QEA",
+        "RTL"
+      ],
+      "edge_refs": [
+        "CE-097",
+        "CE-015",
+        "CE-014"
+      ],
+      "status": "illustrative"
+    }
+  ],
+  "integrity_rules": {
+    "unique_node_ids": true,
+    "unique_edge_ids": true,
+    "unique_source_target_type_combinations": true,
+    "node_count_must_match": true,
+    "edge_count_must_match": true,
+    "all_registered_concepts_must_have_nodes": true,
+    "all_registry_related_pairs_must_have_edges": true,
+    "all_edge_endpoints_must_resolve": true,
+    "all_relationship_types_must_be_registered": true,
+    "cluster_members_must_resolve": true,
+    "cluster_domains_must_match_registry": true,
+    "exploration_paths_must_resolve": true,
+    "exploration_edge_directions_must_match": true,
+    "validated_edges_require_evidence": true,
+    "derived_relationships_require_provenance": true,
+    "support_and_contradiction_require_claim_refs": true,
+    "unknown_relationships_must_not_be_fabricated": true,
+    "concept_definitions_authority": "concepts/registry.json",
+    "relationship_details_authority": "concepts/concept-graph.json"
+  },
+  "implementation": {
+    "graph_definition": "draft",
+    "node_registration": "initial-draft",
+    "edge_registration": "initial-draft",
+    "relationship_semantics_validation": "planned",
+    "schema_validation": "planned",
+    "registry_consistency_validation": "planned",
+    "graph_visualization": "planned",
+    "graph_query_engine": "planned",
+    "agent_exploration_engine": "planned",
+    "external_api": "planned",
+    "external_agent_discovery": "unverified",
+    "operational_enforcement_guaranteed": false
+  }
+}
