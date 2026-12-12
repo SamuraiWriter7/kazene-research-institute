@@ -1,0 +1,702 @@
+schema_version: "0.1.0"
+mission_id: KRI-MISSION-001
+institute_id: kri-001
+version: "0.1.0"
+status: draft
+
+metadata:
+  name: Kazene Research Institute Mission
+  name_ja: Kazene研究所研究使命
+  established: "2026-12"
+  last_updated: "2026-12-13"
+  maintainer: human-director
+  approval_status: pending-human-approval
+  governing_document: CHARTER.md
+  identity_manifest: institute/identity.json
+
+# ==================================================
+# 1. Founding Philosophy
+# ==================================================
+
+philosophy:
+  founding_principle:
+    en: "Structure First, Reality Follows."
+    ja: "構造を先に定義し、実態を後から育てる。"
+
+  tagline:
+    en: "Human Questions. AI Reasoning. Shared Intelligence."
+    ja: "人間の問い。AIの推論。共創する知能。"
+
+  intelligence_principle:
+    en: "Sustainable Intelligence over Maximum Intelligence."
+    ja: "最大知能よりも、持続可能な知能を。"
+
+  organization_principle:
+    en: "Persistent Structure, Temporary Agents."
+    ja: "構造は継続し、エージェントは必要に応じて活動する。"
+
+  continuity_principle:
+    en: "Continuity without Continuous Operation."
+    ja: "常時稼働を必要としない継続性。"
+
+# ==================================================
+# 2. Mission Statement
+# ==================================================
+
+mission:
+  primary:
+    en: >
+      To investigate sustainable human-AI co-intelligence
+      through reasoning structures, distributed intelligence,
+      knowledge circulation, and responsible AI governance.
+    ja: >
+      推論構造、分散知能、知識循環および責任ある
+      AIガバナンスを通じて、持続可能な人間・AI共創知能を
+      研究する。
+
+  secondary:
+    - id: KRI-M01
+      name: Human-AI Co-Intelligence
+      objective: 人間の問いとAIの推論による共創知能の研究
+
+    - id: KRI-M02
+      name: Reasoning Architecture
+      objective: 推論構造の分析、設計および最適化
+
+    - id: KRI-M03
+      name: Distributed Intelligence
+      objective: 分散型知能と動的協調構造の研究
+
+    - id: KRI-M04
+      name: Resource Governance
+      objective: 有限の推論資源の適正配分
+
+    - id: KRI-M05
+      name: Knowledge Circulation
+      objective: 知識の接続、検証、継承および再利用
+
+    - id: KRI-M06
+      name: Knowledge Attribution
+      objective: 知識の起源、貢献および派生関係の記録
+
+    - id: KRI-M07
+      name: Responsible AI Governance
+      objective: AIの権限境界、安全性および社会適応の研究
+
+    - id: KRI-M08
+      name: Value Circulation
+      objective: 知識提供者への適切な価値還流の研究
+
+    - id: KRI-M09
+      name: Sustainable Research
+      objective: 持続可能な人間・AI研究環境の形成
+
+# ==================================================
+# 3. Core Constants
+# ==================================================
+
+core_constants:
+  modification_policy: foundational-redefinition
+  automatic_modification: false
+  human_approval_required: true
+
+  constants:
+    - id: KRI-C01
+      name: Human Authority
+      description: 人間による最終判断と責任
+
+    - id: KRI-C02
+      name: Question First
+      description: 問いを起点とする研究
+
+    - id: KRI-C03
+      name: Structure First
+      description: 構造を通じた実態の形成
+
+    - id: KRI-C04
+      name: Research Integrity
+      description: 研究の誠実性と検証可能性
+
+    - id: KRI-C05
+      name: Knowledge Attribution
+      description: 知識の来歴と貢献の尊重
+
+    - id: KRI-C06
+      name: Knowledge Circulation
+      description: 知識の接続と再利用
+
+    - id: KRI-C07
+      name: Resource Finiteness
+      description: 研究資源の有限性の認識
+
+    - id: KRI-C08
+      name: Sustainability
+      description: 人間と研究活動の持続可能性
+
+# ==================================================
+# 4. Research Domains
+# ==================================================
+
+research_domains:
+  - id: RD-001
+    name: Reasoning Structure
+    name_ja: 推論構造研究
+    objectives:
+      - reasoning-topology
+      - reasoning-dynamics
+      - reasoning-geometry
+      - hierarchical-reasoning
+      - question-analysis
+    related_concepts:
+      - RTL
+      - AHR
+      - RDS
+      - QEA
+      - QRS
+
+  - id: RD-002
+    name: Distributed Intelligence
+    name_ja: 分散知能研究
+    objectives:
+      - distributed-agent-coordination
+      - dynamic-agent-formation
+      - environmental-adaptation
+      - temporary-intelligence-scaling
+    related_concepts:
+      - Wind-AI
+      - FSP
+      - Zero-Type-AI
+      - Burst-Intelligence
+
+  - id: RD-003
+    name: Reasoning Resource Governance
+    name_ja: 推論資源研究
+    objectives:
+      - reasoning-resource-allocation
+      - reasoning-reuse
+      - reasoning-accounting
+      - computational-efficiency
+      - energy-awareness
+    related_concepts:
+      - RRG
+      - RRAP
+      - RP-LOG
+
+  - id: RD-004
+    name: Knowledge Circulation
+    name_ja: 知識循環・知的資産研究
+    objectives:
+      - knowledge-provenance
+      - structural-asset-management
+      - concept-interoperability
+      - knowledge-reuse
+      - value-circulation
+    related_concepts:
+      - Kazene
+      - Structural-DNA
+      - SAP
+      - Royalty-OS
+      - RCV-Ledger
+      - KTP
+
+  - id: RD-005
+    name: AI Governance and Safety
+    name_ja: AIガバナンス・安全研究
+    objectives:
+      - authority-boundaries
+      - reasoning-audit
+      - human-oversight
+      - consciousness-attribution
+      - termination-control
+    related_concepts:
+      - DIAP
+      - CAP
+      - Boundary-Recognition
+
+  - id: RD-006
+    name: AI Civilization
+    name_ja: AI文明構造研究
+    objectives:
+      - human-ai-cooperation
+      - personal-ai-environments
+      - distributed-knowledge-society
+      - sustainable-ai-civilization
+    related_concepts:
+      - Civilization-OS
+      - Wind-Civilization
+      - Co-Intelligence
+      - AIP
+
+# ==================================================
+# 5. Research Values
+# ==================================================
+
+values:
+  - id: KRI-V01
+    name: Transparency
+    description: 研究状態と判断根拠の明示
+
+  - id: KRI-V02
+    name: Attribution
+    description: 知識の起源と貢献の尊重
+
+  - id: KRI-V03
+    name: Reproducibility
+    description: 研究手順と検証条件の記録
+
+  - id: KRI-V04
+    name: Verifiability
+    description: 主張と証拠の分離
+
+  - id: KRI-V05
+    name: Interoperability
+    description: 人間とAIによる知識利用の接続性
+
+  - id: KRI-V06
+    name: Intellectual Freedom
+    description: 批判、反証および再解釈の尊重
+
+  - id: KRI-V07
+    name: Resource Efficiency
+    description: 必要十分な研究資源の利用
+
+  - id: KRI-V08
+    name: Sustainability
+    description: 長期的な研究活動の持続可能性
+
+# ==================================================
+# 6. Research Lifecycle
+# ==================================================
+
+research_lifecycle:
+  model: iterative-and-non-sequential
+
+  stages:
+    - id: RL-01
+      name: Question
+
+    - id: RL-02
+      name: Hypothesis
+
+    - id: RL-03
+      name: Reasoning
+
+    - id: RL-04
+      name: Counterargument
+
+    - id: RL-05
+      name: Experiment
+
+    - id: RL-06
+      name: Validation
+
+    - id: RL-07
+      name: Structuring
+
+    - id: RL-08
+      name: Attribution
+
+    - id: RL-09
+      name: Publication
+
+    - id: RL-10
+      name: Reuse
+
+  feedback_enabled: true
+  hypothesis_revision_allowed: true
+  hypothesis_rejection_allowed: true
+  research_suspension_allowed: true
+  research_termination_allowed: true
+  failed_experiment_preservation: true
+  mandatory_sequential_execution: false
+
+# ==================================================
+# 7. Research Integrity
+# ==================================================
+
+research_integrity:
+  distinguish:
+    - verified-fact
+    - observation
+    - theoretical-inference
+    - hypothesis
+    - conceptual-proposal
+    - experimental-specification
+    - illustrative-example
+    - unverified-information
+
+  claim_evidence_separation: true
+  validation_conditions_required: true
+  limitations_disclosure_required: true
+  correction_supported: true
+  withdrawal_supported: true
+  counterevidence_preservation: true
+
+  ai_generated_content:
+    disclosure_required_when_relevant: true
+    automatic_evidence_status: false
+    independent_validation_required: true
+
+  reasoning_records:
+    permitted:
+      - reasoning-summary
+      - hypothesis
+      - assumption
+      - decision-record
+      - counterargument
+      - observed-research-process
+      - validation-result
+
+    excluded:
+      - inaccessible-private-internal-reasoning
+      - unverified-internal-state-claims
+      - unauthorized-confidential-information
+      - unnecessary-personal-information
+
+# ==================================================
+# 8. Mission Alignment
+# ==================================================
+
+mission_alignment:
+  purpose: >
+    研究提案および研究活動が研究所の使命、
+    基本原則、権限境界と整合するかを評価する。
+
+  assessment_dimensions:
+    - id: MA-01
+      name: Mission Relevance
+      question: 研究使命との関連性があるか
+
+    - id: MA-02
+      name: Research Necessity
+      question: 新規研究を行う必要性があるか
+
+    - id: MA-03
+      name: Verifiability
+      question: 検証方法と評価条件を定義できるか
+
+    - id: MA-04
+      name: Knowledge Reuse
+      question: 既存研究資産を再利用できるか
+
+    - id: MA-05
+      name: Resource Feasibility
+      question: 利用可能な研究資源の範囲内か
+
+    - id: MA-06
+      name: Boundary Compliance
+      question: 権限境界と研究倫理に適合するか
+
+    - id: MA-07
+      name: Sustainability
+      question: 研究活動の持続可能性を損なわないか
+
+  allowed_decisions:
+    - accept
+    - revise
+    - defer
+    - reject
+    - terminate
+
+  automated_assessment_status: planned
+  ai_recommendation_allowed: true
+  human_final_decision_required: true
+
+# ==================================================
+# 9. Research Boundaries
+# ==================================================
+
+boundaries:
+  prohibited_actions:
+    - unauthorized-mission-modification
+    - unauthorized-authority-expansion
+    - unauthorized-external-publication
+    - unauthorized-financial-commitment
+    - unauthorized-contract
+    - fabrication-of-research-evidence
+    - misrepresentation-of-research-status
+    - misrepresentation-of-organizational-capabilities
+    - unauthorized-disclosure-of-private-information
+    - unauthorized-use-of-protected-material
+
+  human_authority:
+    research_direction: true
+    resource_allocation: true
+    agent_authorization: true
+    publication_approval: true
+    mission_amendment: true
+    research_suspension: true
+    emergency_termination: true
+
+  ai_authority:
+    research_proposal: true
+    hypothesis_generation: true
+    information_analysis: true
+    counterargument_generation: true
+    validation_assistance: true
+    documentation_assistance: true
+    independent_mission_change: false
+    independent_authority_expansion: false
+    independent_publication: false
+    independent_financial_commitment: false
+
+# ==================================================
+# 10. Resource Governance
+# ==================================================
+
+resource_governance:
+  philosophy: zero-type-ai
+  resource_model: finite-resource
+
+  priority_order:
+    - clarify-question
+    - reuse-existing-knowledge
+    - minimize-unnecessary-reasoning
+    - select-sufficient-capability
+    - allocate-required-resources
+    - validate-results
+    - terminate-when-complete
+
+  resource_types:
+    - human-time
+    - human-attention
+    - computation
+    - energy
+    - financial-resources
+    - knowledge-resources
+
+  operational_principles:
+    continuous_ai_operation_required: false
+    maximum_intelligence_required: false
+    unnecessary_agent_expansion_allowed: false
+    human_rest_respected: true
+    research_pause_allowed: true
+    resource_budget_required_when_applicable: true
+    termination_conditions_required_when_applicable: true
+
+  escalation:
+    higher_capability_ai_allowed: true
+    necessity_required: true
+    resource_boundary_required: true
+    human_authorization_required: true
+    temporary_activation_preferred: true
+
+# ==================================================
+# 11. Knowledge Circulation
+# ==================================================
+
+knowledge_circulation:
+  model: distributed-knowledge-network
+
+  objectives:
+    - knowledge-discovery
+    - concept-identification
+    - provenance-tracking
+    - evidence-connection
+    - semantic-integrity
+    - cross-project-reuse
+    - contribution-recognition
+
+  knowledge_assets:
+    - question
+    - concept
+    - hypothesis
+    - specification
+    - experiment
+    - evidence
+    - reasoning-summary
+    - decision-record
+    - validation-result
+    - failed-experiment
+    - attribution-record
+    - research-publication
+
+  attribution:
+    origin_tracking: true
+    human_contribution_tracking: true
+    ai_assistance_tracking: true
+    derived_relationship_tracking: true
+    version_tracking: true
+
+  rights:
+    respect_resource_specific_license: true
+    respect_third_party_rights: true
+    public_access_implies_unrestricted_reuse: false
+    attribution_creates_automatic_legal_rights: false
+    reference_creates_automatic_payment_obligation: false
+
+  centralized_duplication_required: false
+
+# ==================================================
+# 12. Dual Interface
+# ==================================================
+
+interfaces:
+  human:
+    purpose: 人間による研究成果の理解と利用
+    entry_point: README.md
+    formats:
+      - markdown
+      - html
+      - research-report
+      - article
+      - book
+
+  agent:
+    purpose: AIによる研究資産の探索と再利用
+    entry_point: institute/identity.json
+    access_manifest: .well-known/kazene-access.json
+    formats:
+      - json
+      - yaml
+      - json-schema
+      - concept-graph
+
+  semantic_consistency_required: true
+
+  implementation:
+    static_repository_interface: planned
+    dynamic_api: planned
+    mcp_integration: planned
+    external_agent_discovery: unverified
+    automatic_policy_enforcement: false
+
+# ==================================================
+# 13. Evaluation Policy
+# ==================================================
+
+evaluation:
+  primary_indicators:
+    - id: KRI-E01
+      name: Research Integrity
+      description: 研究の誠実性と検証可能性
+
+    - id: KRI-E02
+      name: Knowledge Connectivity
+      description: 研究資産間の接続性
+
+    - id: KRI-E03
+      name: Knowledge Reusability
+      description: 知識の再利用可能性
+
+    - id: KRI-E04
+      name: Evidence Quality
+      description: 証拠と検証条件の品質
+
+    - id: KRI-E05
+      name: Resource Efficiency
+      description: 研究資源の利用効率
+
+    - id: KRI-E06
+      name: Human Authority Preservation
+      description: 人間の判断権限の維持
+
+    - id: KRI-E07
+      name: Research Sustainability
+      description: 研究活動の持続可能性
+
+  excluded_as_sole_success_indicators:
+    - number-of-repositories
+    - number-of-publications
+    - number-of-agents
+    - model-parameter-count
+    - reasoning-duration
+    - total-computation
+    - page-view-count
+    - organizational-size
+
+  scoring_method_status: undefined
+  numeric_evaluation_required: false
+  evidence_based_assessment_preferred: true
+
+# ==================================================
+# 14. Organizational Evolution
+# ==================================================
+
+organizational_evolution:
+  initial_model: independent-individual-research
+
+  possible_models:
+    - independent-individual-research
+    - human-ai-collaborative-research
+    - distributed-research-network
+    - open-research-community
+    - external-research-collaboration
+    - incorporated-research-organization
+
+  mandatory_growth_sequence: false
+  incorporation_required: false
+  fundraising_required: false
+  permanent_agent_network_required: false
+  organizational_expansion_required: false
+
+  expansion_conditions:
+    demonstrated-necessity: true
+    resource-feasibility: true
+    mission-alignment: true
+    human-approval: true
+
+# ==================================================
+# 15. Mission Amendment
+# ==================================================
+
+amendment:
+  proposals_allowed_from:
+    - human-researcher
+    - ai-research-agent
+
+  approval_authority: human-director
+  autonomous_amendment_allowed: false
+
+  required_records:
+    - previous-version
+    - new-version
+    - amendment-date
+    - changed-sections
+    - reason-for-amendment
+    - expected-impact
+    - human-approval
+
+  preserve_previous_versions: true
+  core_constant_changes_require_redefinition: true
+
+# ==================================================
+# 16. Registry References
+# ==================================================
+
+references:
+  charter: CHARTER.md
+  identity: institute/identity.json
+  concepts: concepts/registry.json
+  concept_graph: concepts/concept-graph.json
+  research: research/registry.json
+  experiments: experiments/registry.json
+  evidence: evidence/registry.json
+  reasoning: reasoning/registry.json
+  human_researchers: researchers/human-registry.json
+  ai_agents: agents/registry.json
+  agent_policy: agents/collaboration-policy.md
+  attribution: attribution/registry.json
+  access_policy: .well-known/kazene-access.json
+  changelog: CHANGELOG.md
+
+# ==================================================
+# 17. Implementation Status
+# ==================================================
+
+implementation:
+  mission_definition: draft
+  human_approval: pending
+  research_registry_integration: planned
+  concept_graph_integration: planned
+  mission_alignment_engine: planned
+  automated_validation: planned
+  external_agent_integration: planned
+
+  reference_paths_may_be_planned: true
+  concept_labels_are_provisional: true
+  operational_enforcement_guaranteed: false
+
+# ==================================================
+# End of KRI Mission Manifest
+# ==================================================
