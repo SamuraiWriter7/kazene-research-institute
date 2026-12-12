@@ -1,0 +1,1153 @@
+{
+  "schema_version": "0.1.0",
+  "registry_id": "KRI-ATTRIBUTION-REGISTRY-001",
+  "institute_id": "kri-001",
+  "version": "0.1.0",
+  "registry_type": "knowledge-attribution-registry",
+  "status": "draft",
+  "metadata": {
+    "name": "KRI Attribution Registry",
+    "name_ja": "Kazene研究所知識来歴・貢献登録簿",
+    "description": "Machine-readable registry of knowledge origins, human and AI contributions, structural lineage, usage conditions, reference events, and potential value circulation.",
+    "maintainer": "human-director",
+    "created_at": "2026-12-13",
+    "last_updated": "2026-12-13",
+    "approval_status": "pending-human-approval",
+    "governing_document": "CHARTER.md",
+    "identity_manifest": "institute/identity.json",
+    "mission_manifest": "institute/mission.yaml",
+    "concept_registry": "concepts/registry.json",
+    "research_registry": "research/registry.json",
+    "experiment_registry": "experiments/registry.json",
+    "evidence_registry": "evidence/registry.json",
+    "reasoning_registry": "reasoning/registry.json",
+    "human_researcher_registry": "researchers/human-registry.json",
+    "agent_registry": "agents/registry.json",
+    "access_manifest": ".well-known/kazene-access.json"
+  },
+  "registry_policy": {
+    "attribution_id_scope": "kri-local",
+    "attribution_ids_are_persistent": true,
+    "attribution_ids_reusable": false,
+    "knowledge_origin_tracking_required": true,
+    "human_ai_contribution_separation": true,
+    "source_provenance_required": true,
+    "version_tracking_required": true,
+    "derivation_tracking_supported": true,
+    "knowledge_reuse_tracking_supported": true,
+    "negative_contribution_records_preserved": true,
+    "contribution_requires_documented_basis": true,
+    "human_approval_required": true,
+    "registration_implies_legal_authorship": false,
+    "registration_implies_legal_ownership": false,
+    "registration_implies_patent_rights": false,
+    "registration_implies_economic_value": false,
+    "registration_implies_payment_obligation": false,
+    "public_access_implies_unrestricted_reuse": false,
+    "unknown_contributions_must_not_be_fabricated": true,
+    "centralized_duplication_required": false
+  },
+  "status_model": {
+    "record_statuses": [
+      "draft",
+      "under-review",
+      "approved",
+      "disputed",
+      "superseded",
+      "withdrawn",
+      "archived"
+    ],
+    "verification_statuses": [
+      "unverified",
+      "under-review",
+      "partially-verified",
+      "verified-within-scope",
+      "verification-failed"
+    ],
+    "contribution_statuses": [
+      "reported",
+      "documented",
+      "confirmed",
+      "disputed",
+      "withdrawn"
+    ],
+    "rights_statuses": [
+      "unspecified",
+      "under-review",
+      "documented",
+      "disputed",
+      "restricted"
+    ],
+    "record_approval_independent_of_verification": true,
+    "verified_provenance_implies_legal_ownership": false,
+    "confirmed_contribution_implies_legal_authorship": false
+  },
+  "asset_types": {
+    "concept": {
+      "registry": "concepts/registry.json",
+      "collection": "concepts",
+      "identifier_field": "id"
+    },
+    "concept-relationship": {
+      "registry": "concepts/concept-graph.json",
+      "collection": "edges",
+      "identifier_field": "id"
+    },
+    "research-project": {
+      "registry": "research/registry.json",
+      "collection": "projects",
+      "identifier_field": "id"
+    },
+    "hypothesis": {
+      "registry": "research/registry.json",
+      "collection": "projects[].hypotheses",
+      "identifier_field": "id"
+    },
+    "experiment": {
+      "registry": "experiments/registry.json",
+      "collection": "experiments",
+      "identifier_field": "id"
+    },
+    "claim": {
+      "registry": "evidence/registry.json",
+      "collection": "claims",
+      "identifier_field": "id"
+    },
+    "evidence": {
+      "registry": "evidence/registry.json",
+      "collection": "evidence",
+      "identifier_field": "id"
+    },
+    "assessment": {
+      "registry": "evidence/registry.json",
+      "collection": "assessments",
+      "identifier_field": "id"
+    },
+    "reasoning-record": {
+      "registry": "reasoning/registry.json",
+      "collection": "records",
+      "identifier_field": "id"
+    },
+    "research-question": {
+      "registry": null,
+      "reference_method": "reasoning-record-or-documented-source"
+    },
+    "specification": {
+      "registry": null,
+      "reference_method": "versioned-artifact-locator"
+    },
+    "research-publication": {
+      "registry": null,
+      "reference_method": "versioned-publication-locator"
+    },
+    "software-artifact": {
+      "registry": null,
+      "reference_method": "versioned-repository-locator"
+    },
+    "dataset": {
+      "registry": null,
+      "reference_method": "versioned-dataset-locator"
+    }
+  },
+  "contribution_types": {
+    "question-origin": {
+      "description_ja": "研究の起点となる問いの形成。"
+    },
+    "concept-origin": {
+      "description_ja": "概念の提案および原型の形成。"
+    },
+    "concept-definition": {
+      "description_ja": "概念の定義と適用範囲の明確化。"
+    },
+    "hypothesis-proposal": {
+      "description_ja": "研究仮説の提案。"
+    },
+    "structural-design": {
+      "description_ja": "知識構造や研究体系の設計。"
+    },
+    "research-direction": {
+      "description_ja": "研究目的と研究方針の決定。"
+    },
+    "reasoning-assistance": {
+      "description_ja": "推論および研究上の検討の支援。"
+    },
+    "structural-design-assistance": {
+      "description_ja": "構造設計および仕様設計の支援。"
+    },
+    "information-retrieval": {
+      "description_ja": "研究に必要な情報源の探索。"
+    },
+    "evidence-contribution": {
+      "description_ja": "研究上の証拠または観測資料の提供。"
+    },
+    "counterargument": {
+      "description_ja": "反論、反例および代替説明の提示。"
+    },
+    "critical-review": {
+      "description_ja": "研究内容の批判的検討。"
+    },
+    "experiment-design": {
+      "description_ja": "実験条件と検証方法の設計。"
+    },
+    "experiment-execution": {
+      "description_ja": "承認された実験の実施。"
+    },
+    "validation-assistance": {
+      "description_ja": "研究構造および成果の検証補助。"
+    },
+    "software-development": {
+      "description_ja": "研究用ソフトウェアや検証コードの作成。"
+    },
+    "knowledge-organization": {
+      "description_ja": "知識資産の分類、接続および整理。"
+    },
+    "documentation": {
+      "description_ja": "研究内容の文書化。"
+    },
+    "translation": {
+      "description_ja": "研究資産の翻訳。"
+    },
+    "correction": {
+      "description_ja": "誤りの発見および訂正。"
+    },
+    "negative-knowledge": {
+      "description_ja": "失敗、棄却、適用限界などの有益な記録。"
+    },
+    "final-approval": {
+      "description_ja": "研究成果の人間による最終承認。",
+      "human_only": true
+    }
+  },
+  "record_defaults": {
+    "record_status": "draft",
+    "verification_status": "unverified",
+    "approval_status": "pending-human-approval",
+    "responsible_researcher": "human-director",
+    "rights_status": "unspecified",
+    "economic_value": null,
+    "contribution_weight": null,
+    "source_refs": [],
+    "evidence_refs": [],
+    "reasoning_refs": [],
+    "related_attribution_refs": [],
+    "approved_by": null,
+    "approved_at": null
+  },
+  "record_count": 0,
+  "records": [],
+  "attribution_record_model": {
+    "id_pattern": "^KRI-ATR-[0-9]{3,}$",
+    "required_fields": [
+      "id",
+      "record_version",
+      "record_status",
+      "verification_status",
+      "asset",
+      "origin",
+      "contributors",
+      "source_refs",
+      "usage_conditions",
+      "limitations",
+      "recorded_at",
+      "recorded_by"
+    ],
+    "optional_fields": [
+      "research_refs",
+      "concept_refs",
+      "hypothesis_refs",
+      "experiment_refs",
+      "evidence_refs",
+      "reasoning_refs",
+      "related_attribution_refs",
+      "lineage_refs",
+      "rights_status",
+      "rights_review",
+      "verification_record",
+      "contribution_assessment",
+      "economic_value",
+      "supersedes",
+      "revision_history",
+      "approved_by",
+      "approved_at"
+    ],
+    "asset_reference_model": {
+      "required_fields": [
+        "asset_type",
+        "asset_id"
+      ],
+      "optional_fields": [
+        "title",
+        "asset_version",
+        "registry_ref",
+        "locator",
+        "repository_revision",
+        "content_hash",
+        "hash_algorithm"
+      ],
+      "registered_asset_id_must_resolve": true,
+      "external_asset_requires_locator": true,
+      "version_specific_reference_preferred": true,
+      "content_hash_implies_authorship": false
+    },
+    "origin_model": {
+      "required_fields": [
+        "origin_type",
+        "origin_description",
+        "origin_verification_status"
+      ],
+      "optional_fields": [
+        "originator_refs",
+        "origin_date",
+        "origin_date_precision",
+        "question_ref",
+        "original_source_ref",
+        "original_artifact_ref",
+        "first_documented_version",
+        "origin_claim_limitations"
+      ],
+      "origin_types": [
+        "human-question",
+        "human-research-note",
+        "human-ai-dialogue",
+        "independent-research",
+        "collaborative-research",
+        "external-source",
+        "experimental-observation",
+        "mathematical-derivation",
+        "derived-knowledge",
+        "unknown"
+      ],
+      "origin_date_precisions": [
+        "year",
+        "month",
+        "day",
+        "timestamp",
+        "unknown"
+      ],
+      "earliest_known_record_implies_first_invention": false,
+      "unknown_origin_must_not_be_fabricated": true
+    },
+    "contributor_model": {
+      "required_fields": [
+        "contributor_ref",
+        "contributor_type",
+        "contribution_types",
+        "contribution_description",
+        "contribution_status",
+        "documented_basis_refs"
+      ],
+      "optional_fields": [
+        "role_refs",
+        "research_ref",
+        "session_ref",
+        "model_binding_ref",
+        "model_identifier",
+        "model_version",
+        "contribution_date",
+        "output_refs",
+        "contribution_weight",
+        "weight_assessment_method",
+        "limitations"
+      ],
+      "contributor_types": [
+        "human",
+        "ai-agent",
+        "external-human",
+        "external-organization",
+        "external-ai-system"
+      ],
+      "human_registry": "researchers/human-registry.json",
+      "agent_registry": "agents/registry.json",
+      "internal_contributor_refs_must_resolve": true,
+      "external_contributors_require_documented_identity_reference": true,
+      "ai_final_approval_allowed": false,
+      "contribution_weight_required": false,
+      "unknown_weight_value": null,
+      "contribution_implies_ownership": false,
+      "contribution_implies_legal_authorship": false
+    },
+    "source_reference_model": {
+      "required_fields": [
+        "source_type",
+        "locator",
+        "verification_status"
+      ],
+      "optional_fields": [
+        "title",
+        "source_author",
+        "source_version",
+        "publication_date",
+        "retrieved_at",
+        "repository_revision",
+        "content_hash",
+        "hash_algorithm",
+        "license_ref",
+        "access_conditions"
+      ],
+      "source_types": [
+        "research-note",
+        "dialogue-record",
+        "repository-artifact",
+        "research-publication",
+        "experiment-record",
+        "dataset",
+        "reasoning-record",
+        "decision-record",
+        "attribution-record"
+      ],
+      "unconfirmed_source_urls_allowed": false,
+      "private_source_locator_publication_requires_permission": true
+    },
+    "verification_record_model": {
+      "required_fields": [
+        "verification_method",
+        "verification_scope",
+        "reviewed_by",
+        "reviewed_at",
+        "result",
+        "limitations"
+      ],
+      "optional_fields": [
+        "source_checks",
+        "identity_checks",
+        "hash_checks",
+        "evidence_refs",
+        "remaining_uncertainty"
+      ],
+      "verified_status_requires_documented_basis": true,
+      "hash_match_implies_semantic_correctness": false
+    }
+  },
+  "structural_dna": {
+    "framework_ref": "Structural-DNA",
+    "integration_status": "planned",
+    "identity_model": {
+      "identity_preserved_across_format_changes": "conditional",
+      "identity_preserved_across_translation": "conditional",
+      "semantic_change_requires_review": true,
+      "materially_new_structure_requires_new_asset_id": true,
+      "minor_revision_may_retain_asset_id": true,
+      "version_tracking_required": true
+    },
+    "structural_descriptor_fields": [
+      "asset_id",
+      "asset_type",
+      "asset_version",
+      "core_definition",
+      "structural_components",
+      "invariants",
+      "dependencies",
+      "source_refs",
+      "parent_asset_refs",
+      "transformation_history",
+      "content_hash",
+      "semantic_integrity_status"
+    ],
+    "structural_similarity_implies_derivation": false,
+    "matching_name_implies_identical_concept": false,
+    "matching_hash_proves_original_creator": false,
+    "hash_algorithm_required_when_hash_recorded": true,
+    "semantic_identity_requires_contextual_review": true
+  },
+  "lineage_network": {
+    "network_id": "KRI-LINEAGE-001",
+    "network_type": "directed-typed-asset-lineage",
+    "edge_count": 0,
+    "edges": [],
+    "relationship_types": {
+      "derived_from": "The source asset is derived from the target asset.",
+      "extends": "The source asset extends the target asset.",
+      "revises": "The source asset revises the target asset.",
+      "translates": "The source asset is a translation of the target asset.",
+      "summarizes": "The source asset summarizes the target asset.",
+      "combines": "The source asset incorporates elements of the target asset.",
+      "reuses": "The source asset reuses the target asset.",
+      "references": "The source asset references the target asset.",
+      "corrects": "The source asset corrects the target asset.",
+      "supersedes": "The source asset replaces a previous asset or version."
+    },
+    "lineage_record_model": {
+      "id_pattern": "^KRI-LIN-[0-9]{3,}$",
+      "required_fields": [
+        "id",
+        "source_asset",
+        "target_asset",
+        "relationship",
+        "relationship_status",
+        "documented_basis_refs",
+        "recorded_at"
+      ],
+      "optional_fields": [
+        "transformation_description",
+        "preserved_elements",
+        "modified_elements",
+        "added_elements",
+        "removed_elements",
+        "semantic_integrity_status",
+        "contributor_refs",
+        "attribution_refs",
+        "limitations"
+      ],
+      "relationship_statuses": [
+        "proposed",
+        "documented",
+        "verified-within-scope",
+        "disputed",
+        "invalidated"
+      ]
+    },
+    "direction_convention": "derived-or-reusing-asset-to-source-asset",
+    "self_reference_allowed": false,
+    "duplicate_edges_allowed": false,
+    "version_specific_identity_supported": true,
+    "derivation_cycles_allowed": false,
+    "revision_cycles_allowed": false,
+    "reference_cycles_allowed": true,
+    "derivation_requires_documented_basis": true,
+    "general_reference_implies_derivation": false,
+    "derivation_implies_payment_obligation": false,
+    "external_asset_endpoints_supported": true
+  },
+  "contribution_assessment": {
+    "framework_id": "KRI-CAF-001",
+    "version": "0.1.0",
+    "status": "draft",
+    "dimensions": [
+      {
+        "id": "CA-01",
+        "name": "Origin Contribution",
+        "name_ja": "起源への貢献"
+      },
+      {
+        "id": "CA-02",
+        "name": "Structural Contribution",
+        "name_ja": "構造形成への貢献"
+      },
+      {
+        "id": "CA-03",
+        "name": "Reasoning Contribution",
+        "name_ja": "推論への貢献"
+      },
+      {
+        "id": "CA-04",
+        "name": "Evidence Contribution",
+        "name_ja": "証拠提供への貢献"
+      },
+      {
+        "id": "CA-05",
+        "name": "Verification Contribution",
+        "name_ja": "検証への貢献"
+      },
+      {
+        "id": "CA-06",
+        "name": "Correction Contribution",
+        "name_ja": "反論・訂正への貢献"
+      },
+      {
+        "id": "CA-07",
+        "name": "Knowledge Circulation Contribution",
+        "name_ja": "知識循環への貢献"
+      },
+      {
+        "id": "CA-08",
+        "name": "Resource Efficiency Contribution",
+        "name_ja": "資源削減への貢献"
+      }
+    ],
+    "qualitative_ratings": [
+      "not-assessed",
+      "limited",
+      "moderate",
+      "substantial",
+      "not-applicable"
+    ],
+    "numeric_scoring_required": false,
+    "automatic_total_score": false,
+    "contribution_weights_defined": false,
+    "weighting_method_status": "undefined",
+    "assessment_rationale_required": true,
+    "documented_contribution_required": true,
+    "human_ai_contributions_must_be_distinguished": true,
+    "token_count_implies_contribution_value": false,
+    "model_performance_implies_contribution_value": false,
+    "research_time_implies_contribution_value": false,
+    "institutional_role_implies_contribution_weight": false,
+    "contribution_score_implies_financial_entitlement": false,
+    "human_approval_required": true
+  },
+  "usage_conditions_policy": {
+    "framework_refs": [
+      "Royalty-OS",
+      "SAP",
+      "Kazene"
+    ],
+    "canonical_access_manifest": ".well-known/kazene-access.json",
+    "resource_specific_conditions_take_priority": true,
+    "applicable_law_and_third_party_rights_respected": true,
+    "access_manifest_is_advisory": true,
+    "machine_readable_policy_enforcement_guaranteed": false,
+    "unknown_permission_default": "unspecified",
+    "unspecified_implies_permission": false,
+    "unspecified_implies_legal_prohibition": false,
+    "policy_conflict_requires_review": true,
+    "explicit_permissions_cannot_override_third_party_rights": true,
+    "permission_statuses": [
+      "allowed",
+      "prohibited",
+      "conditional",
+      "unspecified"
+    ],
+    "usage_condition_fields": [
+      "policy_ref",
+      "policy_version",
+      "license_ref",
+      "rights_status",
+      "permissions",
+      "conditions",
+      "attribution_requirements",
+      "rights_holder_ref",
+      "review_status"
+    ],
+    "permission_categories": [
+      "view",
+      "summarize",
+      "quote",
+      "translate",
+      "redistribute",
+      "modify",
+      "external-response",
+      "commercial-use",
+      "model-training",
+      "automated-retrieval"
+    ],
+    "default_permissions": {
+      "view": "unspecified",
+      "summarize": "unspecified",
+      "quote": "unspecified",
+      "translate": "unspecified",
+      "redistribute": "unspecified",
+      "modify": "unspecified",
+      "external-response": "unspecified",
+      "commercial-use": "unspecified",
+      "model-training": "unspecified",
+      "automated-retrieval": "unspecified"
+    },
+    "default_attribution_requirements": [
+      "preserve-source-identity",
+      "preserve-available-origin-information",
+      "distinguish-original-and-derived-content",
+      "disclose-material-modifications",
+      "preserve-relevant-limitations"
+    ],
+    "default_requirements_are_internal_policy": true,
+    "external_legal_enforceability_assumed": false
+  },
+  "reference_event_registry": {
+    "registry_id": "KRI-REFERENCE-EVENTS-001",
+    "event_count": 0,
+    "events": [],
+    "event_types": [
+      "asset-discovery",
+      "asset-access",
+      "citation",
+      "quotation",
+      "summary",
+      "translation",
+      "reasoning-reuse",
+      "structural-reuse",
+      "derivative-creation",
+      "validation-reuse",
+      "external-response-use",
+      "knowledge-transfer",
+      "reported-training-use"
+    ],
+    "observation_types": [
+      "directly-observed",
+      "self-reported",
+      "third-party-reported",
+      "inferred",
+      "simulated"
+    ],
+    "event_statuses": [
+      "reported",
+      "documented",
+      "verified-within-scope",
+      "disputed",
+      "invalidated"
+    ],
+    "event_record_model": {
+      "id_pattern": "^KRI-REF-[0-9]{3,}$",
+      "required_fields": [
+        "id",
+        "event_type",
+        "asset_ref",
+        "observation_type",
+        "event_status",
+        "documented_basis_refs",
+        "recorded_at"
+      ],
+      "optional_fields": [
+        "actor_ref",
+        "actor_type",
+        "source_system",
+        "destination_system",
+        "research_ref",
+        "session_ref",
+        "output_asset_ref",
+        "occurred_at",
+        "usage_policy_ref",
+        "usage_policy_version",
+        "attribution_ref",
+        "transit_passport_ref",
+        "resource_event_refs",
+        "limitations"
+      ]
+    },
+    "event_idempotency_required": true,
+    "duplicate_events_must_not_be_counted_as_new_usage": true,
+    "actor_identity_may_be_unknown": true,
+    "inferred_events_must_not_be_reported_as_verified": true,
+    "simulated_events_excluded_from_actual_usage_counts": true,
+    "asset_discovery_implies_asset_reuse": false,
+    "asset_access_implies_citation": false,
+    "citation_implies_model_training": false,
+    "similar_ai_output_implies_source_access": false,
+    "unobserved_external_usage_must_not_be_fabricated": true,
+    "global_reference_tracking_guaranteed": false
+  },
+  "knowledge_transit": {
+    "framework_ref": "KTP",
+    "integration_status": "planned",
+    "passport_count": 0,
+    "passports": [],
+    "passport_record_model": {
+      "id_pattern": "^KRI-KTP-[0-9]{3,}$",
+      "required_fields": [
+        "id",
+        "asset_ref",
+        "source_system",
+        "destination_system",
+        "transfer_type",
+        "transfer_status",
+        "recorded_at"
+      ],
+      "optional_fields": [
+        "sender_ref",
+        "recipient_ref",
+        "source_version",
+        "destination_version",
+        "origin_attribution_ref",
+        "source_content_hash",
+        "destination_content_hash",
+        "hash_algorithm",
+        "transformation_description",
+        "usage_policy_ref",
+        "usage_policy_version",
+        "semantic_integrity_status",
+        "reference_event_ref",
+        "signature_ref"
+      ],
+      "transfer_types": [
+        "reference-transfer",
+        "document-transfer",
+        "structured-knowledge-transfer",
+        "reasoning-summary-transfer",
+        "derived-asset-transfer"
+      ],
+      "transfer_statuses": [
+        "planned",
+        "reported",
+        "documented",
+        "verified-within-scope",
+        "failed",
+        "invalidated"
+      ],
+      "semantic_integrity_statuses": [
+        "not-assessed",
+        "preserved-within-scope",
+        "partially-preserved",
+        "modified",
+        "verification-failed"
+      ]
+    },
+    "knowledge_origin_preservation_required": true,
+    "material_transformation_disclosure_required": true,
+    "usage_conditions_preservation_required": true,
+    "transfer_implies_semantic_identity": false,
+    "transfer_implies_new_usage_permission": false,
+    "digital_signature_supported_by_design": true,
+    "digital_signature_required_for_initial_version": false,
+    "cryptographic_verification_status": "not-implemented"
+  },
+  "reference_economy": {
+    "framework_refs": [
+      "Royalty-OS",
+      "Kazene",
+      "RCV-Ledger"
+    ],
+    "conceptual_model": "knowledge-reference-and-reuse-economy",
+    "objective": "To investigate knowledge value through documented reference, reuse, contribution, and circulation rather than access volume alone.",
+    "objective_ja": "単純な閲覧数だけではなく、参照、再利用、貢献および循環を通じた知識の価値を研究する。",
+    "metrics": [
+      "documented-reference-count",
+      "verified-reuse-count",
+      "distinct-referencing-assets",
+      "cross-domain-reuse-count",
+      "derived-asset-count",
+      "provenance-completeness",
+      "negative-knowledge-reuse-count"
+    ],
+    "metric_scope": "observable-and-registered-events-only",
+    "metrics_are_global_usage_estimates": false,
+    "unobserved_usage_count_is_zero": false,
+    "raw_reference_count_is_sole_value_indicator": false,
+    "verified_reference_implies_financial_value": false,
+    "self_reference_identification_supported": true,
+    "automated_duplicate_reference_detection": "planned",
+    "reference_manipulation_detection": "planned",
+    "external_ai_reference_observation": "unverified"
+  },
+  "value_circulation": {
+    "framework_refs": [
+      "Royalty-OS",
+      "SAP",
+      "RRAP",
+      "RCV-Ledger"
+    ],
+    "integration_status": "planned",
+    "value_event_count": 0,
+    "value_events": [],
+    "value_categories": [
+      "contribution-recognition",
+      "knowledge-reuse",
+      "resource-savings",
+      "research-feedback",
+      "virtual-reward",
+      "monetary-value"
+    ],
+    "value_record_model": {
+      "id_pattern": "^KRI-VAL-[0-9]{3,}$",
+      "required_fields": [
+        "id",
+        "asset_ref",
+        "value_category",
+        "assessment_status",
+        "documented_basis_refs",
+        "recorded_at"
+      ],
+      "optional_fields": [
+        "reference_event_refs",
+        "attribution_refs",
+        "contributor_refs",
+        "resource_event_refs",
+        "value_amount",
+        "value_unit",
+        "currency",
+        "assessment_method",
+        "agreement_ref",
+        "payment_ref",
+        "limitations"
+      ],
+      "assessment_statuses": [
+        "not-assessed",
+        "estimated",
+        "simulated",
+        "documented",
+        "verified-within-scope",
+        "disputed",
+        "invalidated"
+      ],
+      "unknown_value_amount": null,
+      "numeric_value_requires_unit": true,
+      "numeric_value_requires_assessment_method": true,
+      "monetary_payment_claim_requires_documented_basis": true
+    },
+    "reasoning_resources_and_economic_value_separated": true,
+    "virtual_rewards_and_currency_separated": true,
+    "virtual_rewards_convertible_to_currency_by_default": false,
+    "virtual_rewards_transferable_by_default": false,
+    "automatic_royalty_calculation_enabled": false,
+    "automatic_payment_enabled": false,
+    "automatic_financial_commitment_allowed": false,
+    "reference_creates_automatic_payment_obligation": false,
+    "contribution_creates_automatic_payment_obligation": false,
+    "monetary_distribution_requires_valid_agreement": true,
+    "monetary_distribution_requires_human_approval": true,
+    "actual_financial_transactions_require_external_verification": true,
+    "external_ledger_locator": null
+  },
+  "resource_attribution": {
+    "framework_refs": [
+      "RRG",
+      "RRAP",
+      "RP-LOG",
+      "RCV-Ledger"
+    ],
+    "integration_status": "planned",
+    "resource_contribution_types": [
+      "human-time",
+      "human-attention",
+      "computation",
+      "model-invocation",
+      "information-retrieval",
+      "validation",
+      "knowledge-provision"
+    ],
+    "resource_record_fields": [
+      "contributor_ref",
+      "research_ref",
+      "reasoning_ref",
+      "resource_event_refs",
+      "resource_type",
+      "quantity",
+      "unit",
+      "measurement_type",
+      "measurement_method"
+    ],
+    "measurement_types": [
+      "directly-measured",
+      "provider-reported",
+      "derived",
+      "estimated",
+      "simulated",
+      "unavailable"
+    ],
+    "unknown_values_must_not_default_to_zero": true,
+    "different_resource_units_must_not_be_added_without_conversion": true,
+    "resource_consumption_implies_knowledge_value": false,
+    "resource_savings_claim_requires_comparable_baseline": true,
+    "external_accounting_references_require_explicit_locator": true
+  },
+  "attribution_verification_policy": {
+    "verification_stages": [
+      {
+        "id": "AVS-01",
+        "name": "Asset Identification"
+      },
+      {
+        "id": "AVS-02",
+        "name": "Source Resolution"
+      },
+      {
+        "id": "AVS-03",
+        "name": "Origin Review"
+      },
+      {
+        "id": "AVS-04",
+        "name": "Contributor Identification"
+      },
+      {
+        "id": "AVS-05",
+        "name": "Contribution Evidence Review"
+      },
+      {
+        "id": "AVS-06",
+        "name": "Lineage Verification"
+      },
+      {
+        "id": "AVS-07",
+        "name": "Usage Conditions Review"
+      },
+      {
+        "id": "AVS-08",
+        "name": "Rights and Limitations Review"
+      },
+      {
+        "id": "AVS-09",
+        "name": "Human Approval"
+      }
+    ],
+    "verification_scope_required": true,
+    "verification_method_required": true,
+    "source_integrity_review_required": true,
+    "conflicting_origin_claims_must_be_disclosed": true,
+    "ai_generated_attribution_is_automatic_evidence": false,
+    "cryptographic_integrity_implies_factual_correctness": false,
+    "human_final_approval_required": true
+  },
+  "dispute_resolution": {
+    "dispute_count": 0,
+    "disputes": [],
+    "dispute_types": [
+      "origin-dispute",
+      "contributor-dispute",
+      "derivation-dispute",
+      "source-identity-dispute",
+      "usage-condition-dispute",
+      "semantic-integrity-dispute",
+      "contribution-weight-dispute",
+      "value-distribution-dispute"
+    ],
+    "dispute_statuses": [
+      "open",
+      "under-review",
+      "partially-resolved",
+      "resolved",
+      "deferred",
+      "withdrawn"
+    ],
+    "dispute_record_fields": [
+      "id",
+      "target_refs",
+      "dispute_type",
+      "reported_by",
+      "statement",
+      "supporting_source_refs",
+      "counterargument_refs",
+      "dispute_status",
+      "resolution",
+      "recorded_at"
+    ],
+    "conflicting_claims_preserved": true,
+    "disputed_attribution_must_be_identified": true,
+    "disputed_records_must_not_be_presented_as_confirmed": true,
+    "automatic_dispute_resolution_allowed": false,
+    "human_review_required": true,
+    "internal_resolution_implies_binding_legal_judgment": false,
+    "external_resolution_supported": true
+  },
+  "revision_policy": {
+    "revision_supported": true,
+    "correction_supported": true,
+    "withdrawal_supported": true,
+    "supersession_supported": true,
+    "revision_triggers": [
+      "new-source-discovery",
+      "incorrect-origin",
+      "missing-contributor",
+      "incorrect-contribution",
+      "lineage-correction",
+      "usage-condition-change",
+      "rights-conflict",
+      "duplicate-event",
+      "invalidated-evidence",
+      "human-review"
+    ],
+    "required_revision_fields": [
+      "previous_version",
+      "new_version",
+      "revision_date",
+      "revision_reason",
+      "changed_sections",
+      "affected_asset_refs",
+      "review_status"
+    ],
+    "minor_correction_retains_attribution_id": true,
+    "substantively_new_record_requires_new_id": true,
+    "previous_versions_preserved_where_permitted": true,
+    "silent_replacement_allowed": false,
+    "dependent_record_reassessment_required": true,
+    "human_approval_required_for_canonical_revision": true
+  },
+  "privacy_policy": {
+    "data_minimization_required": true,
+    "public_research_alias_supported": true,
+    "private_legal_name_publication_required": false,
+    "personal_information_publication_requires_permission": true,
+    "private_dialogue_publication_requires_review": true,
+    "confidential_source_publication_allowed_by_default": false,
+    "authentication_secrets_in_records_allowed": false,
+    "private_internal_reasoning_collection_allowed": false,
+    "external_user_tracking_allowed_by_default": false,
+    "unauthorized_identity_correlation_allowed": false,
+    "withdrawal_and_correction_supported": true,
+    "retention_subject_to_privacy_and_legal_constraints": true,
+    "human_publication_approval_required": true
+  },
+  "reference_policy": {
+    "canonical_attribution_registry": "attribution/registry.json",
+    "canonical_concept_registry": "concepts/registry.json",
+    "canonical_concept_graph": "concepts/concept-graph.json",
+    "canonical_research_registry": "research/registry.json",
+    "canonical_experiment_registry": "experiments/registry.json",
+    "canonical_evidence_registry": "evidence/registry.json",
+    "canonical_reasoning_registry": "reasoning/registry.json",
+    "canonical_human_registry": "researchers/human-registry.json",
+    "canonical_agent_registry": "agents/registry.json",
+    "canonical_access_manifest": ".well-known/kazene-access.json",
+    "asset_to_attribution_mapping_authority": "attribution/registry.json",
+    "asset_attribution_ref_role": "optional-reverse-index",
+    "contributor_attribution_refs_role": "optional-reverse-index",
+    "reverse_index_synchronization": "planned",
+    "defaults_apply_when_field_omitted": true,
+    "explicit_values_override_defaults": true,
+    "empty_reference_arrays_allowed": true,
+    "unknown_attribution_ref_allowed_as_null": true,
+    "nonempty_internal_entity_references_must_resolve": true,
+    "external_references_require_explicit_locator": true,
+    "planned_reference_paths_allowed": true,
+    "unconfirmed_source_urls_allowed": false
+  },
+  "integrity_rules": {
+    "unique_attribution_ids": true,
+    "unique_lineage_ids": true,
+    "unique_reference_event_ids": true,
+    "unique_passport_ids": true,
+    "unique_value_event_ids": true,
+    "record_count_must_match": true,
+    "lineage_edge_count_must_match": true,
+    "reference_event_count_must_match": true,
+    "passport_count_must_match": true,
+    "value_event_count_must_match": true,
+    "dispute_count_must_match": true,
+    "registered_asset_types_required": true,
+    "registered_contribution_types_required": true,
+    "registered_relationship_types_required": true,
+    "internal_asset_references_must_resolve": true,
+    "human_contributor_references_must_resolve": true,
+    "ai_contributor_references_must_resolve": true,
+    "research_references_must_resolve": true,
+    "concept_references_must_resolve": true,
+    "evidence_references_must_resolve": true,
+    "reasoning_references_must_resolve": true,
+    "lineage_endpoints_must_resolve": true,
+    "attribution_references_must_resolve": true,
+    "reference_event_references_must_resolve": true,
+    "passport_references_must_resolve": true,
+    "derived_relationships_require_documented_basis": true,
+    "derivation_cycles_allowed": false,
+    "revision_cycles_allowed": false,
+    "reference_cycles_allowed": true,
+    "approved_records_require_human_approval": true,
+    "verified_records_require_verification_record": true,
+    "confirmed_contributions_require_documented_basis": true,
+    "ai_final_approval_allowed": false,
+    "numeric_contribution_weights_require_method": true,
+    "numeric_value_estimates_require_method": true,
+    "unknown_contribution_weights_must_not_default_to_zero": true,
+    "unknown_economic_values_must_not_default_to_zero": true,
+    "inferred_usage_must_not_be_reported_as_verified": true,
+    "simulated_usage_must_not_be_reported_as_actual": true,
+    "simulated_value_must_not_be_reported_as_revenue": true,
+    "financial_obligations_must_not_be_inferred_from_references": true,
+    "unverified_origin_claims_must_not_be_presented_as_confirmed": true,
+    "unknown_sources_must_not_be_fabricated": true,
+    "human_approval_must_not_be_fabricated": true
+  },
+  "implementation": {
+    "registry_definition": "draft",
+    "attribution_record_registration": "empty",
+    "lineage_registration": "empty",
+    "reference_event_registration": "empty",
+    "knowledge_transit_registration": "empty",
+    "value_event_registration": "empty",
+    "dispute_registration": "empty",
+    "structural_dna_integration": "planned",
+    "sap_integration": "planned",
+    "ktp_integration": "planned",
+    "royalty_os_integration": "planned",
+    "rrap_integration": "planned",
+    "rcv_ledger_integration": "planned",
+    "contribution_assessment": "initial-design",
+    "source_verification": "not-started",
+    "reverse_index_synchronization": "planned",
+    "schema_validation": "planned",
+    "cross_registry_validation": "planned",
+    "automated_attribution_engine": "not-implemented",
+    "external_reference_tracking": "not-implemented",
+    "cryptographic_verification": "not-implemented",
+    "automatic_royalty_distribution": "not-implemented",
+    "external_agent_discovery": "unverified",
+    "operational_enforcement_guaranteed": false
+  }
+}
