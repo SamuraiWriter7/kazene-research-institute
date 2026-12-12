@@ -1,0 +1,1988 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "KRI Evidence Registry Schema",
+  "description": "JSON Schema for research claims, evidence records, counterevidence, evidence quality assessments, verification records, and claim assessments within Kazene Research Institute.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "registry_id",
+    "institute_id",
+    "version",
+    "registry_type",
+    "status",
+    "metadata",
+    "registry_policy",
+    "status_model",
+    "evidence_types",
+    "evidence_relationship_types",
+    "claim_defaults",
+    "claim_count",
+    "claims",
+    "evidence_count",
+    "evidence",
+    "assessment_count",
+    "assessments",
+    "evidence_record_model",
+    "assessment_record_model",
+    "evidence_quality_framework",
+    "evidence_independence_policy",
+    "verification_policy",
+    "counterevidence_policy",
+    "evidence_boundary_policy",
+    "claim_update_policy",
+    "reference_policy",
+    "integrity_rules",
+    "implementation"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "registry_id": {
+      "const": "KRI-EVIDENCE-REGISTRY-001"
+    },
+    "institute_id": {
+      "const": "kri-001"
+    },
+    "version": {
+      "$ref": "#/$defs/version"
+    },
+    "registry_type": {
+      "const": "research-evidence-registry"
+    },
+    "status": {
+      "$ref": "#/$defs/researchStatus"
+    },
+    "metadata": {
+      "type": "object"
+    },
+    "registry_policy": {
+      "type": "object"
+    },
+    "status_model": {
+      "type": "object"
+    },
+    "evidence_types": {
+      "type": "object"
+    },
+    "evidence_relationship_types": {
+      "type": "object"
+    },
+    "claim_defaults": {
+      "$ref": "#/$defs/claimDefaults"
+    },
+    "claim_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "claims": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/claim"
+      }
+    },
+    "evidence_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "evidence": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/evidenceRecord"
+      }
+    },
+    "assessment_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "assessments": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/assessmentRecord"
+      }
+    },
+    "evidence_record_model": {
+      "type": "object"
+    },
+    "assessment_record_model": {
+      "type": "object"
+    },
+    "evidence_quality_framework": {
+      "$ref": "#/$defs/evidenceQualityFramework"
+    },
+    "evidence_independence_policy": {
+      "type": "object"
+    },
+    "verification_policy": {
+      "type": "object"
+    },
+    "counterevidence_policy": {
+      "type": "object"
+    },
+    "evidence_boundary_policy": {
+      "type": "object"
+    },
+    "claim_update_policy": {
+      "type": "object"
+    },
+    "reference_policy": {
+      "type": "object"
+    },
+    "integrity_rules": {
+      "type": "object"
+    },
+    "implementation": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": true,
+  "$defs": {
+    "nonEmptyString": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "nullableString": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "dateTime": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "nullableDateTime": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/dateTime"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "claimId": {
+      "type": "string",
+      "pattern": "^KRI-CLM-[0-9]{3,}$"
+    },
+    "evidenceId": {
+      "type": "string",
+      "pattern": "^KRI-EVD-[0-9]{3,}$"
+    },
+    "assessmentId": {
+      "type": "string",
+      "pattern": "^KRI-ASM-[0-9]{3,}$"
+    },
+    "researchId": {
+      "type": "string",
+      "pattern": "^KRI-RES-[0-9]{3,}$"
+    },
+    "hypothesisId": {
+      "type": "string",
+      "pattern": "^KRI-HYP-[0-9]{3,}$"
+    },
+    "experimentId": {
+      "type": "string",
+      "pattern": "^KRI-EXP-[0-9]{3,}$"
+    },
+    "reasoningId": {
+      "type": "string",
+      "pattern": "^KRI-RSN-[0-9]{3,}$"
+    },
+    "attributionId": {
+      "type": "string",
+      "pattern": "^KRI-ATR-[0-9]{3,}$"
+    },
+    "conceptId": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_-]*$",
+      "maxLength": 128
+    },
+    "humanResearcherId": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+    },
+    "researchStatus": {
+      "enum": [
+        "proposed",
+        "hypothesis",
+        "draft",
+        "experimental",
+        "validated",
+        "refuted",
+        "deprecated",
+        "archived"
+      ]
+    },
+    "claimType": {
+      "enum": [
+        "empirical-claim",
+        "theoretical-claim",
+        "mathematical-claim",
+        "hypothesis",
+        "design-proposal",
+        "conceptual-claim",
+        "policy-proposal"
+      ]
+    },
+    "evidenceStatus": {
+      "enum": [
+        "candidate",
+        "under-review",
+        "accepted",
+        "rejected",
+        "invalidated",
+        "withdrawn",
+        "archived"
+      ]
+    },
+    "verificationStatus": {
+      "enum": [
+        "unverified",
+        "under-review",
+        "verified-within-scope",
+        "verification-failed"
+      ]
+    },
+    "claimAssessment": {
+      "enum": [
+        "not-assessed",
+        "insufficient-evidence",
+        "supported",
+        "partially-supported",
+        "inconclusive",
+        "contested",
+        "not-supported",
+        "refuted"
+      ]
+    },
+    "reviewStatus": {
+      "enum": [
+        "draft",
+        "under-review",
+        "human-approved",
+        "rejected",
+        "superseded",
+        "withdrawn"
+      ]
+    },
+    "approvalStatus": {
+      "enum": [
+        "pending-human-approval",
+        "approved",
+        "rejected",
+        "revoked"
+      ]
+    },
+    "evidenceType": {
+      "enum": [
+        "experimental-result",
+        "structural-validation",
+        "mathematical-proof",
+        "peer-reviewed-publication",
+        "preprint",
+        "technical-report",
+        "benchmark-result",
+        "observational-record",
+        "simulation-result",
+        "source-document"
+      ]
+    },
+    "evidenceRelationship": {
+      "enum": [
+        "supports",
+        "partially_supports",
+        "contradicts",
+        "limits",
+        "contextualizes",
+        "inconclusive"
+      ]
+    },
+    "stringArray": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/nonEmptyString"
+      }
+    },
+    "nonEmptyStringArray": {
+      "$ref": "#/$defs/stringArray",
+      "minItems": 1
+    },
+    "conceptReferenceArray": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/conceptId"
+      }
+    },
+    "researchReferenceArray": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/researchId"
+      }
+    },
+    "experimentReferenceArray": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/experimentId"
+      }
+    },
+    "evidenceReferenceArray": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/evidenceId"
+      }
+    },
+    "assessmentReferenceArray": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/assessmentId"
+      }
+    },
+    "nullableAttributionReference": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/attributionId"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "nullableConfidence": {
+      "anyOf": [
+        {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "claimDefaults": {
+      "type": "object",
+      "required": [
+        "claim_type",
+        "status",
+        "assessment",
+        "verification_status",
+        "confidence",
+        "confidence_method",
+        "responsible_researcher",
+        "approval_status",
+        "evidence_refs",
+        "counterevidence_refs",
+        "assessment_refs",
+        "attribution_ref"
+      ],
+      "properties": {
+        "claim_type": {
+          "const": "hypothesis"
+        },
+        "status": {
+          "const": "hypothesis"
+        },
+        "assessment": {
+          "const": "not-assessed"
+        },
+        "verification_status": {
+          "const": "unverified"
+        },
+        "confidence": {
+          "type": "null"
+        },
+        "confidence_method": {
+          "type": "null"
+        },
+        "responsible_researcher": {
+          "$ref": "#/$defs/humanResearcherId"
+        },
+        "approval_status": {
+          "const": "pending-human-approval"
+        },
+        "evidence_refs": {
+          "const": []
+        },
+        "counterevidence_refs": {
+          "const": []
+        },
+        "assessment_refs": {
+          "const": []
+        },
+        "attribution_ref": {
+          "type": "null"
+        }
+      },
+      "additionalProperties": true
+    },
+    "claim": {
+      "title": "KRI Research Claim",
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "name_ja",
+        "research_ref",
+        "concept_refs",
+        "statement",
+        "statement_ja",
+        "experiment_refs",
+        "applicable_scope",
+        "limitations"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/claimId"
+        },
+        "name": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "name_ja": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "research_ref": {
+          "$ref": "#/$defs/researchId"
+        },
+        "hypothesis_ref": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/hypothesisId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "concept_refs": {
+          "$ref": "#/$defs/conceptReferenceArray",
+          "minItems": 1
+        },
+        "statement": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "statement_ja": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "claim_type": {
+          "$ref": "#/$defs/claimType"
+        },
+        "status": {
+          "$ref": "#/$defs/researchStatus"
+        },
+        "assessment": {
+          "$ref": "#/$defs/claimAssessment"
+        },
+        "verification_status": {
+          "$ref": "#/$defs/verificationStatus"
+        },
+        "experiment_refs": {
+          "$ref": "#/$defs/experimentReferenceArray"
+        },
+        "evidence_refs": {
+          "$ref": "#/$defs/evidenceReferenceArray"
+        },
+        "counterevidence_refs": {
+          "$ref": "#/$defs/evidenceReferenceArray"
+        },
+        "assessment_refs": {
+          "$ref": "#/$defs/assessmentReferenceArray"
+        },
+        "applicable_scope": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "conditions": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "limitations": {
+          "$ref": "#/$defs/nonEmptyStringArray"
+        },
+        "remaining_uncertainty": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "confidence": {
+          "$ref": "#/$defs/nullableConfidence"
+        },
+        "confidence_method": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "confidence_rationale": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "responsible_researcher": {
+          "$ref": "#/$defs/humanResearcherId"
+        },
+        "approval_status": {
+          "$ref": "#/$defs/approvalStatus"
+        },
+        "approved_by": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "approved_at": {
+          "$ref": "#/$defs/nullableDateTime"
+        },
+        "record_version": {
+          "$ref": "#/$defs/version"
+        },
+        "attribution_ref": {
+          "$ref": "#/$defs/nullableAttributionReference"
+        }
+      },
+      "additionalProperties": true,
+      "allOf": [
+        {
+          "if": {
+            "anyOf": [
+              {
+                "not": {
+                  "required": ["claim_type"]
+                }
+              },
+              {
+                "properties": {
+                  "claim_type": {
+                    "const": "hypothesis"
+                  }
+                },
+                "required": ["claim_type"]
+              }
+            ]
+          },
+          "then": {
+            "required": ["hypothesis_ref"],
+            "properties": {
+              "hypothesis_ref": {
+                "$ref": "#/$defs/hypothesisId"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "validated",
+                  "refuted"
+                ]
+              }
+            },
+            "required": ["status"]
+          },
+          "then": {
+            "required": [
+              "assessment",
+              "verification_status",
+              "conditions",
+              "approval_status",
+              "approved_by",
+              "approved_at",
+              "record_version"
+            ],
+            "properties": {
+              "verification_status": {
+                "const": "verified-within-scope"
+              },
+              "conditions": {
+                "minItems": 1
+              },
+              "approval_status": {
+                "const": "approved"
+              },
+              "approved_by": {
+                "$ref": "#/$defs/humanResearcherId"
+              },
+              "approved_at": {
+                "$ref": "#/$defs/dateTime"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "validated"
+              }
+            },
+            "required": ["status"]
+          },
+          "then": {
+            "properties": {
+              "assessment": {
+                "const": "supported"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "refuted"
+              }
+            },
+            "required": ["status"]
+          },
+          "then": {
+            "properties": {
+              "assessment": {
+                "const": "refuted"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "confidence": {
+                "type": "number"
+              }
+            },
+            "required": ["confidence"]
+          },
+          "then": {
+            "required": [
+              "confidence_method",
+              "confidence_rationale"
+            ],
+            "properties": {
+              "confidence_method": {
+                "$ref": "#/$defs/nonEmptyString"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "source": {
+      "title": "Evidence Source",
+      "type": "object",
+      "required": [
+        "source_type",
+        "locator",
+        "retrieved_at"
+      ],
+      "properties": {
+        "source_type": {
+          "enum": [
+            "internal-experiment",
+            "repository-artifact",
+            "external-publication",
+            "external-dataset",
+            "technical-document",
+            "direct-observation"
+          ]
+        },
+        "locator": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "retrieved_at": {
+          "$ref": "#/$defs/dateTime"
+        },
+        "title": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "author": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            {
+              "$ref": "#/$defs/nonEmptyStringArray"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "publication_date": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "source_version": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "repository_revision": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "content_hash": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "hash_algorithm": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "license": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "access_conditions": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "peer_review_status": {
+          "enum": [
+            "unknown",
+            "not-peer-reviewed",
+            "peer-reviewed-confirmed"
+          ]
+        },
+        "peer_review_verification_ref": {
+          "$ref": "#/$defs/nonEmptyString"
+        }
+      },
+      "dependentRequired": {
+        "content_hash": ["hash_algorithm"]
+      },
+      "additionalProperties": true
+    },
+    "observation": {
+      "type": "object",
+      "required": [
+        "summary",
+        "observation_type"
+      ],
+      "properties": {
+        "summary": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "observation_type": {
+          "enum": [
+            "directly-measured",
+            "derived",
+            "estimated",
+            "simulated",
+            "qualitative",
+            "formal-derivation"
+          ]
+        },
+        "observed_at": {
+          "$ref": "#/$defs/nullableDateTime"
+        },
+        "measurement_method": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "observation_conditions": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "interpretation": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "uncertainty": {
+          "type": [
+            "number",
+            "string",
+            "object",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": true
+    },
+    "provenance": {
+      "title": "Evidence Provenance",
+      "type": "object",
+      "required": [
+        "origin",
+        "recorded_by",
+        "collection_method"
+      ],
+      "properties": {
+        "origin": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "recorded_by": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "collection_method": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "human_contributors": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "ai_assistance": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/nonEmptyString"
+              },
+              {
+                "type": "object"
+              }
+            ]
+          }
+        },
+        "derived_from": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "original_artifact_ref": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "transformation_history": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/nonEmptyString"
+              },
+              {
+                "type": "object"
+              }
+            ]
+          }
+        },
+        "attribution_ref": {
+          "$ref": "#/$defs/nullableAttributionReference"
+        }
+      },
+      "additionalProperties": true
+    },
+    "measurement": {
+      "type": "object",
+      "required": [
+        "name",
+        "value",
+        "unit",
+        "measurement_type",
+        "measurement_method"
+      ],
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "value": {
+          "type": [
+            "number",
+            "string",
+            "boolean",
+            "null"
+          ]
+        },
+        "unit": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "measurement_type": {
+          "enum": [
+            "directly-measured",
+            "derived",
+            "estimated",
+            "simulated",
+            "qualitative"
+          ]
+        },
+        "measurement_method": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "source_ref": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "sample_count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "uncertainty": {
+          "type": [
+            "number",
+            "string",
+            "object",
+            "null"
+          ]
+        },
+        "unavailable_reason": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "conditions": {
+          "$ref": "#/$defs/stringArray"
+        }
+      },
+      "additionalProperties": true,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            },
+            "required": ["value"]
+          },
+          "then": {
+            "required": ["unavailable_reason"]
+          },
+          "else": {
+            "required": ["source_ref"],
+            "properties": {
+              "source_ref": {
+                "$ref": "#/$defs/nonEmptyString"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "qualityRating": {
+      "enum": [
+        "not-assessed",
+        "insufficient",
+        "limited",
+        "adequate",
+        "strong",
+        "not-applicable"
+      ]
+    },
+    "qualityDimensionDefinition": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "name_ja",
+        "description"
+      ],
+      "properties": {
+        "id": {
+          "enum": [
+            "EQ-01",
+            "EQ-02",
+            "EQ-03",
+            "EQ-04",
+            "EQ-05",
+            "EQ-06",
+            "EQ-07",
+            "EQ-08"
+          ]
+        },
+        "name": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "name_ja": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "description": {
+          "$ref": "#/$defs/nonEmptyString"
+        }
+      },
+      "additionalProperties": true
+    },
+    "evidenceQualityFramework": {
+      "type": "object",
+      "required": [
+        "framework_id",
+        "version",
+        "status",
+        "dimensions",
+        "dimension_ratings",
+        "numeric_scoring_required",
+        "automatic_total_score",
+        "assessment_rationale_required"
+      ],
+      "properties": {
+        "framework_id": {
+          "const": "KRI-EQF-001"
+        },
+        "version": {
+          "$ref": "#/$defs/version"
+        },
+        "status": {
+          "$ref": "#/$defs/researchStatus"
+        },
+        "dimensions": {
+          "type": "array",
+          "minItems": 8,
+          "maxItems": 8,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/qualityDimensionDefinition"
+          }
+        },
+        "dimension_ratings": {
+          "type": "array",
+          "minItems": 6,
+          "maxItems": 6,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/qualityRating"
+          }
+        },
+        "numeric_scoring_required": {
+          "const": false
+        },
+        "automatic_total_score": {
+          "const": false
+        },
+        "assessment_rationale_required": {
+          "const": true
+        },
+        "dimension_not_applicable_requires_reason": {
+          "const": true
+        },
+        "weights_defined": {
+          "type": "boolean"
+        },
+        "quality_rating_is_probability_of_truth": {
+          "const": false
+        }
+      },
+      "additionalProperties": true
+    },
+    "qualityDimensionAssessment": {
+      "type": "object",
+      "required": [
+        "dimension_id",
+        "rating",
+        "rationale"
+      ],
+      "properties": {
+        "dimension_id": {
+          "enum": [
+            "EQ-01",
+            "EQ-02",
+            "EQ-03",
+            "EQ-04",
+            "EQ-05",
+            "EQ-06",
+            "EQ-07",
+            "EQ-08"
+          ]
+        },
+        "rating": {
+          "$ref": "#/$defs/qualityRating"
+        },
+        "rationale": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "supporting_refs": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "limitations": {
+          "$ref": "#/$defs/stringArray"
+        }
+      },
+      "additionalProperties": true
+    },
+    "qualityAssessment": {
+      "title": "Evidence Quality Assessment",
+      "type": "object",
+      "required": [
+        "framework_id",
+        "framework_version",
+        "dimensions",
+        "assessed_by",
+        "assessed_at"
+      ],
+      "properties": {
+        "framework_id": {
+          "const": "KRI-EQF-001"
+        },
+        "framework_version": {
+          "$ref": "#/$defs/version"
+        },
+        "dimensions": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 8,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/qualityDimensionAssessment"
+          }
+        },
+        "assessed_by": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "assessed_at": {
+          "$ref": "#/$defs/dateTime"
+        },
+        "overall_summary": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "limitations": {
+          "$ref": "#/$defs/stringArray"
+        }
+      },
+      "not": {
+        "anyOf": [
+          {
+            "required": ["automatic_total_score"]
+          },
+          {
+            "required": ["probability_of_truth"]
+          }
+        ]
+      },
+      "additionalProperties": true
+    },
+    "independenceAssessment": {
+      "type": "object",
+      "required": [
+        "status",
+        "rationale"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "not-assessed",
+            "independent-within-scope",
+            "partially-dependent",
+            "dependent",
+            "unknown"
+          ]
+        },
+        "rationale": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "common_origin_refs": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "related_evidence_refs": {
+          "$ref": "#/$defs/evidenceReferenceArray"
+        },
+        "applicable_scope": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "limitations": {
+          "$ref": "#/$defs/stringArray"
+        }
+      },
+      "additionalProperties": true
+    },
+    "verificationRecord": {
+      "type": "object",
+      "required": [
+        "method",
+        "scope",
+        "conditions",
+        "reviewed_by",
+        "reviewed_at",
+        "result",
+        "limitations"
+      ],
+      "properties": {
+        "method": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "scope": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "conditions": {
+          "$ref": "#/$defs/nonEmptyStringArray"
+        },
+        "reviewed_by": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "reviewed_at": {
+          "$ref": "#/$defs/dateTime"
+        },
+        "result": {
+          "enum": [
+            "verified-within-scope",
+            "verification-failed",
+            "inconclusive"
+          ]
+        },
+        "limitations": {
+          "$ref": "#/$defs/nonEmptyStringArray"
+        },
+        "supporting_refs": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "remaining_uncertainty": {
+          "$ref": "#/$defs/stringArray"
+        }
+      },
+      "additionalProperties": true
+    },
+    "humanReview": {
+      "type": "object",
+      "required": [
+        "reviewed_by",
+        "reviewed_at",
+        "decision",
+        "rationale"
+      ],
+      "properties": {
+        "reviewed_by": {
+          "$ref": "#/$defs/humanResearcherId"
+        },
+        "reviewed_at": {
+          "$ref": "#/$defs/dateTime"
+        },
+        "decision": {
+          "enum": [
+            "accepted",
+            "rejected",
+            "deferred",
+            "invalidated",
+            "withdrawn"
+          ]
+        },
+        "rationale": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "limitations": {
+          "$ref": "#/$defs/stringArray"
+        }
+      },
+      "additionalProperties": true
+    },
+    "evidenceRecord": {
+      "title": "KRI Evidence Record",
+      "description": "An individually identified evidence record with source, observation, provenance, scope, and verification state.",
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "evidence_type",
+        "status",
+        "verification_status",
+        "source",
+        "observation",
+        "applicable_scope",
+        "conditions",
+        "limitations",
+        "provenance",
+        "record_version",
+        "recorded_at"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/evidenceId"
+        },
+        "title": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "title_ja": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "evidence_type": {
+          "$ref": "#/$defs/evidenceType"
+        },
+        "status": {
+          "$ref": "#/$defs/evidenceStatus"
+        },
+        "verification_status": {
+          "$ref": "#/$defs/verificationStatus"
+        },
+        "source": {
+          "$ref": "#/$defs/source"
+        },
+        "observation": {
+          "$ref": "#/$defs/observation"
+        },
+        "applicable_scope": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "conditions": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "limitations": {
+          "$ref": "#/$defs/nonEmptyStringArray"
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        },
+        "record_version": {
+          "$ref": "#/$defs/version"
+        },
+        "recorded_at": {
+          "$ref": "#/$defs/dateTime"
+        },
+        "research_refs": {
+          "$ref": "#/$defs/researchReferenceArray"
+        },
+        "experiment_refs": {
+          "$ref": "#/$defs/experimentReferenceArray"
+        },
+        "execution_record_ref": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "measurements": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/measurement"
+          }
+        },
+        "assumptions": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "methodology": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            {
+              "type": "object",
+              "minProperties": 1
+            }
+          ]
+        },
+        "reproducibility": {
+          "type": "object"
+        },
+        "quality_assessment": {
+          "$ref": "#/$defs/qualityAssessment"
+        },
+        "independence_assessment": {
+          "$ref": "#/$defs/independenceAssessment"
+        },
+        "verification_record": {
+          "$ref": "#/$defs/verificationRecord"
+        },
+        "human_review": {
+          "$ref": "#/$defs/humanReview"
+        },
+        "validation_artifact_ref": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "derivation_ref": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "benchmark_ref": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "evaluation_conditions": {
+          "$ref": "#/$defs/nonEmptyStringArray"
+        },
+        "simulation_model_ref": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "simulation_assumptions": {
+          "$ref": "#/$defs/nonEmptyStringArray"
+        },
+        "attribution_ref": {
+          "$ref": "#/$defs/nullableAttributionReference"
+        },
+        "supersedes": {
+          "$ref": "#/$defs/evidenceId"
+        },
+        "correction_refs": {
+          "$ref": "#/$defs/evidenceReferenceArray"
+        },
+        "invalidation_reason": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "withdrawal_reason": {
+          "$ref": "#/$defs/nonEmptyString"
+        }
+      },
+      "additionalProperties": true,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "evidence_type": {
+                "const": "experimental-result"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "experiment_refs",
+              "execution_record_ref"
+            ],
+            "properties": {
+              "experiment_refs": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "evidence_type": {
+                "const": "structural-validation"
+              }
+            }
+          },
+          "then": {
+            "required": ["validation_artifact_ref"]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "evidence_type": {
+                "const": "mathematical-proof"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "assumptions",
+              "derivation_ref"
+            ],
+            "properties": {
+              "observation": {
+                "properties": {
+                  "observation_type": {
+                    "const": "formal-derivation"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "evidence_type": {
+                "const": "peer-reviewed-publication"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "source": {
+                "required": [
+                  "peer_review_status",
+                  "peer_review_verification_ref"
+                ],
+                "properties": {
+                  "peer_review_status": {
+                    "const": "peer-reviewed-confirmed"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "evidence_type": {
+                "const": "preprint"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "source": {
+                "properties": {
+                  "peer_review_status": {
+                    "enum": [
+                      "unknown",
+                      "not-peer-reviewed"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "evidence_type": {
+                "const": "benchmark-result"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "benchmark_ref",
+              "evaluation_conditions"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "evidence_type": {
+                "const": "observational-record"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "observation": {
+                "required": ["observation_conditions"],
+                "properties": {
+                  "observation_conditions": {
+                    "minItems": 1
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "evidence_type": {
+                "const": "simulation-result"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "simulation_model_ref",
+              "simulation_assumptions"
+            ],
+            "properties": {
+              "observation": {
+                "properties": {
+                  "observation_type": {
+                    "const": "simulated"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "observation": {
+                "properties": {
+                  "observation_type": {
+                    "const": "estimated"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "observation": {
+                "required": ["measurement_method"]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "verification_status": {
+                "const": "verified-within-scope"
+              }
+            }
+          },
+          "then": {
+            "required": ["verification_record"],
+            "properties": {
+              "conditions": {
+                "minItems": 1
+              },
+              "verification_record": {
+                "properties": {
+                  "result": {
+                    "const": "verified-within-scope"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "accepted"
+              }
+            }
+          },
+          "then": {
+            "required": ["human_review"],
+            "properties": {
+              "human_review": {
+                "properties": {
+                  "decision": {
+                    "const": "accepted"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "invalidated"
+              }
+            }
+          },
+          "then": {
+            "required": ["invalidation_reason"]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "withdrawn"
+              }
+            }
+          },
+          "then": {
+            "required": ["withdrawal_reason"]
+          }
+        }
+      ]
+    },
+    "evidenceLink": {
+      "title": "Claim–Evidence Relationship",
+      "type": "object",
+      "required": [
+        "evidence_ref",
+        "relationship",
+        "rationale",
+        "applicable_scope"
+      ],
+      "properties": {
+        "evidence_ref": {
+          "$ref": "#/$defs/evidenceId"
+        },
+        "relationship": {
+          "$ref": "#/$defs/evidenceRelationship"
+        },
+        "rationale": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "applicable_scope": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "conditions": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "limitations": {
+          "$ref": "#/$defs/stringArray"
+        }
+      },
+      "additionalProperties": true
+    },
+    "assessmentRecord": {
+      "title": "KRI Claim Assessment Record",
+      "description": "A documented assessment of a research claim based on evidence relationships, scope, conditions, limitations, and human review.",
+      "type": "object",
+      "required": [
+        "id",
+        "claim_ref",
+        "evidence_links",
+        "assessment",
+        "assessment_method",
+        "applicable_scope",
+        "conditions",
+        "limitations",
+        "remaining_uncertainty",
+        "review_status",
+        "reviewed_by",
+        "assessed_at",
+        "record_version"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/assessmentId"
+        },
+        "claim_ref": {
+          "$ref": "#/$defs/claimId"
+        },
+        "evidence_links": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/evidenceLink"
+          }
+        },
+        "assessment": {
+          "$ref": "#/$defs/claimAssessment"
+        },
+        "assessment_method": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "applicable_scope": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "conditions": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "limitations": {
+          "$ref": "#/$defs/nonEmptyStringArray"
+        },
+        "remaining_uncertainty": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "review_status": {
+          "$ref": "#/$defs/reviewStatus"
+        },
+        "reviewed_by": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "reviewed_at": {
+          "$ref": "#/$defs/nullableDateTime"
+        },
+        "assessed_at": {
+          "$ref": "#/$defs/dateTime"
+        },
+        "record_version": {
+          "$ref": "#/$defs/version"
+        },
+        "confidence": {
+          "$ref": "#/$defs/nullableConfidence"
+        },
+        "confidence_method": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "confidence_rationale": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "confidence_interpretation": {
+          "enum": [
+            "qualitative-normalization",
+            "uncalibrated-score",
+            "calibrated-probability"
+          ]
+        },
+        "calibration_ref": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "counterevidence_review": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "alternative_explanations": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "independence_assessment": {
+          "$ref": "#/$defs/independenceAssessment"
+        },
+        "reasoning_refs": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/reasoningId"
+          }
+        },
+        "supersedes": {
+          "$ref": "#/$defs/assessmentId"
+        },
+        "attribution_ref": {
+          "$ref": "#/$defs/nullableAttributionReference"
+        }
+      },
+      "additionalProperties": true,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "assessment": {
+                "enum": [
+                  "supported",
+                  "partially-supported",
+                  "contested",
+                  "not-supported",
+                  "refuted"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "evidence_links": {
+                "minItems": 1
+              },
+              "conditions": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "assessment": {
+                "const": "supported"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "evidence_links": {
+                "contains": {
+                  "properties": {
+                    "relationship": {
+                      "const": "supports"
+                    }
+                  },
+                  "required": ["relationship"]
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "assessment": {
+                "const": "partially-supported"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "evidence_links": {
+                "contains": {
+                  "properties": {
+                    "relationship": {
+                      "enum": [
+                        "supports",
+                        "partially_supports"
+                      ]
+                    }
+                  },
+                  "required": ["relationship"]
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "assessment": {
+                "const": "refuted"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "evidence_links": {
+                "contains": {
+                  "properties": {
+                    "relationship": {
+                      "const": "contradicts"
+                    }
+                  },
+                  "required": ["relationship"]
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "assessment": {
+                "const": "contested"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "evidence_links": {
+                "allOf": [
+                  {
+                    "contains": {
+                      "properties": {
+                        "relationship": {
+                          "enum": [
+                            "supports",
+                            "partially_supports"
+                          ]
+                        }
+                      },
+                      "required": ["relationship"]
+                    }
+                  },
+                  {
+                    "contains": {
+                      "properties": {
+                        "relationship": {
+                          "const": "contradicts"
+                        }
+                      },
+                      "required": ["relationship"]
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "review_status": {
+                "const": "human-approved"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "reviewed_at",
+              "counterevidence_review"
+            ],
+            "properties": {
+              "reviewed_by": {
+                "$ref": "#/$defs/humanResearcherId"
+              },
+              "reviewed_at": {
+                "$ref": "#/$defs/dateTime"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "confidence": {
+                "type": "number"
+              }
+            },
+            "required": ["confidence"]
+          },
+          "then": {
+            "required": [
+              "confidence_method",
+              "confidence_rationale",
+              "confidence_interpretation"
+            ],
+            "properties": {
+              "confidence_method": {
+                "$ref": "#/$defs/nonEmptyString"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "confidence_interpretation": {
+                "const": "calibrated-probability"
+              }
+            },
+            "required": ["confidence_interpretation"]
+          },
+          "then": {
+            "required": [
+              "confidence",
+              "calibration_ref"
+            ],
+            "properties": {
+              "confidence": {
+                "type": "number"
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
