@@ -1,0 +1,272 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "KRI Concept Registry Schema",
+  "description": "JSON Schema for the Kazene Research Institute concept registry and individual concept records.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "registry_id",
+    "institute_id",
+    "version",
+    "registry_type",
+    "status",
+    "metadata",
+    "registry_policy",
+    "status_model",
+    "concept_count",
+    "concepts",
+    "integrity_rules",
+    "implementation"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "registry_id": {
+      "$ref": "#/$defs/nonEmptyString"
+    },
+    "institute_id": {
+      "const": "kri-001"
+    },
+    "version": {
+      "$ref": "#/$defs/version"
+    },
+    "registry_type": {
+      "$ref": "#/$defs/nonEmptyString"
+    },
+    "status": {
+      "$ref": "#/$defs/researchStatus"
+    },
+    "metadata": {
+      "type": "object"
+    },
+    "registry_policy": {
+      "type": "object"
+    },
+    "status_model": {
+      "type": "object"
+    },
+    "concept_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "concepts": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/concept"
+      }
+    },
+    "integrity_rules": {
+      "type": "object"
+    },
+    "implementation": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": true,
+  "$defs": {
+    "nonEmptyString": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "conceptId": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_-]*$",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "domainId": {
+      "type": "string",
+      "pattern": "^RD-[0-9]{3,}$"
+    },
+    "researchId": {
+      "type": "string",
+      "pattern": "^KRI-RES-[0-9]{3,}$"
+    },
+    "evidenceId": {
+      "type": "string",
+      "pattern": "^KRI-EVD-[0-9]{3,}$"
+    },
+    "attributionId": {
+      "type": "string",
+      "pattern": "^KRI-ATR-[0-9]{3,}$"
+    },
+    "researchStatus": {
+      "type": "string",
+      "enum": [
+        "proposed",
+        "hypothesis",
+        "draft",
+        "experimental",
+        "validated",
+        "refuted",
+        "deprecated",
+        "archived"
+      ]
+    },
+    "stringArray": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/nonEmptyString"
+      }
+    },
+    "conceptReferenceArray": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/conceptId"
+      }
+    },
+    "researchReferenceArray": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/researchId"
+      }
+    },
+    "evidenceReferenceArray": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/evidenceId"
+      }
+    },
+    "nullableAttributionReference": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/attributionId"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "concept": {
+      "title": "KRI Concept Record",
+      "description": "A persistent, machine-readable concept definition maintained by Kazene Research Institute.",
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "name_ja",
+        "domain_id",
+        "type",
+        "registry_entry_version",
+        "status",
+        "definition",
+        "definition_ja",
+        "research_questions",
+        "related_concepts",
+        "evidence_refs",
+        "research_refs",
+        "source_refs",
+        "limitations",
+        "attribution_ref"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/conceptId"
+        },
+        "name": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "name_ja": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "domain_id": {
+          "$ref": "#/$defs/domainId"
+        },
+        "type": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "registry_entry_version": {
+          "$ref": "#/$defs/version"
+        },
+        "status": {
+          "$ref": "#/$defs/researchStatus"
+        },
+        "definition": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "definition_ja": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "research_questions": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "related_concepts": {
+          "$ref": "#/$defs/conceptReferenceArray"
+        },
+        "evidence_refs": {
+          "$ref": "#/$defs/evidenceReferenceArray"
+        },
+        "research_refs": {
+          "$ref": "#/$defs/researchReferenceArray"
+        },
+        "source_refs": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "limitations": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "attribution_ref": {
+          "$ref": "#/$defs/nullableAttributionReference"
+        }
+      },
+      "additionalProperties": true,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "validated"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "evidence_refs": {
+                "minItems": 1
+              },
+              "limitations": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "refuted"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "evidence_refs": {
+                "minItems": 1
+              },
+              "limitations": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
