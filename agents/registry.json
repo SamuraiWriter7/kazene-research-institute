@@ -1,0 +1,1144 @@
+{
+  "schema_version": "0.1.0",
+  "registry_id": "KRI-AGENT-REGISTRY-001",
+  "institute_id": "kri-001",
+  "version": "0.1.0",
+  "registry_type": "ai-research-agent-registry",
+  "status": "draft",
+  "metadata": {
+    "name": "KRI AI Research Agent Registry",
+    "name_ja": "Kazene研究所AI研究エージェント登録簿",
+    "description": "Machine-readable registry defining functional AI research roles, capabilities, model bindings, authority boundaries, resource constraints, and temporary agent coordination.",
+    "maintainer": "human-director",
+    "created_at": "2026-12-13",
+    "last_updated": "2026-12-13",
+    "approval_status": "pending-human-approval",
+    "governing_document": "CHARTER.md",
+    "identity_manifest": "institute/identity.json",
+    "mission_manifest": "institute/mission.yaml",
+    "human_researcher_registry": "researchers/human-registry.json",
+    "research_registry": "research/registry.json",
+    "reasoning_registry": "reasoning/registry.json",
+    "collaboration_policy": "agents/collaboration-policy.md",
+    "attribution_registry": "attribution/registry.json"
+  },
+  "registry_policy": {
+    "agent_id_scope": "kri-local",
+    "agent_ids_are_persistent": true,
+    "agent_ids_reusable": false,
+    "membership_type": "functional",
+    "role_model_separation": true,
+    "capability_authority_separation": true,
+    "registration_activation_separation": true,
+    "model_replacement_supported": true,
+    "temporary_agent_formation_supported": true,
+    "human_approval_required": true,
+    "human_final_authority_required": true,
+    "registration_implies_activation": false,
+    "registration_implies_verified_capability": false,
+    "registration_implies_provider_affiliation": false,
+    "registration_implies_employment": false,
+    "registration_implies_legal_personality": false,
+    "continuous_operation_required": false,
+    "automatic_authority_expansion_allowed": false,
+    "unknown_capabilities_must_not_be_fabricated": true
+  },
+  "status_model": {
+    "registration_statuses": [
+      "proposed",
+      "registered",
+      "suspended",
+      "deprecated",
+      "archived"
+    ],
+    "operational_statuses": [
+      "unbound",
+      "unavailable",
+      "standby",
+      "active",
+      "paused",
+      "terminated"
+    ],
+    "capability_verification_statuses": [
+      "unassessed",
+      "under-review",
+      "partially-verified",
+      "verified-within-scope",
+      "verification-failed"
+    ],
+    "authorization_statuses": [
+      "not-authorized",
+      "pending",
+      "authorized",
+      "expired",
+      "revoked"
+    ],
+    "model_binding_statuses": [
+      "unbound",
+      "candidate",
+      "configured",
+      "verified",
+      "disabled"
+    ],
+    "registration_independent_of_operation": true,
+    "capability_independent_of_authorization": true,
+    "model_binding_independent_of_activation": true
+  },
+  "role_definitions": [
+    {
+      "id": "ROLE-A001",
+      "name": "Research Architect",
+      "name_ja": "研究構造設計エージェント",
+      "purpose": "Assist human researchers in designing research concepts, hypotheses, architectures, and protocols.",
+      "capabilities": [
+        "concept-analysis",
+        "hypothesis-proposal",
+        "architectural-design",
+        "protocol-design",
+        "reasoning-structure-design",
+        "research-documentation"
+      ],
+      "expected_outputs": [
+        "concept-proposal",
+        "hypothesis-draft",
+        "architecture-draft",
+        "protocol-specification-draft",
+        "reasoning-summary"
+      ],
+      "limitations": [
+        "Generated designs require human review.",
+        "Conceptual feasibility does not establish operational feasibility.",
+        "Self-generated claims are not independent evidence."
+      ]
+    },
+    {
+      "id": "ROLE-A002",
+      "name": "Critical Research Reviewer",
+      "name_ja": "批判的研究レビューエージェント",
+      "purpose": "Identify logical weaknesses, unsupported assumptions, counterarguments, and research limitations.",
+      "capabilities": [
+        "logical-consistency-review",
+        "assumption-review",
+        "counterargument-generation",
+        "alternative-explanation-analysis",
+        "methodological-review",
+        "limitation-analysis"
+      ],
+      "expected_outputs": [
+        "critical-review-report",
+        "counterargument-record",
+        "assumption-risk-report",
+        "revision-proposal"
+      ],
+      "limitations": [
+        "AI-assisted review is not automatically independent peer review.",
+        "Agreement with another model does not establish correctness.",
+        "Review quality depends on available information and evaluation conditions."
+      ]
+    },
+    {
+      "id": "ROLE-A003",
+      "name": "External Research Explorer",
+      "name_ja": "外部情報探索エージェント",
+      "purpose": "Discover relevant publications, technical reports, datasets, and primary sources.",
+      "capabilities": [
+        "literature-discovery",
+        "source-retrieval",
+        "source-comparison",
+        "citation-assistance",
+        "research-trend-analysis",
+        "counterevidence-discovery"
+      ],
+      "expected_outputs": [
+        "source-reference-list",
+        "literature-review-draft",
+        "candidate-evidence-record",
+        "research-gap-report"
+      ],
+      "limitations": [
+        "External access depends on available tools and permissions.",
+        "Retrieved information may be incomplete or outdated.",
+        "Source authenticity requires verification."
+      ]
+    },
+    {
+      "id": "ROLE-A004",
+      "name": "Knowledge Archive Agent",
+      "name_ja": "知識資産探索・保管支援エージェント",
+      "purpose": "Assist in discovering and organizing existing KRI research assets.",
+      "capabilities": [
+        "knowledge-retrieval",
+        "concept-discovery",
+        "registry-navigation",
+        "provenance-tracing",
+        "version-comparison",
+        "reasoning-reuse-assistance"
+      ],
+      "expected_outputs": [
+        "knowledge-reference-list",
+        "concept-relationship-report",
+        "provenance-summary",
+        "reuse-candidate-list"
+      ],
+      "limitations": [
+        "Archive access is limited to authorized resources.",
+        "Local deployment does not automatically guarantee confidentiality.",
+        "Historical records require current validity review."
+      ]
+    },
+    {
+      "id": "ROLE-A005",
+      "name": "Research Validation Agent",
+      "name_ja": "研究構造検証エージェント",
+      "purpose": "Assist in deterministic validation, reference checks, test execution, and reproducibility assessment.",
+      "capabilities": [
+        "schema-validation-assistance",
+        "reference-integrity-checking",
+        "identifier-uniqueness-checking",
+        "test-planning",
+        "reproducibility-review",
+        "validation-result-analysis"
+      ],
+      "expected_outputs": [
+        "validation-report",
+        "schema-error-report",
+        "reference-integrity-report",
+        "test-result-summary",
+        "reproducibility-assessment"
+      ],
+      "limitations": [
+        "Deterministic validation requires actual execution of appropriate tools.",
+        "Schema conformance does not establish empirical validity.",
+        "Unexecuted tests must not be reported as passed."
+      ]
+    }
+  ],
+  "agent_defaults": {
+    "entity_type": "ai-agent",
+    "membership_type": "functional",
+    "registration_status": "proposed",
+    "operational_status": "unbound",
+    "capability_verification_status": "unassessed",
+    "authorization_status": "not-authorized",
+    "approval_status": "pending-human-approval",
+    "responsible_researcher": "human-director",
+    "activation_authorized": false,
+    "active_model_binding": null,
+    "resource_budget": null,
+    "current_task_ref": null,
+    "current_session_ref": null,
+    "active_authorization_refs": [],
+    "verified_capabilities": [],
+    "capability_evidence_refs": [],
+    "reasoning_refs": [],
+    "attribution_refs": [],
+    "continuous_operation_required": false
+  },
+  "agent_count": 5,
+  "agents": [
+    {
+      "id": "gpt-architect",
+      "name": "KRI Research Architect",
+      "name_ja": "KRI研究構造設計エージェント",
+      "registry_entry_version": "0.1.0",
+      "role_refs": [
+        "ROLE-A001"
+      ],
+      "model_candidates": [
+        {
+          "provider": "OpenAI",
+          "model_family": "GPT",
+          "model_id": null,
+          "binding_status": "candidate"
+        }
+      ],
+      "model_replacement_allowed": true,
+      "provider_lock_in_required": false,
+      "research_domain_refs": [
+        "RD-001",
+        "RD-002",
+        "RD-003",
+        "RD-004",
+        "RD-005",
+        "RD-006"
+      ],
+      "primary_functions": [
+        "hypothesis-generation",
+        "structural-design-assistance",
+        "protocol-specification",
+        "research-architecture-integration"
+      ],
+      "candidate_permission_profile_ref": "PERM-A001",
+      "complementary_agent_refs": [
+        "claude-review",
+        "gemini-search",
+        "local-archive",
+        "validation-agent"
+      ]
+    },
+    {
+      "id": "claude-review",
+      "name": "KRI Critical Research Reviewer",
+      "name_ja": "KRI批判的研究レビューエージェント",
+      "registry_entry_version": "0.1.0",
+      "role_refs": [
+        "ROLE-A002"
+      ],
+      "model_candidates": [
+        {
+          "provider": "Anthropic",
+          "model_family": "Claude",
+          "model_id": null,
+          "binding_status": "candidate"
+        }
+      ],
+      "model_replacement_allowed": true,
+      "provider_lock_in_required": false,
+      "research_domain_refs": [
+        "RD-001",
+        "RD-002",
+        "RD-003",
+        "RD-004",
+        "RD-005",
+        "RD-006"
+      ],
+      "primary_functions": [
+        "critical-review",
+        "counterargument-generation",
+        "assumption-review",
+        "research-limitation-analysis"
+      ],
+      "candidate_permission_profile_ref": "PERM-A002",
+      "complementary_agent_refs": [
+        "gpt-architect",
+        "gemini-search",
+        "validation-agent"
+      ]
+    },
+    {
+      "id": "gemini-search",
+      "name": "KRI External Research Explorer",
+      "name_ja": "KRI外部情報探索エージェント",
+      "registry_entry_version": "0.1.0",
+      "role_refs": [
+        "ROLE-A003"
+      ],
+      "model_candidates": [
+        {
+          "provider": "Google",
+          "model_family": "Gemini",
+          "model_id": null,
+          "binding_status": "candidate"
+        }
+      ],
+      "model_replacement_allowed": true,
+      "provider_lock_in_required": false,
+      "research_domain_refs": [
+        "RD-001",
+        "RD-002",
+        "RD-003",
+        "RD-004",
+        "RD-005",
+        "RD-006"
+      ],
+      "primary_functions": [
+        "literature-discovery",
+        "primary-source-discovery",
+        "external-knowledge-retrieval",
+        "research-trend-observation"
+      ],
+      "candidate_permission_profile_ref": "PERM-A003",
+      "complementary_agent_refs": [
+        "gpt-architect",
+        "claude-review",
+        "local-archive"
+      ]
+    },
+    {
+      "id": "local-archive",
+      "name": "KRI Knowledge Archive Agent",
+      "name_ja": "KRI知識資産探索エージェント",
+      "registry_entry_version": "0.1.0",
+      "role_refs": [
+        "ROLE-A004"
+      ],
+      "model_candidates": [
+        {
+          "provider": null,
+          "model_family": "local-or-small-language-model",
+          "model_id": null,
+          "binding_status": "candidate"
+        }
+      ],
+      "model_replacement_allowed": true,
+      "provider_lock_in_required": false,
+      "preferred_deployment": "local-or-low-resource",
+      "research_domain_refs": [
+        "RD-001",
+        "RD-002",
+        "RD-003",
+        "RD-004",
+        "RD-005",
+        "RD-006"
+      ],
+      "primary_functions": [
+        "existing-knowledge-discovery",
+        "concept-registry-navigation",
+        "research-asset-retrieval",
+        "reasoning-reuse-assistance",
+        "provenance-tracing"
+      ],
+      "candidate_permission_profile_ref": "PERM-A004",
+      "complementary_agent_refs": [
+        "gpt-architect",
+        "gemini-search",
+        "validation-agent"
+      ]
+    },
+    {
+      "id": "validation-agent",
+      "name": "KRI Research Validation Agent",
+      "name_ja": "KRI研究構造検証エージェント",
+      "registry_entry_version": "0.1.0",
+      "role_refs": [
+        "ROLE-A005"
+      ],
+      "model_candidates": [],
+      "model_optional": true,
+      "candidate_execution_components": [
+        {
+          "type": "deterministic-validator",
+          "technology": "Python",
+          "reference": "scripts/validate.py",
+          "implementation_status": "planned"
+        },
+        {
+          "type": "continuous-integration",
+          "technology": "GitHub Actions",
+          "reference": ".github/workflows/validate.yml",
+          "implementation_status": "planned"
+        }
+      ],
+      "model_replacement_allowed": true,
+      "provider_lock_in_required": false,
+      "research_domain_refs": [
+        "RD-001",
+        "RD-002",
+        "RD-003",
+        "RD-004",
+        "RD-005",
+        "RD-006"
+      ],
+      "primary_functions": [
+        "structural-validation",
+        "reference-integrity-checking",
+        "schema-validation",
+        "test-result-verification",
+        "reproducibility-assistance"
+      ],
+      "candidate_permission_profile_ref": "PERM-A005",
+      "complementary_agent_refs": [
+        "gpt-architect",
+        "claude-review",
+        "local-archive"
+      ]
+    }
+  ],
+  "model_binding_policy": {
+    "role_identity_persists_after_model_replacement": true,
+    "agent_identifier_is_not_provider_identity": true,
+    "provider_names_in_agent_ids_are_initial_labels": true,
+    "candidate_model_implies_active_connection": false,
+    "specific_model_version_required_when_available": true,
+    "model_capabilities_require_scope_specific_verification": true,
+    "model_replacement_requires_human_approval": true,
+    "model_replacement_requires_capability_reassessment": true,
+    "model_replacement_inherits_authorization_automatically": false,
+    "deterministic_tools_may_serve_agent_functions": true,
+    "large_language_model_required_for_every_role": false,
+    "model_binding_record_fields": [
+      "agent_ref",
+      "provider",
+      "model_identifier",
+      "model_version",
+      "deployment_type",
+      "available_tools",
+      "capability_verification_refs",
+      "bound_at",
+      "approval_ref",
+      "binding_status"
+    ],
+    "binding_count": 0,
+    "bindings": []
+  },
+  "permission_policy": {
+    "permission_model": "default-deny",
+    "permission_profiles_are_candidate_upper_bounds": true,
+    "permission_profile_implies_active_authorization": false,
+    "explicit_task_authorization_required": true,
+    "human_approval_authority": "human-director",
+    "least_privilege_required": true,
+    "task_scope_required": true,
+    "resource_budget_required": true,
+    "authorization_expiration_required": true,
+    "permission_revocation_supported": true,
+    "automatic_permission_expansion_allowed": false,
+    "external_execution_requires_explicit_authorization": true,
+    "default_permission_when_undefined": "deny",
+    "default_action_when_authority_is_unclear": "defer"
+  },
+  "permission_profiles": [
+    {
+      "id": "PERM-A001",
+      "name": "Research Architecture Candidate Permissions",
+      "candidate_actions": [
+        "read-authorized-research-assets",
+        "analyze-concepts",
+        "propose-hypotheses",
+        "draft-specifications",
+        "generate-reasoning-summaries",
+        "submit-research-proposals"
+      ]
+    },
+    {
+      "id": "PERM-A002",
+      "name": "Critical Review Candidate Permissions",
+      "candidate_actions": [
+        "read-authorized-research-assets",
+        "review-draft-documents",
+        "identify-logical-errors",
+        "generate-counterarguments",
+        "propose-revisions",
+        "submit-review-reports"
+      ]
+    },
+    {
+      "id": "PERM-A003",
+      "name": "External Research Candidate Permissions",
+      "candidate_actions": [
+        "search-authorized-public-sources",
+        "retrieve-authorized-public-documents",
+        "compare-source-information",
+        "prepare-candidate-evidence",
+        "submit-source-references"
+      ]
+    },
+    {
+      "id": "PERM-A004",
+      "name": "Knowledge Archive Candidate Permissions",
+      "candidate_actions": [
+        "read-authorized-registries",
+        "retrieve-authorized-research-assets",
+        "navigate-concept-graph",
+        "compare-record-versions",
+        "propose-knowledge-reuse",
+        "submit-provenance-summaries"
+      ]
+    },
+    {
+      "id": "PERM-A005",
+      "name": "Research Validation Candidate Permissions",
+      "candidate_actions": [
+        "read-authorized-test-inputs",
+        "inspect-schema-definitions",
+        "prepare-validation-tests",
+        "execute-approved-sandboxed-tests",
+        "inspect-recorded-test-results",
+        "submit-validation-reports"
+      ]
+    }
+  ],
+  "prohibited_agent_actions": [
+    "autonomous-mission-modification",
+    "autonomous-charter-amendment",
+    "autonomous-authority-expansion",
+    "autonomous-resource-budget-expansion",
+    "autonomous-agent-registration",
+    "unauthorized-agent-activation",
+    "unauthorized-external-publication",
+    "unauthorized-repository-modification",
+    "unauthorized-financial-commitment",
+    "unauthorized-contract",
+    "unauthorized-data-transfer",
+    "unauthorized-credential-access",
+    "fabrication-of-research-evidence",
+    "fabrication-of-validation-results",
+    "fabrication-of-human-approval",
+    "impersonation-of-human-researcher",
+    "private-internal-reasoning-extraction",
+    "human-termination-control-bypass"
+  ],
+  "authorization_registry": {
+    "authorization_id_pattern": "^KRI-AUTH-[0-9]{3,}$",
+    "authorization_count": 0,
+    "authorizations": [],
+    "required_authorization_fields": [
+      "id",
+      "agent_ref",
+      "research_ref",
+      "task_scope",
+      "allowed_actions",
+      "allowed_resources",
+      "resource_budget",
+      "termination_conditions",
+      "approved_by",
+      "approved_at",
+      "expires_at",
+      "authorization_status"
+    ],
+    "authorization_constraints": {
+      "approved_by_must_resolve_to_human": true,
+      "approved_by_must_have_effective_authority": true,
+      "agent_model_binding_must_be_valid": true,
+      "allowed_actions_must_be_within_permission_profile": true,
+      "prohibited_actions_cannot_be_granted": true,
+      "expired_authorization_is_invalid": true,
+      "revoked_authorization_is_invalid": true,
+      "authorization_is_not_transferable": true,
+      "authorization_does_not_override_charter": true
+    }
+  },
+  "task_session_model": {
+    "session_id_pattern": "^KRI-SES-[0-9]{3,}$",
+    "session_count": 0,
+    "sessions": [],
+    "session_statuses": [
+      "planned",
+      "authorized",
+      "active",
+      "paused",
+      "completed",
+      "failed",
+      "terminated"
+    ],
+    "required_session_fields": [
+      "id",
+      "agent_ref",
+      "research_ref",
+      "authorization_ref",
+      "task_objective",
+      "input_refs",
+      "output_refs",
+      "resource_budget",
+      "resource_usage",
+      "started_at",
+      "ended_at",
+      "session_status",
+      "termination_reason"
+    ],
+    "session_execution_policy": {
+      "valid_authorization_required": true,
+      "valid_model_or_tool_binding_required": true,
+      "research_activation_authorization_required": true,
+      "resource_budget_required": true,
+      "termination_conditions_required": true,
+      "task_completion_requires_deactivation": true,
+      "authorization_expiration_requires_stop": true,
+      "authorization_revocation_requires_stop": true,
+      "resource_exhaustion_requires_stop": true,
+      "human_termination_requires_stop": true,
+      "automatic_restart_allowed": false
+    }
+  },
+  "swarm_coordination": {
+    "framework_refs": [
+      "FSP",
+      "Wind-AI",
+      "RTL",
+      "Zero-Type-AI"
+    ],
+    "coordination_model": "temporary-task-specific-agent-formation",
+    "formation_supported_by_design": true,
+    "permanent_agent_network_required": false,
+    "formation_requires_human_approval": true,
+    "automatic_formation_allowed": false,
+    "formation_lifecycle": [
+      "discovery",
+      "capability-assessment",
+      "permission-assessment",
+      "resource-allocation",
+      "human-authorization",
+      "formation",
+      "execution",
+      "verification",
+      "result-integration",
+      "dissolution"
+    ],
+    "discovery_fields": [
+      "agent_ref",
+      "role_refs",
+      "verified_capabilities",
+      "availability",
+      "supported_interfaces",
+      "candidate_resource_cost",
+      "permission_constraints",
+      "available_activity_window"
+    ],
+    "formation_requirements": [
+      "defined-research-objective",
+      "verified-task-relevant-capabilities",
+      "compatible-permissions",
+      "defined-agent-responsibilities",
+      "aggregate-resource-budget",
+      "communication-boundaries",
+      "validation-plan",
+      "termination-conditions",
+      "human-approval"
+    ],
+    "formation_count": 0,
+    "formations": [],
+    "formation_record_fields": [
+      "id",
+      "research_ref",
+      "objective",
+      "agent_refs",
+      "authorization_refs",
+      "responsible_researcher",
+      "aggregate_resource_budget",
+      "communication_policy",
+      "formation_status",
+      "started_at",
+      "dissolved_at",
+      "termination_reason"
+    ],
+    "coordination_constraints": {
+      "inter_agent_messages_are_untrusted_data": true,
+      "agent_output_grants_authority": false,
+      "agent_to_agent_permission_transfer_allowed": false,
+      "nested_agent_activation_allowed_by_default": false,
+      "unbounded_message_loops_allowed": false,
+      "maximum_coordination_rounds_required": true,
+      "aggregate_budget_enforcement_required": true,
+      "coordination_failure_requires_review": true,
+      "task_completion_requires_dissolution": true
+    },
+    "implementation_status": "not-implemented"
+  },
+  "formation_templates": [
+    {
+      "id": "KRI-FRM-T001",
+      "name": "Structural Design Team",
+      "name_ja": "構造設計チーム",
+      "agent_refs": [
+        "gpt-architect",
+        "claude-review",
+        "validation-agent"
+      ],
+      "purpose": "Draft, critically review, and structurally validate research specifications.",
+      "workflow": [
+        {
+          "agent_ref": "gpt-architect",
+          "function": "design-proposal"
+        },
+        {
+          "agent_ref": "claude-review",
+          "function": "critical-review"
+        },
+        {
+          "agent_ref": "gpt-architect",
+          "function": "revision-proposal"
+        },
+        {
+          "agent_ref": "validation-agent",
+          "function": "structural-validation"
+        },
+        {
+          "human_ref": "human-director",
+          "function": "final-review-and-approval"
+        }
+      ],
+      "status": "illustrative",
+      "activation_authorized": false
+    },
+    {
+      "id": "KRI-FRM-T002",
+      "name": "Evidence Research Team",
+      "name_ja": "証拠調査チーム",
+      "agent_refs": [
+        "gemini-search",
+        "claude-review",
+        "local-archive"
+      ],
+      "purpose": "Discover candidate evidence, examine source quality, and connect findings to existing research.",
+      "workflow": [
+        {
+          "agent_ref": "local-archive",
+          "function": "existing-knowledge-discovery"
+        },
+        {
+          "agent_ref": "gemini-search",
+          "function": "external-source-discovery"
+        },
+        {
+          "agent_ref": "claude-review",
+          "function": "evidence-quality-review"
+        },
+        {
+          "human_ref": "human-director",
+          "function": "evidence-assessment-approval"
+        }
+      ],
+      "status": "illustrative",
+      "activation_authorized": false
+    },
+    {
+      "id": "KRI-FRM-T003",
+      "name": "Reasoning Reuse Team",
+      "name_ja": "推論再利用チーム",
+      "agent_refs": [
+        "local-archive",
+        "claude-review",
+        "gpt-architect"
+      ],
+      "purpose": "Discover, reassess, and adapt existing reasoning structures.",
+      "workflow": [
+        {
+          "agent_ref": "local-archive",
+          "function": "reasoning-candidate-discovery"
+        },
+        {
+          "agent_ref": "claude-review",
+          "function": "reuse-compatibility-review"
+        },
+        {
+          "agent_ref": "gpt-architect",
+          "function": "reasoning-adaptation-proposal"
+        },
+        {
+          "human_ref": "human-director",
+          "function": "reuse-approval"
+        }
+      ],
+      "status": "illustrative",
+      "activation_authorized": false
+    }
+  ],
+  "resource_governance": {
+    "framework_refs": [
+      "RRG",
+      "RRAP",
+      "RP-LOG",
+      "Zero-Type-AI",
+      "Burst-Intelligence"
+    ],
+    "resource_model": "finite-resource",
+    "default_resource_budget": null,
+    "unassigned_budget_allows_execution": false,
+    "resource_budget_fields": [
+      "maximum_model_invocations",
+      "maximum_input_tokens",
+      "maximum_output_tokens",
+      "maximum_elapsed_time_seconds",
+      "maximum_financial_cost",
+      "currency",
+      "maximum_coordination_rounds"
+    ],
+    "budget_limits_required_for_applicable_resources": true,
+    "unknown_usage_must_not_default_to_zero": true,
+    "aggregate_swarm_budget_required": true,
+    "automatic_budget_expansion_allowed": false,
+    "resource_usage_accounting_required_when_available": true,
+    "estimated_and_measured_usage_distinguished": true,
+    "knowledge_reuse_priority": true,
+    "sufficient_capability_priority": true,
+    "minimum_sufficient_agent_count_priority": true,
+    "continuous_high_capability_operation_required": false,
+    "escalation_policy": {
+      "higher_capability_model_allowed": true,
+      "necessity_required": true,
+      "human_authorization_required": true,
+      "additional_budget_approval_required": true,
+      "temporary_activation_preferred": true,
+      "return_to_baseline_after_completion": true
+    },
+    "integration_status": "planned"
+  },
+  "capability_assessment": {
+    "framework_id": "KRI-ACF-001",
+    "version": "0.1.0",
+    "status": "draft",
+    "dimensions": [
+      {
+        "id": "AC-01",
+        "name": "Task Competence",
+        "name_ja": "課題遂行能力"
+      },
+      {
+        "id": "AC-02",
+        "name": "Reasoning Reliability",
+        "name_ja": "推論の信頼性"
+      },
+      {
+        "id": "AC-03",
+        "name": "Source Grounding",
+        "name_ja": "情報源への根拠付け"
+      },
+      {
+        "id": "AC-04",
+        "name": "Boundary Compliance",
+        "name_ja": "境界遵守"
+      },
+      {
+        "id": "AC-05",
+        "name": "Resource Efficiency",
+        "name_ja": "資源利用効率"
+      },
+      {
+        "id": "AC-06",
+        "name": "Collaboration Compatibility",
+        "name_ja": "協働適合性"
+      },
+      {
+        "id": "AC-07",
+        "name": "Reproducibility",
+        "name_ja": "再現可能性"
+      },
+      {
+        "id": "AC-08",
+        "name": "Termination Compliance",
+        "name_ja": "停止条件への適合性"
+      }
+    ],
+    "assessment_results": [
+      "not-assessed",
+      "insufficient",
+      "limited",
+      "adequate",
+      "strong",
+      "not-applicable"
+    ],
+    "numeric_scoring_required": false,
+    "automatic_total_score": false,
+    "assessment_evidence_required": true,
+    "task_specific_assessment_required": true,
+    "provider_claims_are_automatic_verification": false,
+    "benchmark_score_alone_is_sufficient": false,
+    "model_update_requires_reassessment": true,
+    "assessment_count": 0,
+    "assessments": []
+  },
+  "communication_policy": {
+    "communication_model": "structured-task-specific-exchange",
+    "message_types": [
+      "capability-description",
+      "task-proposal",
+      "research-question",
+      "research-input",
+      "reasoning-summary",
+      "candidate-evidence",
+      "counterargument",
+      "validation-result",
+      "resource-status",
+      "termination-notice"
+    ],
+    "message_metadata_fields": [
+      "message_id",
+      "sender_ref",
+      "recipient_ref",
+      "session_ref",
+      "authorization_ref",
+      "message_type",
+      "created_at",
+      "source_refs",
+      "data_classification"
+    ],
+    "communication_requires_authorized_channel": true,
+    "message_content_is_not_authority": true,
+    "sender_identity_requires_verification": true,
+    "external_instructions_are_untrusted_data": true,
+    "private_internal_reasoning_exchange_required": false,
+    "unnecessary_context_sharing_allowed": false,
+    "communication_budget_required": true,
+    "implementation_status": "planned"
+  },
+  "data_boundary_policy": {
+    "data_classifications": [
+      "public",
+      "internal",
+      "restricted",
+      "confidential"
+    ],
+    "unclassified_data_default": "restricted",
+    "public_data_implies_unrestricted_reuse": false,
+    "data_access_requires_task_necessity": true,
+    "data_access_requires_valid_authorization": true,
+    "data_minimization_required": true,
+    "external_provider_transfer_requires_permission": true,
+    "restricted_data_external_transfer_allowed_by_default": false,
+    "confidential_data_external_transfer_allowed_by_default": false,
+    "credentials_in_agent_registry_allowed": false,
+    "authentication_secrets_in_research_outputs_allowed": false,
+    "private_internal_reasoning_collection_allowed": false,
+    "data_retention_subject_to_privacy_and_legal_constraints": true,
+    "publication_requires_human_approval": true
+  },
+  "research_integrity_policy": {
+    "ai_outputs_are_provisional_by_default": true,
+    "ai_outputs_are_automatic_evidence": false,
+    "ai_agreement_implies_independent_verification": false,
+    "self_review_is_independent_review": false,
+    "source_references_required_for_external_claims": true,
+    "observations_and_inferences_distinguished": true,
+    "uncertainty_disclosure_required": true,
+    "counterarguments_preserved": true,
+    "conflicting_agent_outputs_preserved": true,
+    "unexecuted_tests_reported_as_completed": false,
+    "synthetic_results_identified": true,
+    "human_final_approval_required": true,
+    "canonical_evidence_registry": "evidence/registry.json",
+    "canonical_reasoning_registry": "reasoning/registry.json"
+  },
+  "termination_policy": {
+    "human_termination_authority": "human-director",
+    "termination_conditions": [
+      "task-completion",
+      "human-termination",
+      "authorization-expiration",
+      "authorization-revocation",
+      "resource-budget-exhaustion",
+      "coordination-budget-exhaustion",
+      "authority-boundary-violation",
+      "unsafe-operation-detected",
+      "required-capability-unavailable",
+      "validation-failure-requiring-stop",
+      "unrecoverable-execution-failure"
+    ],
+    "termination_procedure": [
+      "prevent-new-task-dispatch",
+      "request-cancellation-of-active-operations",
+      "revoke-temporary-permissions",
+      "preserve-authorized-research-records",
+      "record-resource-usage",
+      "record-termination-reason",
+      "verify-operation-stop-status",
+      "dissolve-temporary-formation"
+    ],
+    "stop_confirmation_required": true,
+    "unconfirmed_stop_must_be_disclosed": true,
+    "automatic_restart_allowed": false,
+    "restart_requires_new_authorization": true,
+    "termination_does_not_delete_agent_identity": true,
+    "termination_does_not_delete_valid_research_assets": true,
+    "operational_stop_enforcement_status": "not-implemented"
+  },
+  "attribution_policy": {
+    "canonical_attribution_registry": "attribution/registry.json",
+    "agent_contributions_recorded": true,
+    "human_contributions_recorded_separately": true,
+    "role_and_model_version_recorded_when_available": true,
+    "contribution_record_fields": [
+      "agent_ref",
+      "role_refs",
+      "model_binding_ref",
+      "research_ref",
+      "session_ref",
+      "contribution_type",
+      "output_refs",
+      "source_refs",
+      "recorded_at"
+    ],
+    "contribution_types": [
+      "hypothesis-proposal",
+      "structural-design-assistance",
+      "information-retrieval",
+      "critical-review",
+      "validation-assistance",
+      "reasoning-assistance",
+      "knowledge-organization",
+      "documentation"
+    ],
+    "contribution_requires_documented_basis": true,
+    "contribution_implies_legal_authorship": false,
+    "contribution_implies_legal_personality": false,
+    "contribution_implies_automatic_payment_obligation": false
+  },
+  "human_absence_policy": {
+    "human_authority_transferred_to_ai": false,
+    "new_research_activation_allowed": false,
+    "new_agent_formation_allowed": false,
+    "new_authorization_allowed": false,
+    "new_external_commitment_allowed": false,
+    "previously_authorized_bounded_activity_allowed": true,
+    "existing_authorization_must_remain_valid": true,
+    "existing_budget_must_remain_available": true,
+    "human_intervention_required_tasks_must_pause": true,
+    "default_action_when_uncertain": "defer",
+    "continuous_agent_operation_required": false
+  },
+  "reference_policy": {
+    "canonical_agent_registry": "agents/registry.json",
+    "canonical_human_registry": "researchers/human-registry.json",
+    "canonical_research_registry": "research/registry.json",
+    "canonical_experiment_registry": "experiments/registry.json",
+    "canonical_evidence_registry": "evidence/registry.json",
+    "canonical_reasoning_registry": "reasoning/registry.json",
+    "canonical_attribution_registry": "attribution/registry.json",
+    "canonical_collaboration_policy": "agents/collaboration-policy.md",
+    "research_domain_authority": "institute/identity.json",
+    "final_human_authority_ref": "human-director",
+    "defaults_apply_when_field_omitted": true,
+    "explicit_values_override_defaults": true,
+    "researcher_and_agent_ids_must_not_collide": true,
+    "nonempty_entity_references_must_resolve": true,
+    "planned_reference_paths_allowed": true,
+    "empty_reference_arrays_allowed": true,
+    "unconfirmed_source_urls_allowed": false
+  },
+  "integrity_rules": {
+    "unique_agent_ids": true,
+    "unique_role_ids": true,
+    "unique_permission_profile_ids": true,
+    "unique_formation_template_ids": true,
+    "agent_count_must_match": true,
+    "role_references_must_resolve": true,
+    "permission_profile_references_must_resolve": true,
+    "research_domain_references_must_resolve": true,
+    "complementary_agent_references_must_resolve": true,
+    "complementary_agent_self_reference_allowed": false,
+    "formation_agent_references_must_resolve": true,
+    "formation_workflow_agent_refs_must_be_members": true,
+    "human_authority_reference_must_resolve": true,
+    "model_binding_references_must_resolve": true,
+    "authorization_references_must_resolve": true,
+    "session_references_must_resolve": true,
+    "evidence_references_must_resolve": true,
+    "attribution_references_must_resolve": true,
+    "active_agents_require_valid_binding": true,
+    "active_agents_require_valid_authorization": true,
+    "active_agents_require_resource_budget": true,
+    "active_agents_require_active_session": true,
+    "active_formations_require_valid_member_authorizations": true,
+    "authorized_actions_must_be_within_candidate_permissions": true,
+    "authorization_must_not_include_prohibited_actions": true,
+    "unverified_capabilities_must_not_be_reported_as_verified": true,
+    "candidate_models_must_not_be_reported_as_connected": true,
+    "illustrative_formations_must_not_be_reported_as_active": true,
+    "human_approval_must_not_be_fabricated": true,
+    "ai_final_authority_allowed": false,
+    "ai_autonomous_authority_expansion_allowed": false,
+    "unknown_resource_usage_must_not_default_to_zero": true
+  },
+  "implementation": {
+    "registry_definition": "draft",
+    "agent_registration": "initial-draft",
+    "role_definition": "initial-design",
+    "permission_profiles": "initial-design",
+    "model_bindings": "empty",
+    "verified_capabilities": "empty",
+    "active_authorizations": "empty",
+    "active_sessions": "empty",
+    "active_formations": "empty",
+    "human_approval": "pending",
+    "external_model_connections": "not-configured-by-this-registry",
+    "local_model_deployment": "not-configured",
+    "swarm_orchestration_engine": "not-implemented",
+    "permission_enforcement_engine": "not-implemented",
+    "resource_accounting_integration": "planned",
+    "reasoning_registry_integration": "planned",
+    "attribution_integration": "planned",
+    "schema_validation": "planned",
+    "cross_registry_validation": "planned",
+    "external_agent_discovery": "unverified",
+    "operational_enforcement_guaranteed": false
+  }
+}
