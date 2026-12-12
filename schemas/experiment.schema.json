@@ -1,0 +1,1685 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "KRI Experiment Registry Schema",
+  "description": "JSON Schema for experimental plans, execution records, observations, measurements, hypothesis assessments, verification results, and negative knowledge within Kazene Research Institute.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "registry_id",
+    "institute_id",
+    "version",
+    "registry_type",
+    "status",
+    "metadata",
+    "registry_policy",
+    "status_model",
+    "experiment_defaults",
+    "experiment_count",
+    "experiments",
+    "execution_policy",
+    "result_record_model",
+    "negative_knowledge_policy",
+    "reproducibility_policy",
+    "evidence_generation_policy",
+    "reference_policy",
+    "integrity_rules",
+    "implementation"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "registry_id": {
+      "const": "KRI-EXPERIMENT-REGISTRY-001"
+    },
+    "institute_id": {
+      "const": "kri-001"
+    },
+    "version": {
+      "$ref": "#/$defs/version"
+    },
+    "registry_type": {
+      "const": "research-experiment-registry"
+    },
+    "status": {
+      "$ref": "#/$defs/researchStatus"
+    },
+    "metadata": {
+      "type": "object"
+    },
+    "registry_policy": {
+      "type": "object"
+    },
+    "status_model": {
+      "type": "object"
+    },
+    "experiment_defaults": {
+      "$ref": "#/$defs/experimentDefaults"
+    },
+    "experiment_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "experiments": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/experiment"
+      }
+    },
+    "execution_policy": {
+      "type": "object"
+    },
+    "result_record_model": {
+      "type": "object"
+    },
+    "negative_knowledge_policy": {
+      "type": "object"
+    },
+    "reproducibility_policy": {
+      "type": "object"
+    },
+    "evidence_generation_policy": {
+      "type": "object"
+    },
+    "reference_policy": {
+      "type": "object"
+    },
+    "integrity_rules": {
+      "type": "object"
+    },
+    "implementation": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": true,
+  "$defs": {
+    "nonEmptyString": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "nullableString": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "dateTime": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "nullableDateTime": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/dateTime"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "experimentId": {
+      "type": "string",
+      "pattern": "^KRI-EXP-[0-9]{3,}$"
+    },
+    "researchId": {
+      "type": "string",
+      "pattern": "^KRI-RES-[0-9]{3,}$"
+    },
+    "hypothesisId": {
+      "type": "string",
+      "pattern": "^KRI-HYP-[0-9]{3,}$"
+    },
+    "conceptId": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_-]*$",
+      "maxLength": 128
+    },
+    "evidenceId": {
+      "type": "string",
+      "pattern": "^KRI-EVD-[0-9]{3,}$"
+    },
+    "reasoningId": {
+      "type": "string",
+      "pattern": "^KRI-RSN-[0-9]{3,}$"
+    },
+    "attributionId": {
+      "type": "string",
+      "pattern": "^KRI-ATR-[0-9]{3,}$"
+    },
+    "metricId": {
+      "type": "string",
+      "pattern": "^M-[0-9]{3,}$"
+    },
+    "humanResearcherId": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+    },
+    "researchStatus": {
+      "enum": [
+        "proposed",
+        "hypothesis",
+        "draft",
+        "experimental",
+        "validated",
+        "refuted",
+        "deprecated",
+        "archived"
+      ]
+    },
+    "executionStatus": {
+      "enum": [
+        "planned",
+        "approved",
+        "running",
+        "paused",
+        "completed",
+        "failed",
+        "aborted",
+        "archived"
+      ]
+    },
+    "resultStatus": {
+      "enum": [
+        "not-available",
+        "preliminary",
+        "available",
+        "invalidated"
+      ]
+    },
+    "hypothesisAssessment": {
+      "enum": [
+        "not-assessed",
+        "supported",
+        "partially-supported",
+        "inconclusive",
+        "not-supported",
+        "refuted"
+      ]
+    },
+    "verificationStatus": {
+      "enum": [
+        "unverified",
+        "under-review",
+        "verified-within-scope",
+        "verification-failed"
+      ]
+    },
+    "approvalStatus": {
+      "enum": [
+        "pending-human-approval",
+        "approved",
+        "rejected",
+        "revoked"
+      ]
+    },
+    "experimentType": {
+      "enum": [
+        "structural-validation",
+        "controlled-comparison",
+        "simulation",
+        "behavioral-observation",
+        "accounting-validation",
+        "provenance-validation",
+        "interoperability-testing",
+        "policy-evaluation",
+        "replication"
+      ]
+    },
+    "stringArray": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/nonEmptyString"
+      }
+    },
+    "nonEmptyStringArray": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/stringArray"
+        },
+        {
+          "minItems": 1
+        }
+      ]
+    },
+    "hypothesisReferenceArray": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/hypothesisId"
+      }
+    },
+    "conceptReferenceArray": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/conceptId"
+      }
+    },
+    "evidenceReferenceArray": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/evidenceId"
+      }
+    },
+    "reasoningReferenceArray": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/reasoningId"
+      }
+    },
+    "nullableAttributionReference": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/attributionId"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "resourceBudget": {
+      "type": "object",
+      "properties": {
+        "maximum_human_time_seconds": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "maximum_model_invocations": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "maximum_input_tokens": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "maximum_output_tokens": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "maximum_elapsed_time_seconds": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "maximum_energy_wh": {
+          "type": "number",
+          "minimum": 0
+        },
+        "maximum_financial_cost": {
+          "type": "number",
+          "minimum": 0
+        },
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        },
+        "maximum_coordination_rounds": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "anyOf": [
+        {
+          "required": ["maximum_human_time_seconds"]
+        },
+        {
+          "required": ["maximum_model_invocations"]
+        },
+        {
+          "required": ["maximum_input_tokens"]
+        },
+        {
+          "required": ["maximum_output_tokens"]
+        },
+        {
+          "required": ["maximum_elapsed_time_seconds"]
+        },
+        {
+          "required": ["maximum_energy_wh"]
+        },
+        {
+          "required": ["maximum_financial_cost"]
+        },
+        {
+          "required": ["maximum_coordination_rounds"]
+        }
+      ],
+      "dependentRequired": {
+        "maximum_financial_cost": ["currency"]
+      },
+      "additionalProperties": true
+    },
+    "nullableResourceBudget": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/resourceBudget"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "experimentDefaults": {
+      "type": "object",
+      "required": [
+        "execution_status",
+        "result_status",
+        "hypothesis_assessment",
+        "verification_status",
+        "responsible_researcher",
+        "approval_status",
+        "execution_authorized",
+        "resource_budget",
+        "started_at",
+        "completed_at",
+        "observations",
+        "measurements",
+        "actual_result",
+        "failure_record",
+        "evidence_refs",
+        "reasoning_refs",
+        "attribution_ref"
+      ],
+      "properties": {
+        "execution_status": {
+          "const": "planned"
+        },
+        "result_status": {
+          "const": "not-available"
+        },
+        "hypothesis_assessment": {
+          "const": "not-assessed"
+        },
+        "verification_status": {
+          "const": "unverified"
+        },
+        "responsible_researcher": {
+          "$ref": "#/$defs/humanResearcherId"
+        },
+        "approval_status": {
+          "const": "pending-human-approval"
+        },
+        "execution_authorized": {
+          "const": false
+        },
+        "resource_budget": {
+          "type": "null"
+        },
+        "started_at": {
+          "type": "null"
+        },
+        "completed_at": {
+          "type": "null"
+        },
+        "observations": {
+          "const": []
+        },
+        "measurements": {
+          "const": []
+        },
+        "actual_result": {
+          "type": "null"
+        },
+        "failure_record": {
+          "type": "null"
+        },
+        "evidence_refs": {
+          "const": []
+        },
+        "reasoning_refs": {
+          "const": []
+        },
+        "attribution_ref": {
+          "type": "null"
+        }
+      },
+      "additionalProperties": true
+    },
+    "nullablePositiveInteger": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "experimentDesign": {
+      "title": "KRI Experimental Design",
+      "type": "object",
+      "required": [
+        "baseline",
+        "experimental_condition",
+        "independent_variables",
+        "dependent_variables",
+        "controlled_variables",
+        "dataset_ref",
+        "sample_size",
+        "repetition_count",
+        "environment_ref"
+      ],
+      "properties": {
+        "baseline": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "baseline_required": {
+          "type": "boolean"
+        },
+        "experimental_condition": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "independent_variables": {
+          "$ref": "#/$defs/nonEmptyStringArray"
+        },
+        "dependent_variables": {
+          "$ref": "#/$defs/nonEmptyStringArray"
+        },
+        "controlled_variables": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "dataset_ref": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "sample_size": {
+          "$ref": "#/$defs/nullablePositiveInteger"
+        },
+        "repetition_count": {
+          "$ref": "#/$defs/nullablePositiveInteger"
+        },
+        "environment_ref": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "test_data_type": {
+          "enum": [
+            "synthetic",
+            "observed",
+            "mixed",
+            "not-applicable"
+          ]
+        }
+      },
+      "additionalProperties": true,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "baseline": {
+                "type": "null"
+              }
+            },
+            "required": ["baseline"]
+          },
+          "then": {
+            "required": ["baseline_required"],
+            "properties": {
+              "baseline_required": {
+                "const": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    "metric": {
+      "title": "Experiment Metric",
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "unit",
+        "measurement_method"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/metricId"
+        },
+        "name": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "unit": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "measurement_method": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "description": {
+          "$ref": "#/$defs/nonEmptyString"
+        }
+      },
+      "additionalProperties": true
+    },
+    "validationPlan": {
+      "type": "object",
+      "required": [
+        "criteria",
+        "thresholds_defined",
+        "thresholds",
+        "independent_review_required"
+      ],
+      "properties": {
+        "criteria": {
+          "$ref": "#/$defs/nonEmptyStringArray"
+        },
+        "thresholds_defined": {
+          "type": "boolean"
+        },
+        "thresholds": {
+          "anyOf": [
+            {
+              "type": "object",
+              "minProperties": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "threshold_approval_status": {
+          "$ref": "#/$defs/approvalStatus"
+        },
+        "independent_review_required": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": true,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "thresholds_defined": {
+                "const": true
+              }
+            },
+            "required": ["thresholds_defined"]
+          },
+          "then": {
+            "properties": {
+              "thresholds": {
+                "type": "object",
+                "minProperties": 1
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "thresholds": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "expectedResult": {
+      "type": "object",
+      "required": [
+        "statement",
+        "is_hypothetical"
+      ],
+      "properties": {
+        "statement": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "is_hypothetical": {
+          "const": true
+        }
+      },
+      "additionalProperties": true
+    },
+    "observation": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        {
+          "type": "object",
+          "minProperties": 1
+        }
+      ]
+    },
+    "observationArray": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/observation"
+      }
+    },
+    "measurement": {
+      "title": "KRI Experimental Measurement",
+      "type": "object",
+      "required": [
+        "metric_id",
+        "value",
+        "unit",
+        "measurement_method",
+        "measurement_type",
+        "sample_count",
+        "uncertainty",
+        "source_ref"
+      ],
+      "properties": {
+        "metric_id": {
+          "$ref": "#/$defs/metricId"
+        },
+        "value": {
+          "type": [
+            "number",
+            "string",
+            "boolean",
+            "null"
+          ]
+        },
+        "unit": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "measurement_method": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "measurement_type": {
+          "enum": [
+            "directly-measured",
+            "derived",
+            "estimated",
+            "simulated",
+            "qualitative"
+          ]
+        },
+        "sample_count": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "uncertainty": {
+          "type": [
+            "number",
+            "string",
+            "object",
+            "null"
+          ]
+        },
+        "source_ref": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "unavailable_reason": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "estimation_method": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "simulation_assumptions": {
+          "$ref": "#/$defs/nonEmptyStringArray"
+        },
+        "conditions": {
+          "$ref": "#/$defs/stringArray"
+        }
+      },
+      "additionalProperties": true,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            },
+            "required": ["value"]
+          },
+          "then": {
+            "required": ["unavailable_reason"]
+          },
+          "else": {
+            "properties": {
+              "source_ref": {
+                "$ref": "#/$defs/nonEmptyString"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "measurement_type": {
+                "const": "estimated"
+              },
+              "value": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            },
+            "required": [
+              "measurement_type",
+              "value"
+            ]
+          },
+          "then": {
+            "required": ["estimation_method"]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "measurement_type": {
+                "const": "simulated"
+              },
+              "value": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            },
+            "required": [
+              "measurement_type",
+              "value"
+            ]
+          },
+          "then": {
+            "required": ["simulation_assumptions"]
+          }
+        }
+      ]
+    },
+    "measurementArray": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/measurement"
+      }
+    },
+    "environmentSnapshot": {
+      "title": "Executed Experiment Environment",
+      "type": "object",
+      "required": [
+        "repository_revision",
+        "model_identifier",
+        "model_version",
+        "tool_configuration",
+        "software_versions",
+        "dataset_version",
+        "evaluation_method_version",
+        "random_seed",
+        "resource_budget"
+      ],
+      "properties": {
+        "repository_revision": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "model_identifier": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "model_version": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "tool_configuration": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "software_versions": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "dataset_version": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "evaluation_method_version": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "random_seed": {
+          "type": [
+            "integer",
+            "string",
+            "null"
+          ]
+        },
+        "resource_budget": {
+          "$ref": "#/$defs/resourceBudget"
+        }
+      },
+      "additionalProperties": true
+    },
+    "actualResult": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        {
+          "type": "object",
+          "required": [
+            "summary"
+          ],
+          "properties": {
+            "summary": {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            "conditions": {
+              "$ref": "#/$defs/stringArray"
+            },
+            "limitations": {
+              "$ref": "#/$defs/stringArray"
+            },
+            "remaining_uncertainty": {
+              "$ref": "#/$defs/stringArray"
+            }
+          },
+          "additionalProperties": true
+        }
+      ]
+    },
+    "failureRecord": {
+      "title": "KRI Negative Knowledge Record",
+      "type": "object",
+      "required": [
+        "failure_category",
+        "original_hypothesis_refs",
+        "expected_result",
+        "observed_result",
+        "failure_conditions",
+        "confirmed_causes",
+        "suspected_causes",
+        "remaining_uncertainty",
+        "lessons_learned",
+        "recommended_next_action"
+      ],
+      "properties": {
+        "failure_category": {
+          "enum": [
+            "implementation-failure",
+            "measurement-failure",
+            "data-quality-failure",
+            "experimental-design-failure",
+            "coordination-failure",
+            "resource-exhaustion",
+            "boundary-violation",
+            "reproducibility-failure",
+            "environmental-change",
+            "human-termination"
+          ]
+        },
+        "original_hypothesis_refs": {
+          "$ref": "#/$defs/hypothesisReferenceArray",
+          "minItems": 1
+        },
+        "expected_result": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "observed_result": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "failure_conditions": {
+          "$ref": "#/$defs/nonEmptyStringArray"
+        },
+        "confirmed_causes": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "suspected_causes": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "remaining_uncertainty": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "lessons_learned": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "recommended_next_action": {
+          "$ref": "#/$defs/nonEmptyString"
+        }
+      },
+      "additionalProperties": true
+    },
+    "ethics": {
+      "type": "object",
+      "properties": {
+        "human_participant_research": {
+          "type": "boolean"
+        },
+        "private_internal_reasoning_collection": {
+          "const": false
+        },
+        "personal_information_collection": {
+          "type": "boolean"
+        },
+        "consciousness_claims_as_direct_evidence": {
+          "const": false
+        },
+        "human_participant_extension_requires_separate_review": {
+          "const": true
+        },
+        "ethics_review_status": {
+          "enum": [
+            "not-required",
+            "pending",
+            "approved",
+            "rejected"
+          ]
+        },
+        "ethics_review_ref": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "consent_procedure_ref": {
+          "$ref": "#/$defs/nullableString"
+        }
+      },
+      "additionalProperties": true
+    },
+    "experiment": {
+      "title": "KRI Experiment Record",
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "name_ja",
+        "registry_entry_version",
+        "experiment_type",
+        "research_ref",
+        "hypothesis_refs",
+        "concept_refs",
+        "objective",
+        "objective_ja",
+        "design",
+        "procedure",
+        "metrics",
+        "validation",
+        "expected_result",
+        "termination_conditions",
+        "limitations"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/experimentId"
+        },
+        "name": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "name_ja": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "registry_entry_version": {
+          "$ref": "#/$defs/version"
+        },
+        "experiment_type": {
+          "$ref": "#/$defs/experimentType"
+        },
+        "research_ref": {
+          "$ref": "#/$defs/researchId"
+        },
+        "hypothesis_refs": {
+          "$ref": "#/$defs/hypothesisReferenceArray",
+          "minItems": 1
+        },
+        "concept_refs": {
+          "$ref": "#/$defs/conceptReferenceArray",
+          "minItems": 1
+        },
+        "objective": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "objective_ja": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "design": {
+          "$ref": "#/$defs/experimentDesign"
+        },
+        "input_refs": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "procedure": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/nonEmptyString"
+          }
+        },
+        "metrics": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/metric"
+          }
+        },
+        "validation": {
+          "$ref": "#/$defs/validationPlan"
+        },
+        "expected_result": {
+          "$ref": "#/$defs/expectedResult"
+        },
+        "termination_conditions": {
+          "$ref": "#/$defs/nonEmptyStringArray",
+          "allOf": [
+            {
+              "contains": {
+                "const": "human-termination"
+              }
+            },
+            {
+              "contains": {
+                "const": "resource-budget-exhausted"
+              }
+            }
+          ]
+        },
+        "limitations": {
+          "$ref": "#/$defs/nonEmptyStringArray"
+        },
+        "execution_status": {
+          "$ref": "#/$defs/executionStatus"
+        },
+        "result_status": {
+          "$ref": "#/$defs/resultStatus"
+        },
+        "hypothesis_assessment": {
+          "$ref": "#/$defs/hypothesisAssessment"
+        },
+        "verification_status": {
+          "$ref": "#/$defs/verificationStatus"
+        },
+        "responsible_researcher": {
+          "$ref": "#/$defs/humanResearcherId"
+        },
+        "approval_status": {
+          "$ref": "#/$defs/approvalStatus"
+        },
+        "execution_authorized": {
+          "type": "boolean"
+        },
+        "resource_budget": {
+          "$ref": "#/$defs/nullableResourceBudget"
+        },
+        "approved_by": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/humanResearcherId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "approved_at": {
+          "$ref": "#/$defs/nullableDateTime"
+        },
+        "started_at": {
+          "$ref": "#/$defs/nullableDateTime"
+        },
+        "completed_at": {
+          "$ref": "#/$defs/nullableDateTime"
+        },
+        "executed_plan_version": {
+          "$ref": "#/$defs/version"
+        },
+        "environment_snapshot": {
+          "$ref": "#/$defs/environmentSnapshot"
+        },
+        "observations": {
+          "$ref": "#/$defs/observationArray"
+        },
+        "measurements": {
+          "$ref": "#/$defs/measurementArray"
+        },
+        "actual_result": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/actualResult"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "failure_record": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/failureRecord"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "verification_record": {
+          "type": "object",
+          "required": [
+            "method",
+            "scope",
+            "reviewed_by",
+            "reviewed_at",
+            "limitations"
+          ],
+          "properties": {
+            "method": {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            "scope": {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            "reviewed_by": {
+              "$ref": "#/$defs/humanResearcherId"
+            },
+            "reviewed_at": {
+              "$ref": "#/$defs/dateTime"
+            },
+            "limitations": {
+              "$ref": "#/$defs/nonEmptyStringArray"
+            }
+          },
+          "additionalProperties": true
+        },
+        "termination_reason": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "ethics": {
+          "$ref": "#/$defs/ethics"
+        },
+        "replication_of": {
+          "$ref": "#/$defs/experimentId"
+        },
+        "evidence_refs": {
+          "$ref": "#/$defs/evidenceReferenceArray"
+        },
+        "reasoning_refs": {
+          "$ref": "#/$defs/reasoningReferenceArray"
+        },
+        "attribution_ref": {
+          "$ref": "#/$defs/nullableAttributionReference"
+        }
+      },
+      "additionalProperties": true,
+      "allOf": [
+        {
+          "if": {
+            "anyOf": [
+              {
+                "not": {
+                  "required": ["execution_status"]
+                }
+              },
+              {
+                "properties": {
+                  "execution_status": {
+                    "const": "planned"
+                  }
+                },
+                "required": ["execution_status"]
+              }
+            ]
+          },
+          "then": {
+            "properties": {
+              "result_status": {
+                "const": "not-available"
+              },
+              "hypothesis_assessment": {
+                "const": "not-assessed"
+              },
+              "verification_status": {
+                "const": "unverified"
+              },
+              "execution_authorized": {
+                "const": false
+              },
+              "started_at": {
+                "type": "null"
+              },
+              "completed_at": {
+                "type": "null"
+              },
+              "actual_result": {
+                "type": "null"
+              },
+              "failure_record": {
+                "type": "null"
+              },
+              "observations": {
+                "maxItems": 0
+              },
+              "measurements": {
+                "maxItems": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "anyOf": [
+              {
+                "properties": {
+                  "execution_status": {
+                    "enum": [
+                      "approved",
+                      "running"
+                    ]
+                  }
+                },
+                "required": ["execution_status"]
+              },
+              {
+                "properties": {
+                  "execution_authorized": {
+                    "const": true
+                  }
+                },
+                "required": ["execution_authorized"]
+              }
+            ]
+          },
+          "then": {
+            "required": [
+              "execution_status",
+              "responsible_researcher",
+              "approval_status",
+              "execution_authorized",
+              "resource_budget",
+              "approved_by",
+              "approved_at"
+            ],
+            "properties": {
+              "approval_status": {
+                "const": "approved"
+              },
+              "execution_authorized": {
+                "const": true
+              },
+              "resource_budget": {
+                "$ref": "#/$defs/resourceBudget"
+              },
+              "approved_by": {
+                "$ref": "#/$defs/humanResearcherId"
+              },
+              "approved_at": {
+                "$ref": "#/$defs/dateTime"
+              },
+              "design": {
+                "properties": {
+                  "environment_ref": {
+                    "$ref": "#/$defs/nonEmptyString"
+                  },
+                  "repetition_count": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                }
+              },
+              "validation": {
+                "required": [
+                  "threshold_approval_status"
+                ],
+                "properties": {
+                  "thresholds_defined": {
+                    "const": true
+                  },
+                  "threshold_approval_status": {
+                    "const": "approved"
+                  }
+                }
+              },
+              "metrics": {
+                "items": {
+                  "properties": {
+                    "measurement_method": {
+                      "$ref": "#/$defs/nonEmptyString"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "execution_status": {
+                "const": "running"
+              }
+            },
+            "required": ["execution_status"]
+          },
+          "then": {
+            "required": [
+              "started_at",
+              "executed_plan_version",
+              "environment_snapshot"
+            ],
+            "properties": {
+              "started_at": {
+                "$ref": "#/$defs/dateTime"
+              },
+              "completed_at": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "execution_status": {
+                "const": "completed"
+              }
+            },
+            "required": ["execution_status"]
+          },
+          "then": {
+            "required": [
+              "result_status",
+              "hypothesis_assessment",
+              "verification_status",
+              "started_at",
+              "completed_at",
+              "executed_plan_version",
+              "environment_snapshot",
+              "observations",
+              "measurements",
+              "actual_result"
+            ],
+            "properties": {
+              "execution_authorized": {
+                "const": false
+              },
+              "result_status": {
+                "enum": [
+                  "preliminary",
+                  "available",
+                  "invalidated"
+                ]
+              },
+              "started_at": {
+                "$ref": "#/$defs/dateTime"
+              },
+              "completed_at": {
+                "$ref": "#/$defs/dateTime"
+              },
+              "observations": {
+                "minItems": 1
+              },
+              "actual_result": {
+                "$ref": "#/$defs/actualResult"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "execution_status": {
+                "const": "failed"
+              }
+            },
+            "required": ["execution_status"]
+          },
+          "then": {
+            "required": ["failure_record"],
+            "properties": {
+              "failure_record": {
+                "$ref": "#/$defs/failureRecord"
+              },
+              "execution_authorized": {
+                "const": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "execution_status": {
+                "const": "aborted"
+              }
+            },
+            "required": ["execution_status"]
+          },
+          "then": {
+            "required": ["termination_reason"],
+            "properties": {
+              "termination_reason": {
+                "$ref": "#/$defs/nonEmptyString"
+              },
+              "execution_authorized": {
+                "const": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "result_status": {
+                "enum": [
+                  "preliminary",
+                  "available",
+                  "invalidated"
+                ]
+              }
+            },
+            "required": ["result_status"]
+          },
+          "then": {
+            "required": [
+              "execution_status",
+              "started_at",
+              "executed_plan_version",
+              "environment_snapshot",
+              "observations",
+              "actual_result"
+            ],
+            "properties": {
+              "execution_status": {
+                "enum": [
+                  "running",
+                  "paused",
+                  "completed",
+                  "failed",
+                  "aborted",
+                  "archived"
+                ]
+              },
+              "started_at": {
+                "$ref": "#/$defs/dateTime"
+              },
+              "observations": {
+                "minItems": 1
+              },
+              "actual_result": {
+                "$ref": "#/$defs/actualResult"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "actual_result": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            },
+            "required": ["actual_result"]
+          },
+          "then": {
+            "required": ["result_status"],
+            "properties": {
+              "result_status": {
+                "enum": [
+                  "preliminary",
+                  "available",
+                  "invalidated"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "hypothesis_assessment": {
+                "enum": [
+                  "supported",
+                  "partially-supported",
+                  "not-supported",
+                  "refuted"
+                ]
+              }
+            },
+            "required": ["hypothesis_assessment"]
+          },
+          "then": {
+            "required": [
+              "execution_status",
+              "result_status",
+              "observations",
+              "actual_result",
+              "evidence_refs"
+            ],
+            "properties": {
+              "execution_status": {
+                "enum": [
+                  "completed",
+                  "archived"
+                ]
+              },
+              "result_status": {
+                "const": "available"
+              },
+              "observations": {
+                "minItems": 1
+              },
+              "actual_result": {
+                "$ref": "#/$defs/actualResult"
+              },
+              "evidence_refs": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "verification_status": {
+                "const": "verified-within-scope"
+              }
+            },
+            "required": ["verification_status"]
+          },
+          "then": {
+            "required": [
+              "result_status",
+              "evidence_refs",
+              "verification_record"
+            ],
+            "properties": {
+              "result_status": {
+                "const": "available"
+              },
+              "evidence_refs": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "experiment_type": {
+                "const": "replication"
+              }
+            },
+            "required": ["experiment_type"]
+          },
+          "then": {
+            "required": ["replication_of"]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "ethics": {
+                "properties": {
+                  "human_participant_research": {
+                    "const": true
+                  }
+                },
+                "required": [
+                  "human_participant_research"
+                ]
+              },
+              "execution_authorized": {
+                "const": true
+              }
+            },
+            "required": [
+              "ethics",
+              "execution_authorized"
+            ]
+          },
+          "then": {
+            "properties": {
+              "ethics": {
+                "required": [
+                  "ethics_review_status",
+                  "ethics_review_ref",
+                  "consent_procedure_ref"
+                ],
+                "properties": {
+                  "ethics_review_status": {
+                    "const": "approved"
+                  },
+                  "ethics_review_ref": {
+                    "$ref": "#/$defs/nonEmptyString"
+                  },
+                  "consent_procedure_ref": {
+                    "$ref": "#/$defs/nonEmptyString"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "execution_status": {
+                "enum": [
+                  "completed",
+                  "failed",
+                  "aborted",
+                  "archived"
+                ]
+              }
+            },
+            "required": ["execution_status"]
+          },
+          "then": {
+            "properties": {
+              "execution_authorized": {
+                "const": false
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
