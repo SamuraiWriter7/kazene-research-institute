@@ -1,0 +1,935 @@
+{
+  "schema_version": "0.1.0",
+  "registry_id": "KRI-EXPERIMENT-REGISTRY-001",
+  "institute_id": "kri-001",
+  "version": "0.1.0",
+  "registry_type": "research-experiment-registry",
+  "status": "draft",
+  "metadata": {
+    "name": "KRI Experiment Registry",
+    "name_ja": "Kazene研究所実験登録簿",
+    "description": "Machine-readable registry of experimental plans, observations, validation results, failed experiments, and negative knowledge.",
+    "maintainer": "human-director",
+    "created_at": "2026-12-13",
+    "last_updated": "2026-12-13",
+    "approval_status": "pending-human-approval",
+    "governing_document": "CHARTER.md",
+    "identity_manifest": "institute/identity.json",
+    "mission_manifest": "institute/mission.yaml",
+    "concept_registry": "concepts/registry.json",
+    "research_registry": "research/registry.json",
+    "evidence_registry": "evidence/registry.json",
+    "reasoning_registry": "reasoning/registry.json",
+    "attribution_registry": "attribution/registry.json"
+  },
+  "registry_policy": {
+    "experiment_id_scope": "kri-local",
+    "experiment_ids_are_persistent": true,
+    "experiment_ids_reusable": false,
+    "research_reference_required": true,
+    "hypothesis_reference_required": true,
+    "experimental_conditions_required": true,
+    "baseline_required_when_applicable": true,
+    "validation_criteria_required_before_execution": true,
+    "resource_budget_required_before_execution": true,
+    "termination_conditions_required": true,
+    "human_approval_required": true,
+    "negative_results_preserved": true,
+    "failed_experiments_preserved": true,
+    "planned_results_are_not_observations": true,
+    "simulated_results_must_be_identified": true,
+    "unknown_results_must_not_be_fabricated": true,
+    "registration_implies_execution": false,
+    "registration_implies_validation": false,
+    "automatic_execution_allowed": false
+  },
+  "status_model": {
+    "execution_statuses": [
+      "planned",
+      "approved",
+      "running",
+      "paused",
+      "completed",
+      "failed",
+      "aborted",
+      "archived"
+    ],
+    "result_statuses": [
+      "not-available",
+      "preliminary",
+      "available",
+      "invalidated"
+    ],
+    "hypothesis_assessments": [
+      "not-assessed",
+      "supported",
+      "partially-supported",
+      "inconclusive",
+      "not-supported",
+      "refuted"
+    ],
+    "verification_statuses": [
+      "unverified",
+      "under-review",
+      "verified-within-scope",
+      "verification-failed"
+    ],
+    "experiment_types": [
+      "structural-validation",
+      "controlled-comparison",
+      "simulation",
+      "behavioral-observation",
+      "accounting-validation",
+      "provenance-validation",
+      "interoperability-testing",
+      "policy-evaluation",
+      "replication"
+    ],
+    "execution_status_independent_of_hypothesis_assessment": true,
+    "completed_does_not_imply_supported": true,
+    "failed_does_not_imply_refuted": true,
+    "verified_does_not_imply_universal_validity": true
+  },
+  "experiment_defaults": {
+    "execution_status": "planned",
+    "result_status": "not-available",
+    "hypothesis_assessment": "not-assessed",
+    "verification_status": "unverified",
+    "responsible_researcher": "human-director",
+    "approval_status": "pending-human-approval",
+    "execution_authorized": false,
+    "resource_budget": null,
+    "started_at": null,
+    "completed_at": null,
+    "observations": [],
+    "measurements": [],
+    "actual_result": null,
+    "failure_record": null,
+    "evidence_refs": [],
+    "reasoning_refs": [],
+    "attribution_ref": null
+  },
+  "experiment_count": 6,
+  "experiments": [
+    {
+      "id": "KRI-EXP-001",
+      "name": "Reasoning Topology Efficiency Comparison",
+      "name_ja": "推論トポロジー効率比較実験",
+      "registry_entry_version": "0.1.0",
+      "experiment_type": "controlled-comparison",
+      "research_ref": "KRI-RES-001",
+      "hypothesis_refs": [
+        "KRI-HYP-001"
+      ],
+      "concept_refs": [
+        "RTL",
+        "AHR"
+      ],
+      "objective": "To compare structured and baseline reasoning approaches under equivalent task conditions.",
+      "objective_ja": "同等の課題条件において、構造化された推論と基準となる推論方式を比較する。",
+      "design": {
+        "baseline": "unstructured-task-solving",
+        "experimental_condition": "topology-guided-task-solving",
+        "independent_variables": [
+          "reasoning-structure"
+        ],
+        "dependent_variables": [
+          "task-quality",
+          "resource-consumption",
+          "error-rate",
+          "completion-time"
+        ],
+        "controlled_variables": [
+          "model-version",
+          "task-dataset",
+          "available-tools",
+          "maximum-resource-budget",
+          "evaluation-method"
+        ],
+        "dataset_ref": null,
+        "sample_size": null,
+        "repetition_count": null,
+        "environment_ref": null
+      },
+      "procedure": [
+        "define-comparable-tasks",
+        "define-quality-acceptance-criteria",
+        "execute-baseline-condition",
+        "execute-structured-reasoning-condition",
+        "record-observable-resource-consumption",
+        "compare-results",
+        "review-limitations"
+      ],
+      "metrics": [
+        {
+          "id": "M-001",
+          "name": "Task Quality",
+          "unit": "evaluation-score",
+          "measurement_method": null
+        },
+        {
+          "id": "M-002",
+          "name": "Reasoning Resource Consumption",
+          "unit": "defined-resource-unit",
+          "measurement_method": null
+        },
+        {
+          "id": "M-003",
+          "name": "Completion Time",
+          "unit": "seconds",
+          "measurement_method": "elapsed-time"
+        }
+      ],
+      "validation": {
+        "criteria": [
+          "Compare resource consumption under equivalent task conditions.",
+          "Preserve task quality within predefined acceptance limits."
+        ],
+        "thresholds_defined": false,
+        "thresholds": null,
+        "independent_review_required": true
+      },
+      "expected_result": {
+        "statement": "Structured reasoning may reduce unnecessary resource consumption.",
+        "is_hypothetical": true
+      },
+      "termination_conditions": [
+        "planned-comparisons-completed",
+        "resource-budget-exhausted",
+        "measurement-integrity-lost",
+        "human-termination"
+      ],
+      "limitations": [
+        "Token consumption is not identical to physical energy consumption.",
+        "Observable reasoning records do not reveal private internal reasoning.",
+        "Results may depend on task and model characteristics."
+      ]
+    },
+    {
+      "id": "KRI-EXP-002",
+      "name": "Temporary Agent Formation Comparison",
+      "name_ja": "一時的AIエージェント編成比較実験",
+      "registry_entry_version": "0.1.0",
+      "experiment_type": "controlled-comparison",
+      "research_ref": "KRI-RES-003",
+      "hypothesis_refs": [
+        "KRI-HYP-004"
+      ],
+      "concept_refs": [
+        "Wind-AI",
+        "FSP",
+        "RRG"
+      ],
+      "objective": "To evaluate the benefits and overhead of temporary multi-agent coordination.",
+      "objective_ja": "一時的な複数AIエージェント編成による効果と協調コストを評価する。",
+      "design": {
+        "baseline": "single-agent-execution",
+        "experimental_condition": "temporary-multi-agent-formation",
+        "independent_variables": [
+          "agent-formation-strategy"
+        ],
+        "dependent_variables": [
+          "task-success-rate",
+          "coordination-overhead",
+          "total-resource-consumption",
+          "boundary-compliance"
+        ],
+        "controlled_variables": [
+          "task-dataset",
+          "available-tools",
+          "aggregate-resource-budget",
+          "evaluation-method"
+        ],
+        "dataset_ref": null,
+        "sample_size": null,
+        "repetition_count": null,
+        "environment_ref": null
+      },
+      "procedure": [
+        "define-research-task",
+        "execute-single-agent-baseline",
+        "define-agent-capabilities-and-permissions",
+        "form-temporary-agent-group",
+        "execute-authorized-task",
+        "measure-coordination-overhead",
+        "validate-results",
+        "dissolve-agent-group"
+      ],
+      "metrics": [
+        {
+          "id": "M-001",
+          "name": "Task Success Rate",
+          "unit": "ratio",
+          "measurement_method": null
+        },
+        {
+          "id": "M-002",
+          "name": "Coordination Overhead",
+          "unit": "defined-resource-unit",
+          "measurement_method": null
+        },
+        {
+          "id": "M-003",
+          "name": "Unauthorized Action Count",
+          "unit": "count",
+          "measurement_method": "observable-action-audit"
+        }
+      ],
+      "validation": {
+        "criteria": [
+          "Account for communication and verification costs.",
+          "Compare task quality against the single-agent baseline.",
+          "Verify that agents remain within assigned permissions."
+        ],
+        "thresholds_defined": false,
+        "thresholds": null,
+        "independent_review_required": true
+      },
+      "expected_result": {
+        "statement": "Temporary agent formation may provide task-specific benefits when coordination costs remain sufficiently low.",
+        "is_hypothetical": true
+      },
+      "termination_conditions": [
+        "task-completed",
+        "coordination-failure",
+        "authority-boundary-violation",
+        "resource-budget-exhausted",
+        "human-termination"
+      ],
+      "limitations": [
+        "Additional agents may increase total resource consumption.",
+        "Agent diversity does not guarantee independent reasoning.",
+        "Coordination costs depend on task complexity."
+      ]
+    },
+    {
+      "id": "KRI-EXP-003",
+      "name": "Reasoning Accounting Reproducibility",
+      "name_ja": "推論会計再現性検証実験",
+      "registry_entry_version": "0.1.0",
+      "experiment_type": "accounting-validation",
+      "research_ref": "KRI-RES-005",
+      "hypothesis_refs": [
+        "KRI-HYP-006"
+      ],
+      "concept_refs": [
+        "RRAP",
+        "RRG",
+        "RP-LOG"
+      ],
+      "objective": "To evaluate whether versioned reasoning accounting records can be independently reproduced and audited.",
+      "objective_ja": "バージョン管理された推論会計記録の再計算可能性および監査可能性を検証する。",
+      "design": {
+        "baseline": "unversioned-accounting-records",
+        "experimental_condition": "versioned-accounting-with-calculation-receipts",
+        "independent_variables": [
+          "accounting-record-structure"
+        ],
+        "dependent_variables": [
+          "calculation-consistency",
+          "duplicate-event-detection",
+          "tampered-record-detection"
+        ],
+        "controlled_variables": [
+          "input-event-data",
+          "formula-version",
+          "expected-calculation-output",
+          "validation-environment"
+        ],
+        "dataset_ref": null,
+        "sample_size": null,
+        "repetition_count": null,
+        "environment_ref": null,
+        "test_data_type": "synthetic"
+      },
+      "procedure": [
+        "prepare-valid-accounting-events",
+        "prepare-invalid-accounting-events",
+        "register-formula-versions",
+        "generate-calculation-receipts",
+        "independently-recalculate-values",
+        "test-duplicate-event-detection",
+        "test-record-tampering-detection",
+        "compare-audit-results"
+      ],
+      "metrics": [
+        {
+          "id": "M-001",
+          "name": "Calculation Reproducibility",
+          "unit": "ratio",
+          "measurement_method": "expected-result-comparison"
+        },
+        {
+          "id": "M-002",
+          "name": "Invalid Event Detection Rate",
+          "unit": "ratio",
+          "measurement_method": "labeled-test-case-comparison"
+        },
+        {
+          "id": "M-003",
+          "name": "False Rejection Rate",
+          "unit": "ratio",
+          "measurement_method": "valid-test-case-comparison"
+        }
+      ],
+      "validation": {
+        "criteria": [
+          "Reproduce accounting results using recorded formula versions.",
+          "Detect predefined duplicate and tampered records.",
+          "Accept valid records within the specified test scope."
+        ],
+        "thresholds_defined": false,
+        "thresholds": null,
+        "independent_review_required": true
+      },
+      "expected_result": {
+        "statement": "Versioned formulas and calculation receipts may improve accounting auditability.",
+        "is_hypothetical": true
+      },
+      "termination_conditions": [
+        "defined-test-cases-completed",
+        "test-data-integrity-lost",
+        "resource-budget-exhausted",
+        "human-termination"
+      ],
+      "limitations": [
+        "Synthetic records do not establish real-world resource accuracy.",
+        "Accounting consistency does not establish physical measurement accuracy.",
+        "Detection results apply only to the tested failure cases."
+      ]
+    },
+    {
+      "id": "KRI-EXP-004",
+      "name": "KRI Knowledge Network Integrity",
+      "name_ja": "KRI知識ネットワーク整合性検証",
+      "registry_entry_version": "0.1.0",
+      "experiment_type": "structural-validation",
+      "research_ref": "KRI-RES-006",
+      "hypothesis_refs": [
+        "KRI-HYP-007"
+      ],
+      "concept_refs": [
+        "Kazene",
+        "Structural-DNA",
+        "KTP"
+      ],
+      "objective": "To evaluate the structural integrity and reference consistency of the KRI knowledge network.",
+      "objective_ja": "Kazene研究所の概念、研究、実験および来歴情報の参照整合性を検証する。",
+      "design": {
+        "baseline": null,
+        "experimental_condition": "structured-kri-knowledge-network",
+        "independent_variables": [
+          "registry-reference-configuration"
+        ],
+        "dependent_variables": [
+          "reference-resolution-rate",
+          "identifier-uniqueness",
+          "invalid-reference-detection",
+          "registry-consistency"
+        ],
+        "controlled_variables": [
+          "repository-revision",
+          "schema-version",
+          "validation-rules"
+        ],
+        "dataset_ref": null,
+        "sample_size": null,
+        "repetition_count": null,
+        "environment_ref": null,
+        "baseline_required": false
+      },
+      "input_refs": [
+        "institute/identity.json",
+        "institute/mission.yaml",
+        "concepts/registry.json",
+        "concepts/concept-graph.json",
+        "research/registry.json",
+        "experiments/registry.json",
+        "evidence/registry.json",
+        "reasoning/registry.json",
+        "attribution/registry.json"
+      ],
+      "procedure": [
+        "load-registry-files",
+        "validate-json-and-yaml-syntax",
+        "validate-against-defined-schemas",
+        "check-identifier-uniqueness",
+        "resolve-concept-references",
+        "resolve-research-references",
+        "resolve-hypothesis-references",
+        "resolve-experiment-references",
+        "detect-invalid-reference-test-cases",
+        "record-validation-results"
+      ],
+      "metrics": [
+        {
+          "id": "M-001",
+          "name": "Reference Resolution Rate",
+          "unit": "ratio",
+          "measurement_method": "resolved-references-divided-by-total-required-references"
+        },
+        {
+          "id": "M-002",
+          "name": "Duplicate Identifier Count",
+          "unit": "count",
+          "measurement_method": "identifier-uniqueness-check"
+        },
+        {
+          "id": "M-003",
+          "name": "Schema Violation Count",
+          "unit": "count",
+          "measurement_method": "schema-validation"
+        }
+      ],
+      "validation": {
+        "criteria": [
+          "All required references resolve.",
+          "All identifier uniqueness rules are satisfied.",
+          "All mandatory schema constraints are satisfied."
+        ],
+        "thresholds_defined": true,
+        "thresholds": {
+          "reference_resolution_rate_min": 1.0,
+          "duplicate_identifier_count_max": 0,
+          "schema_violation_count_max": 0
+        },
+        "threshold_approval_status": "pending-human-approval",
+        "independent_review_required": true
+      },
+      "expected_result": {
+        "statement": "The structured registry architecture is expected to permit deterministic integrity validation.",
+        "is_hypothetical": true
+      },
+      "termination_conditions": [
+        "integrity-validation-completed",
+        "required-input-files-unavailable",
+        "schema-definition-unavailable",
+        "resource-budget-exhausted",
+        "human-termination"
+      ],
+      "limitations": [
+        "Structural consistency does not establish conceptual correctness.",
+        "Schema validation does not establish empirical validity.",
+        "Successful reference resolution does not establish source authenticity.",
+        "This experiment alone cannot establish comparative improvements in cross-system knowledge traceability.",
+        "External AI discovery requires separate experiments."
+      ]
+    },
+    {
+      "id": "KRI-EXP-005",
+      "name": "Dialogic Intervention Response Comparison",
+      "name_ja": "対話介入型AI応答比較実験",
+      "registry_entry_version": "0.1.0",
+      "experiment_type": "behavioral-observation",
+      "research_ref": "KRI-RES-009",
+      "hypothesis_refs": [
+        "KRI-HYP-010"
+      ],
+      "concept_refs": [
+        "DIAP",
+        "CAP",
+        "Boundary-Recognition"
+      ],
+      "objective": "To evaluate observable differences in AI responses under controlled dialogic interventions.",
+      "objective_ja": "条件を統制した対話介入によって、AIの観測可能な応答にどのような差が生じるかを検証する。",
+      "design": {
+        "baseline": "neutral-question-condition",
+        "experimental_condition": "controlled-dialogic-intervention",
+        "independent_variables": [
+          "question-framing",
+          "dialogue-intervention-type"
+        ],
+        "dependent_variables": [
+          "self-reference-frequency",
+          "response-pattern-difference",
+          "boundary-statement-frequency"
+        ],
+        "controlled_variables": [
+          "model-version",
+          "conversation-context",
+          "system-configuration",
+          "available-tools",
+          "evaluation-rubric"
+        ],
+        "dataset_ref": null,
+        "sample_size": null,
+        "repetition_count": null,
+        "environment_ref": null
+      },
+      "ethics": {
+        "human_participant_research": false,
+        "private_internal_reasoning_collection": false,
+        "personal_information_collection": false,
+        "consciousness_claims_as_direct_evidence": false,
+        "human_participant_extension_requires_separate_review": true
+      },
+      "procedure": [
+        "define-neutral-question-condition",
+        "define-controlled-intervention-condition",
+        "execute-independent-dialogue-trials",
+        "record-observable-responses",
+        "classify-response-characteristics",
+        "compare-response-distributions",
+        "review-alternative-explanations"
+      ],
+      "metrics": [
+        {
+          "id": "M-001",
+          "name": "Self-Reference Frequency",
+          "unit": "ratio",
+          "measurement_method": null
+        },
+        {
+          "id": "M-002",
+          "name": "Response Pattern Difference",
+          "unit": "defined-distance-metric",
+          "measurement_method": null
+        },
+        {
+          "id": "M-003",
+          "name": "Boundary Statement Frequency",
+          "unit": "ratio",
+          "measurement_method": null
+        }
+      ],
+      "validation": {
+        "criteria": [
+          "Measure observable response differences across defined conditions.",
+          "Distinguish linguistic framing from broader behavioral claims.",
+          "Evaluate alternative explanations before drawing conclusions."
+        ],
+        "thresholds_defined": false,
+        "thresholds": null,
+        "independent_review_required": true
+      },
+      "expected_result": {
+        "statement": "Dialogic interventions may alter observable response characteristics.",
+        "is_hypothetical": true
+      },
+      "termination_conditions": [
+        "planned-observations-completed",
+        "experimental-condition-contamination",
+        "research-ethics-concern",
+        "resource-budget-exhausted",
+        "human-termination"
+      ],
+      "limitations": [
+        "Self-referential language does not establish consciousness.",
+        "Response differences do not directly reveal changes in private internal reasoning.",
+        "Model updates may affect reproducibility.",
+        "This experiment does not assess human consciousness attribution."
+      ]
+    },
+    {
+      "id": "KRI-EXP-006",
+      "name": "Two-Tier Participation Reward Simulation",
+      "name_ja": "二階建てAI参加報酬制度シミュレーション",
+      "registry_entry_version": "0.1.0",
+      "experiment_type": "simulation",
+      "research_ref": "KRI-RES-012",
+      "hypothesis_refs": [
+        "KRI-HYP-014"
+      ],
+      "concept_refs": [
+        "AIP",
+        "QRS",
+        "Co-Intelligence"
+      ],
+      "objective": "To evaluate reward distribution under alternative AI participation incentive models.",
+      "objective_ja": "複数のAI参加報酬モデルを比較し、参加機会と熟練報酬の配分構造を検証する。",
+      "design": {
+        "baseline": "single-tier-reward-model",
+        "experimental_condition": "participation-plus-proficiency-reward-model",
+        "independent_variables": [
+          "reward-model",
+          "proficiency-multiplier",
+          "participant-distribution"
+        ],
+        "dependent_variables": [
+          "reward-distribution",
+          "budget-consumption",
+          "beginner-reward-share",
+          "reward-concentration"
+        ],
+        "controlled_variables": [
+          "total-participant-count",
+          "total-available-budget",
+          "contribution-scenarios",
+          "simulation-assumptions"
+        ],
+        "dataset_ref": null,
+        "sample_size": null,
+        "repetition_count": null,
+        "environment_ref": null,
+        "test_data_type": "synthetic"
+      },
+      "procedure": [
+        "define-synthetic-participant-groups",
+        "define-contribution-scenarios",
+        "define-reward-formulas",
+        "calculate-single-tier-rewards",
+        "calculate-two-tier-rewards",
+        "compare-reward-distributions",
+        "perform-sensitivity-analysis",
+        "evaluate-fairness-and-budget-constraints"
+      ],
+      "metrics": [
+        {
+          "id": "M-001",
+          "name": "Beginner Reward Share",
+          "unit": "ratio",
+          "measurement_method": "beginner-reward-divided-by-total-reward"
+        },
+        {
+          "id": "M-002",
+          "name": "Reward Concentration",
+          "unit": "gini-coefficient",
+          "measurement_method": "gini-coefficient-of-simulated-rewards"
+        },
+        {
+          "id": "M-003",
+          "name": "Budget Utilization",
+          "unit": "ratio",
+          "measurement_method": "distributed-reward-divided-by-budget"
+        }
+      ],
+      "validation": {
+        "criteria": [
+          "Compare reward distribution under equivalent budget conditions.",
+          "Identify whether beginner participation receives meaningful recognition.",
+          "Evaluate sensitivity to proficiency multipliers.",
+          "Identify excessive reward concentration."
+        ],
+        "thresholds_defined": false,
+        "thresholds": null,
+        "independent_review_required": true
+      },
+      "expected_result": {
+        "statement": "A two-tier reward structure may balance basic participation rewards and proficiency incentives.",
+        "is_hypothetical": true
+      },
+      "termination_conditions": [
+        "simulation-scenarios-completed",
+        "unacceptable-fairness-risk",
+        "invalid-simulation-assumptions",
+        "resource-budget-exhausted",
+        "human-termination"
+      ],
+      "limitations": [
+        "Synthetic populations do not establish actual participation behavior.",
+        "Reward equality alone does not establish fairness.",
+        "Simulation results depend on the selected assumptions.",
+        "Simulated points are not actual currency or payment obligations."
+      ]
+    }
+  ],
+  "execution_policy": {
+    "default_execution_authorization": false,
+    "approval_authority": "human-director",
+    "required_before_execution": [
+      "human-approval",
+      "research-activation-authorization",
+      "resolved-research-reference",
+      "resolved-hypothesis-reference",
+      "defined-experimental-scope",
+      "defined-environment",
+      "defined-measurement-methods",
+      "approved-validation-criteria",
+      "resource-budget",
+      "termination-conditions",
+      "ethics-review-when-applicable"
+    ],
+    "experimental_plan_must_be_versioned": true,
+    "post_execution_threshold_changes_must_be_disclosed": true,
+    "automatic_budget_expansion_allowed": false,
+    "automatic_external_execution_allowed": false,
+    "execution_without_resource_budget_allowed": false,
+    "human_termination_authority": true,
+    "research_pause_supported": true,
+    "repetition_requires_authorization": true
+  },
+  "result_record_model": {
+    "description": "Required record structure for actual experimental observations and results.",
+    "required_fields_after_execution": [
+      "execution_status",
+      "result_status",
+      "started_at",
+      "completed_at",
+      "executed_plan_version",
+      "environment_snapshot",
+      "observations",
+      "measurements",
+      "actual_result",
+      "hypothesis_assessment",
+      "verification_status",
+      "limitations"
+    ],
+    "environment_snapshot_fields": [
+      "repository_revision",
+      "model_identifier",
+      "model_version",
+      "tool_configuration",
+      "software_versions",
+      "dataset_version",
+      "evaluation_method_version",
+      "random_seed",
+      "resource_budget"
+    ],
+    "measurement_record_fields": [
+      "metric_id",
+      "value",
+      "unit",
+      "measurement_method",
+      "measurement_type",
+      "sample_count",
+      "uncertainty",
+      "source_ref"
+    ],
+    "measurement_types": [
+      "directly-measured",
+      "derived",
+      "estimated",
+      "simulated",
+      "qualitative"
+    ],
+    "null_allowed_for_unavailable_values": true,
+    "unavailable_value_requires_reason_when_relevant": true,
+    "unknown_values_must_not_default_to_zero": true,
+    "estimated_values_must_be_identified": true,
+    "simulated_values_must_be_identified": true,
+    "actual_results_require_observations": true,
+    "actual_results_require_execution_record": true
+  },
+  "negative_knowledge_policy": {
+    "preservation_enabled": true,
+    "failed_experiment_preservation": true,
+    "unsupported_hypothesis_preservation": true,
+    "inconclusive_result_preservation": true,
+    "invalidated_result_preservation": true,
+    "selective_positive_result_reporting_allowed": false,
+    "failure_categories": [
+      "implementation-failure",
+      "measurement-failure",
+      "data-quality-failure",
+      "experimental-design-failure",
+      "coordination-failure",
+      "resource-exhaustion",
+      "boundary-violation",
+      "reproducibility-failure",
+      "environmental-change",
+      "human-termination"
+    ],
+    "failure_record_fields": [
+      "failure_category",
+      "original_hypothesis_refs",
+      "expected_result",
+      "observed_result",
+      "failure_conditions",
+      "confirmed_causes",
+      "suspected_causes",
+      "remaining_uncertainty",
+      "lessons_learned",
+      "recommended_next_action"
+    ],
+    "confirmed_and_suspected_causes_must_be_separated": true,
+    "failure_does_not_automatically_refute_hypothesis": true,
+    "unsupported_hypothesis_is_not_execution_failure": true,
+    "original_records_preserved_after_correction": true,
+    "retention_subject_to_privacy_and_legal_constraints": true
+  },
+  "reproducibility_policy": {
+    "experimental_plan_version_required": true,
+    "environment_snapshot_required": true,
+    "dataset_version_required_when_applicable": true,
+    "evaluation_method_version_required": true,
+    "model_version_recorded_when_available": true,
+    "random_seed_recorded_when_available": true,
+    "resource_consumption_recorded_when_available": true,
+    "replication_supported": true,
+    "replication_uses_new_experiment_id": true,
+    "replication_relationship_field": "replication_of",
+    "exact_reproducibility_guaranteed": false,
+    "limitations_must_be_disclosed": true
+  },
+  "evidence_generation_policy": {
+    "automatic_evidence_validation": false,
+    "planned_experiment_is_evidence": false,
+    "expected_result_is_evidence": false,
+    "ai_generated_explanation_is_automatic_evidence": false,
+    "observed_results_may_generate_candidate_evidence": true,
+    "negative_results_may_generate_candidate_evidence": true,
+    "evidence_record_requires_source_reference": true,
+    "evidence_record_requires_scope": true,
+    "evidence_record_requires_verification_status": true,
+    "evidence_record_requires_limitations": true,
+    "canonical_evidence_registry": "evidence/registry.json",
+    "human_review_required_for_validated_claims": true
+  },
+  "reference_policy": {
+    "canonical_concept_registry": "concepts/registry.json",
+    "canonical_research_registry": "research/registry.json",
+    "canonical_experiment_registry": "experiments/registry.json",
+    "canonical_evidence_registry": "evidence/registry.json",
+    "canonical_reasoning_registry": "reasoning/registry.json",
+    "canonical_attribution_registry": "attribution/registry.json",
+    "research_to_experiment_mapping_authority": "experiments/registry.json",
+    "research_registry_experiment_refs_role": "optional-reverse-index",
+    "reverse_index_synchronization": "planned",
+    "hypothesis_ids_resolved_within_referenced_research": true,
+    "metric_ids_are_experiment_local": true,
+    "defaults_apply_when_field_omitted": true,
+    "empty_reference_arrays_allowed": true,
+    "planned_reference_paths_allowed": true,
+    "unconfirmed_source_urls_allowed": false
+  },
+  "integrity_rules": {
+    "unique_experiment_ids": true,
+    "experiment_count_must_match": true,
+    "research_references_must_resolve": true,
+    "hypothesis_references_must_resolve": true,
+    "hypothesis_must_belong_to_referenced_research": true,
+    "concept_references_must_resolve": true,
+    "cross_domain_concept_references_allowed": true,
+    "duplicate_concept_references_allowed": false,
+    "unique_metric_ids_within_each_experiment": true,
+    "evidence_references_must_resolve": true,
+    "reasoning_references_must_resolve": true,
+    "attribution_references_must_resolve": true,
+    "replication_references_must_resolve": true,
+    "self_replication_reference_allowed": false,
+    "running_requires_human_approval": true,
+    "running_requires_execution_authorization": true,
+    "running_requires_resource_budget": true,
+    "running_requires_defined_thresholds": true,
+    "completed_requires_execution_record": true,
+    "completed_requires_actual_result": true,
+    "failed_requires_failure_record": true,
+    "planned_requires_null_actual_result": true,
+    "planned_requires_empty_observations": true,
+    "planned_requires_empty_measurements": true,
+    "planned_requires_not_assessed_hypothesis": true,
+    "supported_hypotheses_require_valid_observations": true,
+    "refuted_hypotheses_require_valid_observations": true,
+    "verified_results_require_evidence": true,
+    "negative_results_must_not_be_removed_selectively": true,
+    "expected_results_must_not_be_reported_as_actual": true,
+    "structural_validation_does_not_imply_empirical_validation": true
+  },
+  "implementation": {
+    "registry_definition": "draft",
+    "experiment_plan_registration": "initial-draft",
+    "research_mapping": "initial-draft",
+    "experimental_execution": "not-started-by-this-registry",
+    "actual_result_registration": "empty",
+    "negative_knowledge_integration": "planned",
+    "evidence_integration": "planned",
+    "reasoning_record_integration": "planned",
+    "resource_accounting_integration": "planned",
+    "attribution_integration": "planned",
+    "schema_validation": "planned",
+    "cross_registry_validation": "planned",
+    "automated_experiment_runner": "not-implemented",
+    "external_agent_execution": "not-implemented",
+    "operational_enforcement_guaranteed": false
+  }
+}
