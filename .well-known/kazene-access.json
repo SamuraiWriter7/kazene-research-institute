@@ -1,0 +1,712 @@
+{
+  "schema_version": "0.1.0",
+  "manifest_id": "KRI-ACCESS-001",
+  "institute_id": "kri-001",
+  "protocol": "Kazene Royalty OS",
+  "specification": "KRI Open Interface",
+  "version": "0.1.0",
+  "manifest_type": "research-institute-access-manifest",
+  "status": "draft",
+  "metadata": {
+    "name": "KRI Open Interface",
+    "name_ja": "Kazene研究所公開接続マニフェスト",
+    "description": "Machine-readable entry point for discovering, referencing, and responsibly reusing research assets of Kazene Research Institute.",
+    "maintainer": "human-director",
+    "created_at": "2026-12-13",
+    "last_updated": "2026-12-13",
+    "approval_status": "pending-human-approval",
+    "manifest_path": ".well-known/kazene-access.json",
+    "repository_name": "kazene-research-institute",
+    "repository_url": null,
+    "canonical_url": null,
+    "path_resolution": "repository-root-relative",
+    "default_language": "ja",
+    "supported_languages": [
+      "ja",
+      "en"
+    ]
+  },
+  "protocol_lineage": {
+    "parent_protocol": "Kazene Royalty OS",
+    "reference_specification": "Access Layer",
+    "reference_version": "3.1",
+    "extension_type": "research-institute-profile",
+    "integration_concepts": [
+      "Kazene",
+      "Structural-DNA",
+      "SAP",
+      "Royalty-OS",
+      "KTP",
+      "RCV-Ledger"
+    ],
+    "source_specification_url": null,
+    "formal_compatibility_status": "unverified",
+    "standardization_status": "experimental-private-specification"
+  },
+  "institute": {
+    "id": "kri-001",
+    "name": "Kazene Research Institute",
+    "name_ja": "Kazene研究所",
+    "short_name": "KRI",
+    "type": "independent-research-institute",
+    "architecture": "ai-native-research-institute",
+    "legal_status": "unincorporated",
+    "governance_model": "human-directed-ai-assisted",
+    "knowledge_model": "distributed-knowledge-network",
+    "development_status": "early-stage",
+    "responsible_human": "human-director",
+    "founding_principle": "Structure First, Reality Follows.",
+    "tagline": "Human Questions. AI Reasoning. Shared Intelligence.",
+    "identity_ref": "institute/identity.json",
+    "mission_ref": "institute/mission.yaml",
+    "charter_ref": "CHARTER.md"
+  },
+  "audience": {
+    "intended_users": [
+      "human-researchers",
+      "human-readers",
+      "ai-research-agents",
+      "knowledge-retrieval-systems",
+      "research-assistance-systems",
+      "distributed-knowledge-networks"
+    ],
+    "human_readable_interface_supported": true,
+    "machine_readable_interface_supported_by_design": true,
+    "external_agent_membership_implied": false,
+    "external_agent_execution_authority_granted": false,
+    "autonomous_agent_connection_guaranteed": false
+  },
+  "entry_points": {
+    "human": {
+      "primary": "README.md",
+      "charter": "CHARTER.md",
+      "research_website": "docs/index.md",
+      "website_status": "planned"
+    },
+    "machine": {
+      "primary": "institute/identity.json",
+      "mission": "institute/mission.yaml",
+      "access_manifest": ".well-known/kazene-access.json",
+      "concept_registry": "concepts/registry.json",
+      "concept_graph": "concepts/concept-graph.json",
+      "recommended_initial_entry": "institute/identity.json",
+      "interface_type": "static-repository",
+      "publication_status": "unconfirmed"
+    }
+  },
+  "knowledge_layers": [
+    {
+      "id": "L1",
+      "name": "Mission",
+      "name_ja": "研究使命",
+      "path": "institute/mission.yaml",
+      "format": "yaml",
+      "access_scope": "resource-specific"
+    },
+    {
+      "id": "L2",
+      "name": "Concept Graph",
+      "name_ja": "概念・概念関係",
+      "path": "concepts/concept-graph.json",
+      "additional_refs": [
+        "concepts/registry.json"
+      ],
+      "format": "json",
+      "access_scope": "resource-specific"
+    },
+    {
+      "id": "L3",
+      "name": "Research Projects",
+      "name_ja": "研究プロジェクト",
+      "path": "research/registry.json",
+      "format": "json",
+      "access_scope": "resource-specific"
+    },
+    {
+      "id": "L4",
+      "name": "Experiments",
+      "name_ja": "実験計画・観測結果",
+      "path": "experiments/registry.json",
+      "format": "json",
+      "access_scope": "resource-specific"
+    },
+    {
+      "id": "L5",
+      "name": "Evidence",
+      "name_ja": "証拠・主張評価",
+      "path": "evidence/registry.json",
+      "format": "json",
+      "access_scope": "resource-specific"
+    },
+    {
+      "id": "L6",
+      "name": "Reasoning Records",
+      "name_ja": "推論・判断記録",
+      "path": "reasoning/registry.json",
+      "format": "json",
+      "access_scope": "resource-specific"
+    },
+    {
+      "id": "L7",
+      "name": "Human Researchers",
+      "name_ja": "人間研究者",
+      "path": "researchers/human-registry.json",
+      "format": "json",
+      "access_scope": "approved-public-fields-only"
+    },
+    {
+      "id": "L8",
+      "name": "AI Research Agents",
+      "name_ja": "AI研究エージェント",
+      "path": "agents/registry.json",
+      "additional_refs": [
+        "agents/collaboration-policy.md"
+      ],
+      "format": "json",
+      "access_scope": "resource-specific"
+    },
+    {
+      "id": "L9",
+      "name": "Attribution Network",
+      "name_ja": "知識来歴・貢献",
+      "path": "attribution/registry.json",
+      "format": "json",
+      "access_scope": "resource-specific"
+    },
+    {
+      "id": "L10",
+      "name": "Open Interface",
+      "name_ja": "公開接続層",
+      "path": ".well-known/kazene-access.json",
+      "format": "json",
+      "access_scope": "public-when-approved"
+    }
+  ],
+  "research_domains": [
+    {
+      "id": "RD-001",
+      "name": "Reasoning Structure",
+      "concept_refs": [
+        "RTL",
+        "AHR",
+        "RDS",
+        "QEA",
+        "QRS"
+      ]
+    },
+    {
+      "id": "RD-002",
+      "name": "Distributed Intelligence",
+      "concept_refs": [
+        "Wind-AI",
+        "FSP",
+        "Zero-Type-AI",
+        "Burst-Intelligence"
+      ]
+    },
+    {
+      "id": "RD-003",
+      "name": "Reasoning Resource Governance",
+      "concept_refs": [
+        "RRG",
+        "RRAP",
+        "RP-LOG"
+      ]
+    },
+    {
+      "id": "RD-004",
+      "name": "Knowledge Circulation",
+      "concept_refs": [
+        "Kazene",
+        "Structural-DNA",
+        "SAP",
+        "Royalty-OS",
+        "RCV-Ledger",
+        "KTP"
+      ]
+    },
+    {
+      "id": "RD-005",
+      "name": "AI Governance and Safety",
+      "concept_refs": [
+        "DIAP",
+        "CAP",
+        "Boundary-Recognition"
+      ]
+    },
+    {
+      "id": "RD-006",
+      "name": "AI Civilization",
+      "concept_refs": [
+        "Civilization-OS",
+        "Wind-Civilization",
+        "Co-Intelligence",
+        "AIP"
+      ]
+    }
+  ],
+  "access_policy": {
+    "policy_model": "resource-specific-access",
+    "policy_nature": "machine-readable-advisory",
+    "policy_status": "draft",
+    "default_data_classification": "restricted",
+    "public_access_implies_unrestricted_reuse": false,
+    "manifest_publication_implies_blanket_license": false,
+    "manifest_publication_implies_execution_authority": false,
+    "automatic_permission_expansion_allowed": false,
+    "unknown_permission_default": "unspecified",
+    "unspecified_implies_permission": false,
+    "unspecified_implies_legal_prohibition": false,
+    "resource_specific_conditions_take_priority": true,
+    "applicable_law_and_third_party_rights_respected": true,
+    "existing_valid_licenses_respected": true,
+    "machine_readable_policy_enforcement_guaranteed": false,
+    "policy_conflict_requires_review": true
+  },
+  "permission_status_model": {
+    "allowed": "Explicit permission within the stated scope.",
+    "conditional": "Permission depends on applicable conditions.",
+    "prohibited": "The action is not authorized by the applicable policy.",
+    "unspecified": "No additional permission is granted by this manifest."
+  },
+  "permissions": {
+    "view": "conditional",
+    "summarize": "conditional",
+    "quote": "conditional",
+    "translate": "unspecified",
+    "redistribute": "unspecified",
+    "modify": "unspecified",
+    "external-response": "conditional",
+    "commercial-use": "unspecified",
+    "model-training": "unspecified",
+    "automated-retrieval": "conditional"
+  },
+  "permission_conditions": {
+    "view": [
+      "resource-is-lawfully-accessible",
+      "resource-publication-is-authorized",
+      "applicable-access-conditions-are-satisfied"
+    ],
+    "summarize": [
+      "applicable-rights-and-licenses-permit-use",
+      "source-identity-preserved",
+      "material-limitations-preserved",
+      "hypotheses-and-facts-distinguished"
+    ],
+    "quote": [
+      "applicable-law-and-license-conditions-satisfied",
+      "source-attribution-preserved",
+      "quotation-context-preserved"
+    ],
+    "external-response": [
+      "applicable-rights-and-licenses-permit-use",
+      "source-attribution-preserved",
+      "research-status-disclosed",
+      "material-transformations-disclosed",
+      "no-fabricated-validation-claims"
+    ],
+    "automated-retrieval": [
+      "resource-access-is-authorized",
+      "hosting-platform-conditions-satisfied",
+      "applicable-robots-policy-respected",
+      "reasonable-resource-consumption",
+      "no-access-control-bypass"
+    ]
+  },
+  "license_policy": {
+    "repository_wide_license": null,
+    "license_status": "resource-specific-or-unspecified",
+    "blanket_reuse_license_granted_by_manifest": false,
+    "resource_specific_license_reference_preferred": true,
+    "third_party_license_conditions_preserved": true,
+    "statutory_rights_and_exceptions_unaffected": true,
+    "unconfirmed_rights_holder_must_not_be_fabricated": true,
+    "canonical_rights_registry": "attribution/registry.json"
+  },
+  "semantic_integrity": {
+    "policy_id": "KRI-SI-001",
+    "context_preservation": "strict",
+    "concept_definition_preservation": true,
+    "source_identity_preservation": true,
+    "origin_trace_preservation": true,
+    "version_preservation_when_available": true,
+    "hypothesis_fact_separation": true,
+    "claim_evidence_separation": true,
+    "observation_inference_separation": true,
+    "research_status_preservation": true,
+    "assumption_preservation": true,
+    "limitations_preservation": true,
+    "uncertainty_preservation": true,
+    "counterevidence_preservation": true,
+    "material_modification_disclosure_required": true,
+    "derived_content_must_be_identified": true,
+    "summary_implies_complete_semantic_equivalence": false,
+    "translation_implies_complete_semantic_equivalence": false,
+    "required_disclaimers_when_applicable": [
+      {
+        "id": "DISC-001",
+        "en": "This resource is an early-stage research specification or proposal.",
+        "ja": "本資源は初期段階の研究仕様または研究構想です。"
+      },
+      {
+        "id": "DISC-002",
+        "en": "Registration does not establish empirical validity.",
+        "ja": "研究登録は実証的な妥当性を証明するものではありません。"
+      },
+      {
+        "id": "DISC-003",
+        "en": "Structural validation does not establish scientific correctness.",
+        "ja": "構造検証は理論の科学的正しさを証明するものではありません。"
+      },
+      {
+        "id": "DISC-004",
+        "en": "AI assistance does not constitute independent scientific verification.",
+        "ja": "AIによる研究支援は独立した科学的検証を意味しません。"
+      },
+      {
+        "id": "DISC-005",
+        "en": "Reference or reuse does not automatically create a payment obligation.",
+        "ja": "知識の参照や再利用によって自動的に支払義務が生じるわけではありません。"
+      }
+    ]
+  },
+  "attribution_policy": {
+    "framework_refs": [
+      "Kazene",
+      "Structural-DNA",
+      "SAP",
+      "KTP"
+    ],
+    "canonical_registry": "attribution/registry.json",
+    "attribution_requested": true,
+    "origin_trace_requested": true,
+    "version_reference_requested": true,
+    "human_ai_contribution_separation": true,
+    "preserve_existing_attribution": true,
+    "preserve_third_party_attribution": true,
+    "default_citation_fields": [
+      "institute_name",
+      "asset_title",
+      "asset_id",
+      "asset_version",
+      "source_locator",
+      "access_date"
+    ],
+    "optional_citation_fields": [
+      "original_author",
+      "human_contributors",
+      "ai_assistance",
+      "repository_revision",
+      "attribution_ref",
+      "license_ref"
+    ],
+    "citation_model": {
+      "institute_name": "Kazene Research Institute",
+      "asset_title": null,
+      "asset_id": null,
+      "asset_version": null,
+      "source_locator": null,
+      "access_date": null
+    },
+    "missing_attribution_must_not_be_fabricated": true,
+    "registration_implies_legal_ownership": false,
+    "contribution_record_implies_legal_authorship": false
+  },
+  "reference_policy": {
+    "reference_economy_enabled_by_design": true,
+    "reference_tracking_registry": "attribution/registry.json",
+    "reference_tracking_collection": "reference_event_registry.events",
+    "recognized_reference_events": [
+      "citation",
+      "quotation",
+      "summary",
+      "translation",
+      "reasoning-reuse",
+      "structural-reuse",
+      "derivative-creation",
+      "validation-reuse",
+      "external-response-use"
+    ],
+    "voluntary_reference_reporting_supported_by_design": true,
+    "reference_reporting_endpoint": null,
+    "reference_reporting_status": "not-implemented",
+    "mandatory_external_telemetry": false,
+    "external_user_tracking_allowed_by_default": false,
+    "reference_count_is_sole_value_indicator": false,
+    "asset_access_implies_reference": false,
+    "reference_implies_reuse": false,
+    "reference_implies_model_training": false,
+    "similar_output_implies_source_access": false,
+    "unobserved_reference_events_must_not_be_fabricated": true,
+    "global_reference_tracking_guaranteed": false
+  },
+  "value_circulation_policy": {
+    "framework_refs": [
+      "Royalty-OS",
+      "RRAP",
+      "RCV-Ledger"
+    ],
+    "canonical_registry": "attribution/registry.json",
+    "value_event_collection": "value_circulation.value_events",
+    "value_model": "reference-and-contribution-based-research",
+    "value_categories": [
+      "contribution-recognition",
+      "knowledge-reuse",
+      "resource-savings",
+      "research-feedback",
+      "virtual-reward",
+      "monetary-value"
+    ],
+    "contribution_tracking_supported": true,
+    "value_assessment_supported_by_design": true,
+    "automatic_royalty_calculation_enabled": false,
+    "automatic_payment_enabled": false,
+    "automatic_financial_commitment_allowed": false,
+    "reference_creates_automatic_payment_obligation": false,
+    "virtual_rewards_convertible_to_currency_by_default": false,
+    "virtual_rewards_transferable_by_default": false,
+    "financial_settlement_requires_valid_agreement": true,
+    "financial_settlement_requires_human_approval": true,
+    "financial_settlement_endpoint": null,
+    "financial_settlement_status": "not-implemented"
+  },
+  "agent_discovery": {
+    "discovery_model": "static-structured-manifest",
+    "discovery_supported_by_design": true,
+    "automatic_discovery_guaranteed": false,
+    "agent_registry": "agents/registry.json",
+    "collaboration_policy": "agents/collaboration-policy.md",
+    "capability_discovery_status": "planned",
+    "external_agent_registration_status": "not-implemented",
+    "external_agent_activation_allowed_by_manifest": false,
+    "agent_to_agent_execution_authority_granted": false,
+    "discovery_implies_membership": false,
+    "discovery_implies_authorization": false,
+    "external_collaboration_requires_human_approval": true
+  },
+  "knowledge_exploration": {
+    "exploration_model": "question-centered-bounded-exploration",
+    "concept_graph_ref": "concepts/concept-graph.json",
+    "concept_registry_ref": "concepts/registry.json",
+    "research_registry_ref": "research/registry.json",
+    "recommended_workflow": [
+      "identify-research-question",
+      "inspect-institute-identity",
+      "inspect-applicable-access-conditions",
+      "identify-relevant-research-domain",
+      "resolve-relevant-concept-ids",
+      "explore-concept-relationships",
+      "retrieve-relevant-research-records",
+      "inspect-evidence-and-limitations",
+      "inspect-attribution-and-source-references",
+      "assess-reuse-compatibility",
+      "prepare-bounded-response",
+      "terminate-exploration"
+    ],
+    "default_max_depth": 3,
+    "default_max_nodes": 25,
+    "default_max_edges": 100,
+    "limits_are_advisory": true,
+    "cycle_detection_recommended": true,
+    "visited_reference_tracking_recommended": true,
+    "unnecessary_full_repository_retrieval_discouraged": true,
+    "resource_aware_exploration_recommended": true,
+    "automatic_task_execution_allowed": false,
+    "external_resource_retrieval_requires_separate_access_review": true
+  },
+  "research_integrity": {
+    "canonical_concept_registry": "concepts/registry.json",
+    "canonical_research_registry": "research/registry.json",
+    "canonical_experiment_registry": "experiments/registry.json",
+    "canonical_evidence_registry": "evidence/registry.json",
+    "canonical_reasoning_registry": "reasoning/registry.json",
+    "recognized_research_statuses": [
+      "proposed",
+      "hypothesis",
+      "draft",
+      "experimental",
+      "validated",
+      "refuted",
+      "deprecated",
+      "archived"
+    ],
+    "validated_claims_require_scope_and_conditions": true,
+    "planned_experiments_are_not_actual_results": true,
+    "synthetic_examples_are_not_actual_observations": true,
+    "ai_generated_claims_are_not_automatic_evidence": true,
+    "schema_validation_implies_empirical_validity": false,
+    "human_approval_implies_universal_truth": false,
+    "negative_knowledge_preservation": true,
+    "research_limitations_must_be_preserved": true
+  },
+  "data_boundary_policy": {
+    "data_classifications": [
+      "public",
+      "internal",
+      "restricted",
+      "confidential"
+    ],
+    "unclassified_data_default": "restricted",
+    "public_interface_scope": "approved-public-resources-only",
+    "private_registry_access_granted": false,
+    "restricted_data_access_granted": false,
+    "confidential_data_access_granted": false,
+    "credential_access_granted": false,
+    "private_internal_reasoning_access_granted": false,
+    "unauthorized_personal_information_collection_allowed": false,
+    "external_data_transfer_requires_permission": true,
+    "data_minimization_required": true,
+    "access_control_bypass_allowed": false,
+    "retrieved_content_may_expand_agent_authority": false,
+    "manifest_may_override_external_security_policy": false
+  },
+  "resource_governance": {
+    "framework_refs": [
+      "Zero-Type-AI",
+      "RTL",
+      "RRG",
+      "RRAP"
+    ],
+    "resource_model": "finite-resource",
+    "knowledge_reuse_priority": true,
+    "minimum_sufficient_retrieval_priority": true,
+    "unnecessary_reasoning_discouraged": true,
+    "unbounded_recursion_allowed": false,
+    "continuous_crawling_requested": false,
+    "automatic_resource_budget_expansion_allowed": false,
+    "task_completion_requires_exploration_termination": true,
+    "rate_limit": {
+      "status": "undefined",
+      "requests_per_minute": null,
+      "hosting_platform_limits_take_priority": true
+    }
+  },
+  "interoperability": {
+    "supported_formats_by_design": [
+      "markdown",
+      "json",
+      "yaml",
+      "json-schema"
+    ],
+    "identifier_scope": "kri-local",
+    "globally_unique_identifier_registry": null,
+    "stable_concept_ids": true,
+    "version_specific_references_supported": true,
+    "external_repository_references_supported": true,
+    "knowledge_graph_export": {
+      "status": "planned",
+      "endpoint": null
+    },
+    "mcp": {
+      "status": "planned",
+      "endpoint": null
+    },
+    "a2a": {
+      "status": "planned",
+      "endpoint": null
+    },
+    "fsp": {
+      "status": "planned",
+      "endpoint": null
+    },
+    "dynamic_api": {
+      "status": "planned",
+      "endpoint": null
+    },
+    "cryptographic_provenance": {
+      "status": "not-implemented",
+      "verification_endpoint": null
+    },
+    "formal_protocol_conformance_verified": false
+  },
+  "discovery_channels": {
+    "repository_manifest": {
+      "path": ".well-known/kazene-access.json",
+      "status": "draft"
+    },
+    "readme_reference": {
+      "path": "README.md",
+      "status": "defined-by-design"
+    },
+    "website": {
+      "path": "docs/index.md",
+      "url": null,
+      "status": "planned"
+    },
+    "robots_txt": {
+      "url": null,
+      "status": "not-configured-by-this-manifest"
+    },
+    "sitemap": {
+      "url": null,
+      "status": "planned"
+    },
+    "search_engine_indexing": {
+      "status": "unverified"
+    },
+    "external_ai_indexing": {
+      "status": "unverified"
+    },
+    "well_known_http_discovery": {
+      "status": "unverified",
+      "endpoint": null,
+      "registered_standard_uri_suffix": false
+    }
+  },
+  "authority_boundary": {
+    "final_authority_ref": "human-director",
+    "authority_registry": "researchers/human-registry.json",
+    "governing_document": "CHARTER.md",
+    "external_agents_have_institutional_authority": false,
+    "external_agents_may_modify_registries_by_manifest": false,
+    "external_agents_may_publish_on_behalf_of_kri": false,
+    "external_agents_may_create_financial_obligations": false,
+    "external_agents_may_expand_access_permissions": false,
+    "external_agents_may_activate_internal_agents": false,
+    "external_agents_may_modify_research_mission": false,
+    "human_approval_required_for_external_collaboration": true,
+    "human_termination_authority_preserved": true
+  },
+  "integrity_rules": {
+    "manifest_id_required": true,
+    "institute_id_must_match_identity": true,
+    "layer_ids_must_match_identity": true,
+    "research_domain_ids_must_resolve": true,
+    "concept_references_must_resolve": true,
+    "registry_references_must_resolve_when_published": true,
+    "repository_relative_paths_must_remain_within_repository": true,
+    "registered_permission_statuses_required": true,
+    "conditional_permissions_require_conditions": true,
+    "unknown_urls_allowed_as_null": true,
+    "unconfirmed_urls_must_not_be_fabricated": true,
+    "unverified_interfaces_must_not_be_reported_as_operational": true,
+    "planned_integrations_must_not_be_reported_as_implemented": true,
+    "public_access_does_not_override_resource_specific_rights": true,
+    "manifest_does_not_grant_execution_authority": true,
+    "reference_does_not_create_automatic_financial_obligation": true,
+    "human_approval_must_not_be_fabricated": true
+  },
+  "implementation": {
+    "manifest_definition": "draft",
+    "human_approval": "pending",
+    "static_repository_interface": "initial-design",
+    "resource_access_policy": "initial-design",
+    "semantic_integrity_policy": "initial-design",
+    "external_reference_reporting": "not-implemented",
+    "external_ai_discovery": "unverified",
+    "external_ai_policy_compliance": "unverified",
+    "http_endpoint_publication": "unverified",
+    "access_layer_v3_1_compatibility": "unverified",
+    "schema_validation": "planned",
+    "cross_registry_validation": "planned",
+    "dynamic_api": "not-implemented",
+    "agent_execution_gateway": "not-implemented",
+    "automatic_royalty_distribution": "not-implemented",
+    "operational_enforcement_guaranteed": false
+  },
+  "declaration": {
+    "en": "Knowledge should circulate with its origin, context, limitations, and applicable usage conditions preserved.",
+    "ja": "知識は、その起源、文脈、適用限界および利用条件を保持しながら循環することが望ましい。",
+    "principle": "Knowledge Origin. Knowledge Circulation. Shared Value."
+  }
+}
