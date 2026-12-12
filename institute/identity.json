@@ -1,0 +1,340 @@
+{
+  "schema_version": "0.1.0",
+  "institute_id": "kri-001",
+  "name": "Kazene Research Institute",
+  "name_ja": "Kazene研究所",
+  "short_name": "KRI",
+  "version": "0.1.0",
+  "established": "2026-12",
+  "identity": {
+    "type": "independent-research-institute",
+    "architecture": "ai-native-research-institute",
+    "architecture_short_name": "ANRI",
+    "legal_status": "unincorporated",
+    "development_status": "early-stage",
+    "organizational_model": "human-directed-ai-assisted",
+    "knowledge_model": "distributed-knowledge-network",
+    "research_model": "concept-centered-research"
+  },
+  "founding": {
+    "director": {
+      "id": "human-director",
+      "display_name": "風の仙人",
+      "role": "founding-research-director",
+      "type": "human"
+    },
+    "philosophy": "Structure First, Reality Follows.",
+    "tagline": "Human Questions. AI Reasoning. Shared Intelligence."
+  },
+  "mission": {
+    "statement": "To investigate sustainable human-AI co-intelligence through reasoning structures, distributed intelligence, knowledge circulation, and responsible AI governance.",
+    "statement_ja": "推論構造、分散知能、知識循環および責任あるAIガバナンスを通じて、持続可能な人間・AI共創知能を研究する。",
+    "reference": "institute/mission.yaml",
+    "charter": "CHARTER.md"
+  },
+  "governance": {
+    "human_directed": true,
+    "ai_assisted": true,
+    "human_accountability": true,
+    "human_final_authority": true,
+    "human_approval_required_for": [
+      "mission-change",
+      "charter-amendment",
+      "authority-modification",
+      "external-publication",
+      "financial-commitment",
+      "external-contract",
+      "organizational-change"
+    ],
+    "ai_independent_legal_authority": false,
+    "autonomous_mission_modification": false,
+    "autonomous_authority_expansion": false,
+    "human_termination_authority": true
+  },
+  "core_constants": [
+    {
+      "id": "KRI-C01",
+      "name": "Human Authority"
+    },
+    {
+      "id": "KRI-C02",
+      "name": "Question First"
+    },
+    {
+      "id": "KRI-C03",
+      "name": "Structure First"
+    },
+    {
+      "id": "KRI-C04",
+      "name": "Research Integrity"
+    },
+    {
+      "id": "KRI-C05",
+      "name": "Knowledge Attribution"
+    },
+    {
+      "id": "KRI-C06",
+      "name": "Knowledge Circulation"
+    },
+    {
+      "id": "KRI-C07",
+      "name": "Resource Finiteness"
+    },
+    {
+      "id": "KRI-C08",
+      "name": "Sustainability"
+    }
+  ],
+  "research_domains": [
+    {
+      "id": "RD-001",
+      "name": "Reasoning Structure",
+      "name_ja": "推論構造研究"
+    },
+    {
+      "id": "RD-002",
+      "name": "Distributed Intelligence",
+      "name_ja": "分散知能研究"
+    },
+    {
+      "id": "RD-003",
+      "name": "Reasoning Resource Governance",
+      "name_ja": "推論資源研究"
+    },
+    {
+      "id": "RD-004",
+      "name": "Knowledge Circulation",
+      "name_ja": "知識循環・知的資産研究"
+    },
+    {
+      "id": "RD-005",
+      "name": "AI Governance and Safety",
+      "name_ja": "AIガバナンス・安全研究"
+    },
+    {
+      "id": "RD-006",
+      "name": "AI Civilization",
+      "name_ja": "AI文明構造研究"
+    }
+  ],
+  "architecture": {
+    "name": "KRI Ten-Layer Architecture",
+    "layer_count": 10,
+    "execution_model": "non-sequential",
+    "layers": [
+      {
+        "id": "L1",
+        "name": "Mission",
+        "reference": "institute/mission.yaml"
+      },
+      {
+        "id": "L2",
+        "name": "Concept Graph",
+        "reference": "concepts/concept-graph.json"
+      },
+      {
+        "id": "L3",
+        "name": "Research Projects",
+        "reference": "research/registry.json"
+      },
+      {
+        "id": "L4",
+        "name": "Experiments",
+        "reference": "experiments/registry.json"
+      },
+      {
+        "id": "L5",
+        "name": "Evidence",
+        "reference": "evidence/registry.json"
+      },
+      {
+        "id": "L6",
+        "name": "Reasoning Records",
+        "reference": "reasoning/registry.json"
+      },
+      {
+        "id": "L7",
+        "name": "Human Researchers",
+        "reference": "researchers/human-registry.json"
+      },
+      {
+        "id": "L8",
+        "name": "AI Research Agents",
+        "reference": "agents/registry.json"
+      },
+      {
+        "id": "L9",
+        "name": "Attribution Network",
+        "reference": "attribution/registry.json"
+      },
+      {
+        "id": "L10",
+        "name": "Open Interface",
+        "reference": ".well-known/kazene-access.json"
+      }
+    ]
+  },
+  "research_organization": {
+    "human_researchers": {
+      "registry": "researchers/human-registry.json",
+      "primary_authority": "human-director"
+    },
+    "ai_research_agents": {
+      "registry": "agents/registry.json",
+      "policy": "agents/collaboration-policy.md",
+      "membership_type": "functional",
+      "role_based": true,
+      "model_independent": true,
+      "dynamic_formation": true,
+      "continuous_operation_required": false,
+      "independent_legal_personality": false
+    },
+    "external_collaboration": {
+      "supported_by_design": true,
+      "operational_status": "planned",
+      "human_approval_required": true
+    }
+  },
+  "knowledge_assets": {
+    "concept_centered": true,
+    "distributed_storage": true,
+    "centralized_duplication_required": false,
+    "asset_types": [
+      "question",
+      "hypothesis",
+      "concept",
+      "specification",
+      "research-project",
+      "experiment",
+      "evidence",
+      "counterargument",
+      "reasoning-summary",
+      "decision-record",
+      "validation-result",
+      "failed-experiment",
+      "limitation",
+      "revision-history",
+      "attribution-record",
+      "research-publication"
+    ],
+    "negative_knowledge_preservation": true,
+    "provenance_tracking": true,
+    "version_tracking": true,
+    "private_internal_reasoning_collection": false
+  },
+  "research_status_model": {
+    "allowed_statuses": [
+      "proposed",
+      "hypothesis",
+      "draft",
+      "experimental",
+      "validated",
+      "refuted",
+      "deprecated",
+      "archived"
+    ],
+    "validation_conditions_required": true,
+    "limitations_required_for_validated_claims": true,
+    "ai_generated_claims_are_automatic_evidence": false
+  },
+  "interfaces": {
+    "human": {
+      "enabled_by_design": true,
+      "languages": [
+        "ja",
+        "en"
+      ],
+      "formats": [
+        "markdown",
+        "html",
+        "article",
+        "book",
+        "research-report"
+      ],
+      "entry_point": "README.md",
+      "website": {
+        "path": "docs/index.md",
+        "status": "planned"
+      }
+    },
+    "agent": {
+      "enabled_by_design": true,
+      "formats": [
+        "json",
+        "yaml",
+        "json-schema",
+        "concept-graph"
+      ],
+      "entry_point": "institute/identity.json",
+      "access_manifest": ".well-known/kazene-access.json",
+      "transport": "static-repository",
+      "dynamic_api_status": "planned",
+      "mcp_status": "planned",
+      "automatic_discovery_guaranteed": false
+    }
+  },
+  "registries": {
+    "concepts": "concepts/registry.json",
+    "concept_graph": "concepts/concept-graph.json",
+    "research": "research/registry.json",
+    "experiments": "experiments/registry.json",
+    "evidence": "evidence/registry.json",
+    "reasoning": "reasoning/registry.json",
+    "human_researchers": "researchers/human-registry.json",
+    "ai_research_agents": "agents/registry.json",
+    "attribution": "attribution/registry.json"
+  },
+  "resource_governance": {
+    "resource_model": "finite-resource",
+    "design_philosophy": "zero-type-ai",
+    "required_sufficiency": true,
+    "knowledge_reuse_priority": true,
+    "unnecessary_compute_avoidance": true,
+    "human_time_respected": true,
+    "human_rest_respected": true,
+    "continuous_ai_operation_required": false,
+    "organizational_expansion_required": false,
+    "incorporation_required": false
+  },
+  "access_and_rights": {
+    "publication_model": "public-where-permitted",
+    "license_status": "resource-specific-or-unspecified",
+    "access_policy": ".well-known/kazene-access.json",
+    "public_access_implies_unrestricted_reuse": false,
+    "attribution_required_by_internal_policy": true,
+    "third_party_rights_respected": true,
+    "machine_readable_policy_enforcement_guaranteed": false,
+    "automatic_royalty_obligation": false
+  },
+  "research_integrity": {
+    "claim_evidence_separation": true,
+    "hypothesis_fact_separation": true,
+    "experimental_example_separation": true,
+    "failure_recording": true,
+    "correction_supported": true,
+    "withdrawal_supported": true,
+    "unverified_claims_must_be_identified": true,
+    "unobservable_internal_states_not_asserted_as_observed": true
+  },
+  "implementation": {
+    "manifest_status": "draft",
+    "charter_approval_status": "pending-human-approval",
+    "architecture_status": "initial-design",
+    "registry_integration_status": "planned",
+    "schema_validation_status": "planned",
+    "external_agent_integration_status": "planned",
+    "live_research_agent_network": false,
+    "reference_paths_may_be_planned": true
+  },
+  "metadata": {
+    "maintainer": "human-director",
+    "canonical_manifest": "institute/identity.json",
+    "human_readable_manifest": "README.md",
+    "governing_document": "CHARTER.md",
+    "change_history": "CHANGELOG.md",
+    "repository_name": "kazene-research-institute",
+    "repository_url": null,
+    "last_updated": "2026-12-13",
+    "status": "initial-draft"
+  }
+}
