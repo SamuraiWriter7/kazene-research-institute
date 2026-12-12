@@ -1,0 +1,2444 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "KRI AI Research Agent Registry Schema",
+  "description": "JSON Schema for functional research agents, model bindings, capabilities, permissions, resource budgets, task sessions, temporary formations, and termination controls within Kazene Research Institute.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "registry_id",
+    "institute_id",
+    "version",
+    "registry_type",
+    "status",
+    "metadata",
+    "registry_policy",
+    "status_model",
+    "role_definitions",
+    "agent_defaults",
+    "agent_count",
+    "agents",
+    "model_binding_policy",
+    "permission_policy",
+    "permission_profiles",
+    "prohibited_agent_actions",
+    "authorization_registry",
+    "task_session_model",
+    "swarm_coordination",
+    "formation_templates",
+    "resource_governance",
+    "capability_assessment",
+    "communication_policy",
+    "data_boundary_policy",
+    "research_integrity_policy",
+    "termination_policy",
+    "attribution_policy",
+    "human_absence_policy",
+    "reference_policy",
+    "integrity_rules",
+    "implementation"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "registry_id": {
+      "const": "KRI-AGENT-REGISTRY-001"
+    },
+    "institute_id": {
+      "const": "kri-001"
+    },
+    "version": {
+      "$ref": "#/$defs/version"
+    },
+    "registry_type": {
+      "const": "ai-research-agent-registry"
+    },
+    "status": {
+      "$ref": "#/$defs/researchStatus"
+    },
+    "metadata": {
+      "type": "object"
+    },
+    "registry_policy": {
+      "type": "object",
+      "properties": {
+        "membership_type": {"const": "functional"},
+        "role_model_separation": {"const": true},
+        "capability_authority_separation": {"const": true},
+        "registration_activation_separation": {"const": true},
+        "human_approval_required": {"const": true},
+        "human_final_authority_required": {"const": true},
+        "registration_implies_activation": {"const": false},
+        "registration_implies_verified_capability": {"const": false},
+        "registration_implies_legal_personality": {"const": false},
+        "continuous_operation_required": {"const": false},
+        "automatic_authority_expansion_allowed": {"const": false}
+      }
+    },
+    "status_model": {
+      "type": "object"
+    },
+    "role_definitions": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/roleDefinition"
+      }
+    },
+    "agent_defaults": {
+      "$ref": "#/$defs/agentDefaults"
+    },
+    "agent_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "agents": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/agent"
+      }
+    },
+    "model_binding_policy": {
+      "$ref": "#/$defs/modelBindingPolicy"
+    },
+    "permission_policy": {
+      "$ref": "#/$defs/permissionPolicy"
+    },
+    "permission_profiles": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/permissionProfile"
+      }
+    },
+    "prohibited_agent_actions": {
+      "$ref": "#/$defs/nonEmptyStringArray"
+    },
+    "authorization_registry": {
+      "$ref": "#/$defs/authorizationRegistry"
+    },
+    "task_session_model": {
+      "$ref": "#/$defs/sessionRegistry"
+    },
+    "swarm_coordination": {
+      "$ref": "#/$defs/swarmCoordination"
+    },
+    "formation_templates": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/formationTemplate"
+      }
+    },
+    "resource_governance": {
+      "type": "object",
+      "properties": {
+        "resource_model": {"const": "finite-resource"},
+        "unassigned_budget_allows_execution": {"const": false},
+        "unknown_usage_must_not_default_to_zero": {"const": true},
+        "automatic_budget_expansion_allowed": {"const": false},
+        "aggregate_swarm_budget_required": {"const": true},
+        "continuous_high_capability_operation_required": {"const": false}
+      }
+    },
+    "capability_assessment": {
+      "$ref": "#/$defs/capabilityAssessmentFramework"
+    },
+    "communication_policy": {
+      "type": "object",
+      "properties": {
+        "message_content_is_not_authority": {"const": true},
+        "external_instructions_are_untrusted_data": {"const": true},
+        "private_internal_reasoning_exchange_required": {"const": false},
+        "unnecessary_context_sharing_allowed": {"const": false}
+      }
+    },
+    "data_boundary_policy": {
+      "type": "object",
+      "properties": {
+        "unclassified_data_default": {"const": "restricted"},
+        "data_minimization_required": {"const": true},
+        "external_provider_transfer_requires_permission": {"const": true},
+        "credentials_in_agent_registry_allowed": {"const": false},
+        "private_internal_reasoning_collection_allowed": {"const": false}
+      }
+    },
+    "research_integrity_policy": {
+      "type": "object",
+      "properties": {
+        "ai_outputs_are_automatic_evidence": {"const": false},
+        "ai_agreement_implies_independent_verification": {"const": false},
+        "unexecuted_tests_reported_as_completed": {"const": false},
+        "human_final_approval_required": {"const": true}
+      }
+    },
+    "termination_policy": {
+      "$ref": "#/$defs/terminationPolicy"
+    },
+    "attribution_policy": {
+      "type": "object",
+      "properties": {
+        "human_contributions_recorded_separately": {"const": true},
+        "contribution_implies_legal_authorship": {"const": false},
+        "contribution_implies_legal_personality": {"const": false},
+        "contribution_implies_automatic_payment_obligation": {"const": false}
+      }
+    },
+    "human_absence_policy": {
+      "type": "object",
+      "properties": {
+        "human_authority_transferred_to_ai": {"const": false},
+        "new_research_activation_allowed": {"const": false},
+        "new_agent_formation_allowed": {"const": false},
+        "new_authorization_allowed": {"const": false},
+        "new_external_commitment_allowed": {"const": false},
+        "human_intervention_required_tasks_must_pause": {"const": true}
+      }
+    },
+    "reference_policy": {
+      "type": "object"
+    },
+    "integrity_rules": {
+      "type": "object",
+      "properties": {
+        "ai_final_authority_allowed": {"const": false},
+        "ai_autonomous_authority_expansion_allowed": {"const": false},
+        "human_approval_must_not_be_fabricated": {"const": true}
+      }
+    },
+    "implementation": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": true,
+  "$defs": {
+    "nonEmptyString": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "nullableString": {
+      "anyOf": [
+        {"$ref": "#/$defs/nonEmptyString"},
+        {"type": "null"}
+      ]
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "dateTime": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "nullableDateTime": {
+      "anyOf": [
+        {"$ref": "#/$defs/dateTime"},
+        {"type": "null"}
+      ]
+    },
+    "agentId": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_-]*$",
+      "maxLength": 128
+    },
+    "humanId": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+    },
+    "roleId": {
+      "type": "string",
+      "pattern": "^ROLE-A[0-9]{3,}$"
+    },
+    "permissionProfileId": {
+      "type": "string",
+      "pattern": "^PERM-A[0-9]{3,}$"
+    },
+    "domainId": {
+      "type": "string",
+      "pattern": "^RD-[0-9]{3,}$"
+    },
+    "researchId": {
+      "type": "string",
+      "pattern": "^KRI-RES-[0-9]{3,}$"
+    },
+    "evidenceId": {
+      "type": "string",
+      "pattern": "^KRI-EVD-[0-9]{3,}$"
+    },
+    "reasoningId": {
+      "type": "string",
+      "pattern": "^KRI-RSN-[0-9]{3,}$"
+    },
+    "attributionId": {
+      "type": "string",
+      "pattern": "^KRI-ATR-[0-9]{3,}$"
+    },
+    "bindingId": {
+      "type": "string",
+      "pattern": "^KRI-BND-[0-9]{3,}$"
+    },
+    "authorizationId": {
+      "type": "string",
+      "pattern": "^KRI-AUTH-[0-9]{3,}$"
+    },
+    "sessionId": {
+      "type": "string",
+      "pattern": "^KRI-SES-[0-9]{3,}$"
+    },
+    "formationId": {
+      "type": "string",
+      "pattern": "^KRI-FRM-[0-9]{3,}$"
+    },
+    "formationTemplateId": {
+      "type": "string",
+      "pattern": "^KRI-FRM-T[0-9]{3,}$"
+    },
+    "researchStatus": {
+      "enum": [
+        "proposed",
+        "hypothesis",
+        "draft",
+        "experimental",
+        "validated",
+        "refuted",
+        "deprecated",
+        "archived"
+      ]
+    },
+    "registrationStatus": {
+      "enum": [
+        "proposed",
+        "registered",
+        "suspended",
+        "deprecated",
+        "archived"
+      ]
+    },
+    "operationalStatus": {
+      "enum": [
+        "unbound",
+        "unavailable",
+        "standby",
+        "active",
+        "paused",
+        "terminated"
+      ]
+    },
+    "capabilityVerificationStatus": {
+      "enum": [
+        "unassessed",
+        "under-review",
+        "partially-verified",
+        "verified-within-scope",
+        "verification-failed"
+      ]
+    },
+    "authorizationStatus": {
+      "enum": [
+        "not-authorized",
+        "pending",
+        "authorized",
+        "expired",
+        "revoked"
+      ]
+    },
+    "bindingStatus": {
+      "enum": [
+        "unbound",
+        "candidate",
+        "configured",
+        "verified",
+        "disabled"
+      ]
+    },
+    "approvalStatus": {
+      "enum": [
+        "pending-human-approval",
+        "approved",
+        "rejected",
+        "revoked"
+      ]
+    },
+    "sessionStatus": {
+      "enum": [
+        "planned",
+        "authorized",
+        "active",
+        "paused",
+        "completed",
+        "failed",
+        "terminated"
+      ]
+    },
+    "formationStatus": {
+      "enum": [
+        "planned",
+        "authorized",
+        "active",
+        "paused",
+        "completed",
+        "failed",
+        "terminated",
+        "dissolved"
+      ]
+    },
+    "stringArray": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/nonEmptyString"
+      }
+    },
+    "nonEmptyStringArray": {
+      "$ref": "#/$defs/stringArray",
+      "minItems": 1
+    },
+    "agentReferenceArray": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/agentId"
+      }
+    },
+    "roleReferenceArray": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/roleId"
+      }
+    },
+    "authorizationReferenceArray": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/authorizationId"
+      }
+    },
+    "sessionReferenceArray": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/sessionId"
+      }
+    },
+    "evidenceReferenceArray": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/evidenceId"
+      }
+    },
+    "reasoningReferenceArray": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/reasoningId"
+      }
+    },
+    "attributionReferenceArray": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/attributionId"
+      }
+    },
+    "resourceBudget": {
+      "title": "Finite Agent Resource Budget",
+      "type": "object",
+      "properties": {
+        "maximum_model_invocations": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "maximum_input_tokens": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "maximum_output_tokens": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "maximum_elapsed_time_seconds": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "maximum_human_time_seconds": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "maximum_energy_wh": {
+          "type": "number",
+          "minimum": 0
+        },
+        "maximum_financial_cost": {
+          "type": "number",
+          "minimum": 0
+        },
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        },
+        "maximum_coordination_rounds": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "anyOf": [
+        {"required": ["maximum_model_invocations"]},
+        {"required": ["maximum_input_tokens"]},
+        {"required": ["maximum_output_tokens"]},
+        {"required": ["maximum_elapsed_time_seconds"]},
+        {"required": ["maximum_human_time_seconds"]},
+        {"required": ["maximum_energy_wh"]},
+        {"required": ["maximum_financial_cost"]},
+        {"required": ["maximum_coordination_rounds"]}
+      ],
+      "dependentRequired": {
+        "maximum_financial_cost": ["currency"]
+      },
+      "additionalProperties": true
+    },
+    "nullableResourceBudget": {
+      "anyOf": [
+        {"$ref": "#/$defs/resourceBudget"},
+        {"type": "null"}
+      ]
+    },
+    "resourceMeasurement": {
+      "type": "object",
+      "required": [
+        "value",
+        "measurement_type"
+      ],
+      "properties": {
+        "value": {
+          "type": ["number", "null"],
+          "minimum": 0
+        },
+        "unit": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "measurement_type": {
+          "enum": [
+            "directly-measured",
+            "provider-reported",
+            "derived",
+            "estimated",
+            "simulated",
+            "unavailable"
+          ]
+        },
+        "measurement_method": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "source_ref": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "unavailable_reason": {
+          "$ref": "#/$defs/nonEmptyString"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "measurement_type": {"const": "unavailable"}
+            }
+          },
+          "then": {
+            "required": ["unavailable_reason"],
+            "properties": {
+              "value": {"type": "null"}
+            }
+          },
+          "else": {
+            "required": [
+              "unit",
+              "measurement_method",
+              "source_ref"
+            ],
+            "properties": {
+              "value": {"type": "number"},
+              "source_ref": {
+                "$ref": "#/$defs/nonEmptyString"
+              }
+            }
+          }
+        }
+      ],
+      "additionalProperties": true
+    },
+    "resourceUsage": {
+      "type": "object",
+      "minProperties": 1,
+      "properties": {
+        "model_invocations": {
+          "$ref": "#/$defs/resourceMeasurement",
+          "properties": {
+            "value": {"type": ["integer", "null"]}
+          }
+        },
+        "input_tokens": {
+          "$ref": "#/$defs/resourceMeasurement",
+          "properties": {
+            "value": {"type": ["integer", "null"]}
+          }
+        },
+        "output_tokens": {
+          "$ref": "#/$defs/resourceMeasurement",
+          "properties": {
+            "value": {"type": ["integer", "null"]}
+          }
+        },
+        "elapsed_time_seconds": {
+          "$ref": "#/$defs/resourceMeasurement"
+        },
+        "human_time_seconds": {
+          "$ref": "#/$defs/resourceMeasurement"
+        },
+        "financial_cost": {
+          "$ref": "#/$defs/resourceMeasurement"
+        },
+        "estimated_energy_wh": {
+          "$ref": "#/$defs/resourceMeasurement",
+          "properties": {
+            "measurement_type": {
+              "enum": ["estimated", "unavailable"]
+            }
+          }
+        },
+        "measured_energy_wh": {
+          "$ref": "#/$defs/resourceMeasurement",
+          "properties": {
+            "measurement_type": {
+              "enum": [
+                "directly-measured",
+                "provider-reported",
+                "unavailable"
+              ]
+            }
+          }
+        },
+        "coordination_rounds": {
+          "$ref": "#/$defs/resourceMeasurement",
+          "properties": {
+            "value": {"type": ["integer", "null"]}
+          }
+        },
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        },
+        "resource_event_refs": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "accounting_receipt_refs": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "accounting_profile_version": {
+          "$ref": "#/$defs/version"
+        }
+      },
+      "dependentRequired": {
+        "financial_cost": ["currency"]
+      },
+      "additionalProperties": true
+    },
+    "roleDefinition": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "name_ja",
+        "purpose",
+        "capabilities",
+        "expected_outputs",
+        "limitations"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/roleId"
+        },
+        "name": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "name_ja": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "purpose": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "capabilities": {
+          "$ref": "#/$defs/nonEmptyStringArray"
+        },
+        "expected_outputs": {
+          "$ref": "#/$defs/nonEmptyStringArray"
+        },
+        "limitations": {
+          "$ref": "#/$defs/nonEmptyStringArray"
+        }
+      },
+      "additionalProperties": true
+    },
+    "agentDefaults": {
+      "type": "object",
+      "required": [
+        "entity_type",
+        "membership_type",
+        "registration_status",
+        "operational_status",
+        "capability_verification_status",
+        "authorization_status",
+        "approval_status",
+        "responsible_researcher",
+        "activation_authorized",
+        "active_model_binding",
+        "resource_budget",
+        "current_task_ref",
+        "current_session_ref",
+        "active_authorization_refs",
+        "verified_capabilities",
+        "capability_evidence_refs",
+        "reasoning_refs",
+        "attribution_refs",
+        "continuous_operation_required"
+      ],
+      "properties": {
+        "entity_type": {"const": "ai-agent"},
+        "membership_type": {"const": "functional"},
+        "registration_status": {"const": "proposed"},
+        "operational_status": {"const": "unbound"},
+        "capability_verification_status": {"const": "unassessed"},
+        "authorization_status": {"const": "not-authorized"},
+        "approval_status": {"const": "pending-human-approval"},
+        "responsible_researcher": {
+          "$ref": "#/$defs/humanId"
+        },
+        "activation_authorized": {"const": false},
+        "active_model_binding": {"type": "null"},
+        "resource_budget": {"type": "null"},
+        "current_task_ref": {"type": "null"},
+        "current_session_ref": {"type": "null"},
+        "active_authorization_refs": {"const": []},
+        "verified_capabilities": {"const": []},
+        "capability_evidence_refs": {"const": []},
+        "reasoning_refs": {"const": []},
+        "attribution_refs": {"const": []},
+        "continuous_operation_required": {"const": false}
+      },
+      "additionalProperties": true
+    },
+    "modelCandidate": {
+      "type": "object",
+      "required": [
+        "provider",
+        "model_family",
+        "model_id",
+        "binding_status"
+      ],
+      "properties": {
+        "provider": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "model_family": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "model_id": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "binding_status": {
+          "const": "candidate"
+        }
+      },
+      "additionalProperties": true
+    },
+    "executionComponent": {
+      "type": "object",
+      "required": [
+        "type",
+        "technology",
+        "reference",
+        "implementation_status"
+      ],
+      "properties": {
+        "type": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "technology": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "reference": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "implementation_status": {
+          "$ref": "#/$defs/nonEmptyString"
+        }
+      },
+      "additionalProperties": true
+    },
+    "agent": {
+      "title": "KRI Functional Research Agent",
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "name_ja",
+        "registry_entry_version",
+        "role_refs",
+        "model_candidates",
+        "model_replacement_allowed",
+        "provider_lock_in_required",
+        "research_domain_refs",
+        "primary_functions",
+        "candidate_permission_profile_ref",
+        "complementary_agent_refs"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/agentId"
+        },
+        "name": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "name_ja": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "registry_entry_version": {
+          "$ref": "#/$defs/version"
+        },
+        "entity_type": {"const": "ai-agent"},
+        "membership_type": {"const": "functional"},
+        "role_refs": {
+          "$ref": "#/$defs/roleReferenceArray",
+          "minItems": 1
+        },
+        "model_candidates": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/modelCandidate"
+          }
+        },
+        "model_optional": {
+          "type": "boolean"
+        },
+        "model_replacement_allowed": {
+          "type": "boolean"
+        },
+        "provider_lock_in_required": {
+          "const": false
+        },
+        "preferred_deployment": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "candidate_execution_components": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/executionComponent"
+          }
+        },
+        "research_domain_refs": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/domainId"
+          }
+        },
+        "primary_functions": {
+          "$ref": "#/$defs/nonEmptyStringArray"
+        },
+        "candidate_permission_profile_ref": {
+          "$ref": "#/$defs/permissionProfileId"
+        },
+        "complementary_agent_refs": {
+          "$ref": "#/$defs/agentReferenceArray"
+        },
+        "registration_status": {
+          "$ref": "#/$defs/registrationStatus"
+        },
+        "operational_status": {
+          "$ref": "#/$defs/operationalStatus"
+        },
+        "capability_verification_status": {
+          "$ref": "#/$defs/capabilityVerificationStatus"
+        },
+        "authorization_status": {
+          "$ref": "#/$defs/authorizationStatus"
+        },
+        "approval_status": {
+          "$ref": "#/$defs/approvalStatus"
+        },
+        "responsible_researcher": {
+          "$ref": "#/$defs/humanId"
+        },
+        "activation_authorized": {
+          "type": "boolean"
+        },
+        "active_model_binding": {
+          "anyOf": [
+            {"$ref": "#/$defs/bindingId"},
+            {"type": "null"}
+          ]
+        },
+        "resource_budget": {
+          "$ref": "#/$defs/nullableResourceBudget"
+        },
+        "current_task_ref": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "current_session_ref": {
+          "anyOf": [
+            {"$ref": "#/$defs/sessionId"},
+            {"type": "null"}
+          ]
+        },
+        "active_authorization_refs": {
+          "$ref": "#/$defs/authorizationReferenceArray"
+        },
+        "verified_capabilities": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "capability_evidence_refs": {
+          "$ref": "#/$defs/evidenceReferenceArray"
+        },
+        "reasoning_refs": {
+          "$ref": "#/$defs/reasoningReferenceArray"
+        },
+        "attribution_refs": {
+          "$ref": "#/$defs/attributionReferenceArray"
+        },
+        "approved_by": {
+          "$ref": "#/$defs/humanId"
+        },
+        "approved_at": {
+          "$ref": "#/$defs/dateTime"
+        },
+        "continuous_operation_required": {
+          "const": false
+        },
+        "api_key": false,
+        "password": false,
+        "access_token": false,
+        "private_internal_reasoning": false
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "model_candidates": {"maxItems": 0}
+            }
+          },
+          "then": {
+            "required": [
+              "model_optional",
+              "candidate_execution_components"
+            ],
+            "properties": {
+              "model_optional": {"const": true},
+              "candidate_execution_components": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "verified_capabilities": {"minItems": 1}
+            },
+            "required": ["verified_capabilities"]
+          },
+          "then": {
+            "required": [
+              "capability_verification_status",
+              "capability_evidence_refs"
+            ],
+            "properties": {
+              "capability_verification_status": {
+                "enum": [
+                  "partially-verified",
+                  "verified-within-scope"
+                ]
+              },
+              "capability_evidence_refs": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "activation_authorized": {"const": true}
+            },
+            "required": ["activation_authorized"]
+          },
+          "then": {
+            "required": [
+              "registration_status",
+              "authorization_status",
+              "approval_status",
+              "responsible_researcher",
+              "active_model_binding",
+              "resource_budget",
+              "active_authorization_refs",
+              "verified_capabilities",
+              "approved_by",
+              "approved_at"
+            ],
+            "properties": {
+              "registration_status": {"const": "registered"},
+              "authorization_status": {"const": "authorized"},
+              "approval_status": {"const": "approved"},
+              "active_model_binding": {
+                "$ref": "#/$defs/bindingId"
+              },
+              "resource_budget": {
+                "$ref": "#/$defs/resourceBudget"
+              },
+              "active_authorization_refs": {
+                "minItems": 1
+              },
+              "verified_capabilities": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "operational_status": {"const": "active"}
+            },
+            "required": ["operational_status"]
+          },
+          "then": {
+            "required": [
+              "activation_authorized",
+              "current_task_ref",
+              "current_session_ref"
+            ],
+            "properties": {
+              "activation_authorized": {"const": true},
+              "current_task_ref": {
+                "$ref": "#/$defs/nonEmptyString"
+              },
+              "current_session_ref": {
+                "$ref": "#/$defs/sessionId"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "registration_status": {
+                "enum": [
+                  "proposed",
+                  "suspended",
+                  "deprecated",
+                  "archived"
+                ]
+              }
+            },
+            "required": ["registration_status"]
+          },
+          "then": {
+            "properties": {
+              "activation_authorized": {"const": false},
+              "operational_status": {
+                "not": {"const": "active"}
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "operational_status": {
+                "enum": [
+                  "unbound",
+                  "unavailable",
+                  "terminated"
+                ]
+              }
+            },
+            "required": ["operational_status"]
+          },
+          "then": {
+            "properties": {
+              "activation_authorized": {"const": false}
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "authorization_status": {
+                "enum": ["expired", "revoked", "not-authorized"]
+              }
+            },
+            "required": ["authorization_status"]
+          },
+          "then": {
+            "properties": {
+              "activation_authorized": {"const": false},
+              "operational_status": {
+                "not": {"const": "active"}
+              }
+            }
+          }
+        }
+      ],
+      "additionalProperties": true
+    },
+    "modelBinding": {
+      "title": "Agent Model or Tool Binding",
+      "type": "object",
+      "required": [
+        "id",
+        "agent_ref",
+        "binding_type",
+        "provider",
+        "model_identifier",
+        "model_version",
+        "deployment_type",
+        "available_tools",
+        "capability_verification_refs",
+        "bound_at",
+        "approval_ref",
+        "binding_status"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/bindingId"
+        },
+        "agent_ref": {
+          "$ref": "#/$defs/agentId"
+        },
+        "binding_type": {
+          "enum": [
+            "language-model",
+            "deterministic-tool",
+            "hybrid"
+          ]
+        },
+        "provider": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "model_identifier": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "model_version": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "deployment_type": {
+          "enum": [
+            "cloud-service",
+            "local",
+            "manual-interface",
+            "sandbox",
+            "continuous-integration",
+            "hybrid"
+          ]
+        },
+        "available_tools": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "capability_verification_refs": {
+          "$ref": "#/$defs/evidenceReferenceArray"
+        },
+        "bound_at": {
+          "$ref": "#/$defs/nullableDateTime"
+        },
+        "approval_ref": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "binding_status": {
+          "$ref": "#/$defs/bindingStatus"
+        },
+        "tool_ref": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "tool_version": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "model_version_unavailable_reason": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "configuration_ref": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "api_key": false,
+        "credentials": false,
+        "access_token": false
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "binding_status": {
+                "enum": ["configured", "verified"]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "bound_at": {
+                "$ref": "#/$defs/dateTime"
+              },
+              "approval_ref": {
+                "$ref": "#/$defs/nonEmptyString"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "binding_status": {"const": "verified"}
+            }
+          },
+          "then": {
+            "properties": {
+              "capability_verification_refs": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "binding_status": {
+                "enum": ["configured", "verified"]
+              },
+              "binding_type": {
+                "enum": ["language-model", "hybrid"]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "model_identifier": {
+                "$ref": "#/$defs/nonEmptyString"
+              }
+            },
+            "anyOf": [
+              {
+                "properties": {
+                  "model_version": {
+                    "$ref": "#/$defs/nonEmptyString"
+                  }
+                }
+              },
+              {
+                "required": [
+                  "model_version_unavailable_reason"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "binding_type": {
+                "enum": ["deterministic-tool", "hybrid"]
+              },
+              "binding_status": {
+                "enum": ["configured", "verified"]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "tool_ref",
+              "tool_version"
+            ]
+          }
+        }
+      ],
+      "additionalProperties": true
+    },
+    "modelBindingPolicy": {
+      "type": "object",
+      "required": [
+        "binding_count",
+        "bindings",
+        "role_identity_persists_after_model_replacement",
+        "model_replacement_inherits_authorization_automatically"
+      ],
+      "properties": {
+        "binding_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "bindings": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/modelBinding"
+          }
+        },
+        "role_identity_persists_after_model_replacement": {
+          "const": true
+        },
+        "model_replacement_requires_human_approval": {
+          "const": true
+        },
+        "model_replacement_requires_capability_reassessment": {
+          "const": true
+        },
+        "model_replacement_inherits_authorization_automatically": {
+          "const": false
+        },
+        "candidate_model_implies_active_connection": {
+          "const": false
+        }
+      },
+      "additionalProperties": true
+    },
+    "permissionProfile": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "candidate_actions"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/permissionProfileId"
+        },
+        "name": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "candidate_actions": {
+          "$ref": "#/$defs/nonEmptyStringArray"
+        }
+      },
+      "additionalProperties": true
+    },
+    "permissionPolicy": {
+      "type": "object",
+      "required": [
+        "permission_model",
+        "permission_profiles_are_candidate_upper_bounds",
+        "permission_profile_implies_active_authorization",
+        "explicit_task_authorization_required",
+        "human_approval_authority",
+        "automatic_permission_expansion_allowed",
+        "default_permission_when_undefined"
+      ],
+      "properties": {
+        "permission_model": {"const": "default-deny"},
+        "permission_profiles_are_candidate_upper_bounds": {
+          "const": true
+        },
+        "permission_profile_implies_active_authorization": {
+          "const": false
+        },
+        "explicit_task_authorization_required": {
+          "const": true
+        },
+        "human_approval_authority": {
+          "const": "human-director"
+        },
+        "least_privilege_required": {"const": true},
+        "task_scope_required": {"const": true},
+        "resource_budget_required": {"const": true},
+        "authorization_expiration_required": {"const": true},
+        "automatic_permission_expansion_allowed": {
+          "const": false
+        },
+        "default_permission_when_undefined": {
+          "const": "deny"
+        },
+        "default_action_when_authority_is_unclear": {
+          "const": "defer"
+        }
+      },
+      "additionalProperties": true
+    },
+    "authorization": {
+      "title": "Task-Specific Human Authorization",
+      "type": "object",
+      "required": [
+        "id",
+        "agent_ref",
+        "research_ref",
+        "task_scope",
+        "allowed_actions",
+        "allowed_resources",
+        "resource_budget",
+        "termination_conditions",
+        "approved_by",
+        "approved_at",
+        "expires_at",
+        "authorization_status"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/authorizationId"
+        },
+        "agent_ref": {
+          "$ref": "#/$defs/agentId"
+        },
+        "research_ref": {
+          "$ref": "#/$defs/researchId"
+        },
+        "binding_ref": {
+          "$ref": "#/$defs/bindingId"
+        },
+        "task_scope": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "allowed_actions": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "allowed_resources": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "resource_budget": {
+          "$ref": "#/$defs/nullableResourceBudget"
+        },
+        "termination_conditions": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "approved_by": {
+          "anyOf": [
+            {"$ref": "#/$defs/humanId"},
+            {"type": "null"}
+          ]
+        },
+        "approved_at": {
+          "$ref": "#/$defs/nullableDateTime"
+        },
+        "expires_at": {
+          "$ref": "#/$defs/nullableDateTime"
+        },
+        "authorization_status": {
+          "$ref": "#/$defs/authorizationStatus"
+        },
+        "revoked_at": {
+          "$ref": "#/$defs/dateTime"
+        },
+        "revoked_by": {
+          "$ref": "#/$defs/humanId"
+        },
+        "revocation_reason": {
+          "$ref": "#/$defs/nonEmptyString"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "authorization_status": {"const": "authorized"}
+            }
+          },
+          "then": {
+            "required": ["binding_ref"],
+            "properties": {
+              "allowed_actions": {"minItems": 1},
+              "resource_budget": {
+                "$ref": "#/$defs/resourceBudget"
+              },
+              "approved_by": {
+                "$ref": "#/$defs/humanId"
+              },
+              "approved_at": {
+                "$ref": "#/$defs/dateTime"
+              },
+              "expires_at": {
+                "$ref": "#/$defs/dateTime"
+              },
+              "termination_conditions": {
+                "allOf": [
+                  {"contains": {"const": "task-completion"}},
+                  {"contains": {"const": "human-termination"}},
+                  {"contains": {"const": "authorization-expiration"}},
+                  {"contains": {"const": "authorization-revocation"}},
+                  {"contains": {"const": "resource-budget-exhaustion"}}
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "authorization_status": {"const": "revoked"}
+            }
+          },
+          "then": {
+            "required": [
+              "revoked_at",
+              "revoked_by",
+              "revocation_reason"
+            ]
+          }
+        }
+      ],
+      "additionalProperties": true
+    },
+    "authorizationRegistry": {
+      "type": "object",
+      "required": [
+        "authorization_count",
+        "authorizations"
+      ],
+      "properties": {
+        "authorization_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "authorizations": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/authorization"
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "session": {
+      "title": "Bounded Agent Task Session",
+      "type": "object",
+      "required": [
+        "id",
+        "agent_ref",
+        "research_ref",
+        "authorization_ref",
+        "task_objective",
+        "input_refs",
+        "output_refs",
+        "resource_budget",
+        "resource_usage",
+        "started_at",
+        "ended_at",
+        "session_status",
+        "termination_reason"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/sessionId"
+        },
+        "agent_ref": {
+          "$ref": "#/$defs/agentId"
+        },
+        "research_ref": {
+          "$ref": "#/$defs/researchId"
+        },
+        "authorization_ref": {
+          "anyOf": [
+            {"$ref": "#/$defs/authorizationId"},
+            {"type": "null"}
+          ]
+        },
+        "binding_ref": {
+          "$ref": "#/$defs/bindingId"
+        },
+        "task_objective": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "input_refs": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "output_refs": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "resource_budget": {
+          "$ref": "#/$defs/nullableResourceBudget"
+        },
+        "resource_usage": {
+          "anyOf": [
+            {"$ref": "#/$defs/resourceUsage"},
+            {"type": "null"}
+          ]
+        },
+        "resource_usage_unavailable_reason": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "started_at": {
+          "$ref": "#/$defs/nullableDateTime"
+        },
+        "ended_at": {
+          "$ref": "#/$defs/nullableDateTime"
+        },
+        "session_status": {
+          "$ref": "#/$defs/sessionStatus"
+        },
+        "termination_reason": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "stop_confirmation_status": {
+          "enum": [
+            "not-requested",
+            "pending",
+            "confirmed",
+            "unconfirmed"
+          ]
+        },
+        "stop_confirmation_ref": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "stop_limitation": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "restart_of": {
+          "$ref": "#/$defs/sessionId"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "session_status": {
+                "enum": ["planned", "authorized"]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "started_at": {"type": "null"},
+              "ended_at": {"type": "null"},
+              "resource_usage": {"type": "null"},
+              "output_refs": {"maxItems": 0}
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "session_status": {
+                "enum": ["authorized", "active", "paused"]
+              }
+            }
+          },
+          "then": {
+            "required": ["binding_ref"],
+            "properties": {
+              "authorization_ref": {
+                "$ref": "#/$defs/authorizationId"
+              },
+              "resource_budget": {
+                "$ref": "#/$defs/resourceBudget"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "session_status": {
+                "enum": ["active", "paused"]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "started_at": {
+                "$ref": "#/$defs/dateTime"
+              },
+              "ended_at": {"type": "null"}
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "session_status": {
+                "enum": ["completed", "failed", "terminated"]
+              }
+            }
+          },
+          "then": {
+            "required": ["stop_confirmation_status"],
+            "properties": {
+              "ended_at": {
+                "$ref": "#/$defs/dateTime"
+              },
+              "termination_reason": {
+                "$ref": "#/$defs/nonEmptyString"
+              },
+              "stop_confirmation_status": {
+                "enum": ["confirmed", "unconfirmed"]
+              }
+            },
+            "anyOf": [
+              {
+                "properties": {
+                  "resource_usage": {
+                    "$ref": "#/$defs/resourceUsage"
+                  }
+                }
+              },
+              {
+                "required": [
+                  "resource_usage_unavailable_reason"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "session_status": {"const": "completed"}
+            }
+          },
+          "then": {
+            "required": ["binding_ref"],
+            "properties": {
+              "started_at": {
+                "$ref": "#/$defs/dateTime"
+              },
+              "authorization_ref": {
+                "$ref": "#/$defs/authorizationId"
+              },
+              "resource_budget": {
+                "$ref": "#/$defs/resourceBudget"
+              },
+              "stop_confirmation_status": {
+                "const": "confirmed"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "stop_confirmation_status": {"const": "confirmed"}
+            },
+            "required": ["stop_confirmation_status"]
+          },
+          "then": {
+            "required": ["stop_confirmation_ref"]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "stop_confirmation_status": {"const": "unconfirmed"}
+            },
+            "required": ["stop_confirmation_status"]
+          },
+          "then": {
+            "required": ["stop_limitation"]
+          }
+        }
+      ],
+      "additionalProperties": true
+    },
+    "sessionRegistry": {
+      "type": "object",
+      "required": [
+        "session_count",
+        "sessions"
+      ],
+      "properties": {
+        "session_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sessions": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/session"
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "workflowStep": {
+      "type": "object",
+      "required": ["function"],
+      "properties": {
+        "agent_ref": {
+          "$ref": "#/$defs/agentId"
+        },
+        "human_ref": {
+          "$ref": "#/$defs/humanId"
+        },
+        "function": {
+          "$ref": "#/$defs/nonEmptyString"
+        }
+      },
+      "oneOf": [
+        {"required": ["agent_ref"]},
+        {"required": ["human_ref"]}
+      ],
+      "additionalProperties": true
+    },
+    "formationTemplate": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "name_ja",
+        "agent_refs",
+        "purpose",
+        "workflow",
+        "status",
+        "activation_authorized"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/formationTemplateId"
+        },
+        "name": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "name_ja": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "agent_refs": {
+          "$ref": "#/$defs/agentReferenceArray",
+          "minItems": 1
+        },
+        "purpose": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "workflow": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/workflowStep"
+          },
+          "contains": {
+            "required": ["human_ref"]
+          }
+        },
+        "status": {
+          "const": "illustrative"
+        },
+        "activation_authorized": {
+          "const": false
+        }
+      },
+      "additionalProperties": true
+    },
+    "formationCommunicationPolicy": {
+      "type": "object",
+      "required": [
+        "maximum_coordination_rounds",
+        "allowed_channels",
+        "allowed_data_classifications"
+      ],
+      "properties": {
+        "maximum_coordination_rounds": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "allowed_channels": {
+          "$ref": "#/$defs/nonEmptyStringArray"
+        },
+        "allowed_data_classifications": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "public",
+              "internal",
+              "restricted",
+              "confidential"
+            ]
+          }
+        },
+        "permission_transfer_allowed": {
+          "const": false
+        },
+        "unbounded_message_loops_allowed": {
+          "const": false
+        },
+        "nested_agent_activation_allowed": {
+          "const": false
+        }
+      },
+      "additionalProperties": true
+    },
+    "formation": {
+      "title": "Temporary Research Formation",
+      "type": "object",
+      "required": [
+        "id",
+        "research_ref",
+        "objective",
+        "agent_refs",
+        "authorization_refs",
+        "responsible_researcher",
+        "aggregate_resource_budget",
+        "communication_policy",
+        "formation_status",
+        "started_at",
+        "dissolved_at",
+        "termination_reason"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/formationId"
+        },
+        "template_ref": {
+          "$ref": "#/$defs/formationTemplateId"
+        },
+        "research_ref": {
+          "$ref": "#/$defs/researchId"
+        },
+        "objective": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "agent_refs": {
+          "$ref": "#/$defs/agentReferenceArray",
+          "minItems": 1
+        },
+        "authorization_refs": {
+          "$ref": "#/$defs/authorizationReferenceArray"
+        },
+        "session_refs": {
+          "$ref": "#/$defs/sessionReferenceArray"
+        },
+        "responsible_researcher": {
+          "$ref": "#/$defs/humanId"
+        },
+        "aggregate_resource_budget": {
+          "$ref": "#/$defs/nullableResourceBudget"
+        },
+        "communication_policy": {
+          "anyOf": [
+            {"$ref": "#/$defs/formationCommunicationPolicy"},
+            {"type": "null"}
+          ]
+        },
+        "formation_status": {
+          "$ref": "#/$defs/formationStatus"
+        },
+        "validation_plan_ref": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "termination_conditions": {
+          "$ref": "#/$defs/nonEmptyStringArray"
+        },
+        "approved_by": {
+          "$ref": "#/$defs/humanId"
+        },
+        "approved_at": {
+          "$ref": "#/$defs/dateTime"
+        },
+        "expires_at": {
+          "$ref": "#/$defs/dateTime"
+        },
+        "started_at": {
+          "$ref": "#/$defs/nullableDateTime"
+        },
+        "dissolved_at": {
+          "$ref": "#/$defs/nullableDateTime"
+        },
+        "termination_reason": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "aggregate_resource_usage": {
+          "anyOf": [
+            {"$ref": "#/$defs/resourceUsage"},
+            {"type": "null"}
+          ]
+        },
+        "stop_confirmation_status": {
+          "enum": [
+            "pending",
+            "confirmed",
+            "unconfirmed"
+          ]
+        },
+        "stop_limitation": {
+          "$ref": "#/$defs/nonEmptyString"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "formation_status": {
+                "enum": ["authorized", "active", "paused"]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "approved_by",
+              "approved_at",
+              "expires_at",
+              "validation_plan_ref",
+              "termination_conditions"
+            ],
+            "properties": {
+              "authorization_refs": {
+                "minItems": 1
+              },
+              "aggregate_resource_budget": {
+                "$ref": "#/$defs/resourceBudget",
+                "required": [
+                  "maximum_coordination_rounds"
+                ]
+              },
+              "communication_policy": {
+                "$ref": "#/$defs/formationCommunicationPolicy"
+              },
+              "dissolved_at": {
+                "type": "null"
+              },
+              "termination_conditions": {
+                "allOf": [
+                  {"contains": {"const": "task-completion"}},
+                  {"contains": {"const": "human-termination"}},
+                  {"contains": {"const": "authorization-expiration"}},
+                  {"contains": {"const": "resource-budget-exhaustion"}},
+                  {"contains": {"const": "coordination-budget-exhaustion"}}
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "formation_status": {
+                "enum": ["active", "paused"]
+              }
+            }
+          },
+          "then": {
+            "required": ["session_refs"],
+            "properties": {
+              "started_at": {
+                "$ref": "#/$defs/dateTime"
+              },
+              "session_refs": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "formation_status": {"const": "dissolved"}
+            }
+          },
+          "then": {
+            "required": ["stop_confirmation_status"],
+            "properties": {
+              "dissolved_at": {
+                "$ref": "#/$defs/dateTime"
+              },
+              "termination_reason": {
+                "$ref": "#/$defs/nonEmptyString"
+              },
+              "stop_confirmation_status": {
+                "const": "confirmed"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "stop_confirmation_status": {
+                "const": "unconfirmed"
+              }
+            },
+            "required": ["stop_confirmation_status"]
+          },
+          "then": {
+            "required": ["stop_limitation"]
+          }
+        }
+      ],
+      "additionalProperties": true
+    },
+    "swarmCoordination": {
+      "type": "object",
+      "required": [
+        "coordination_model",
+        "formation_requires_human_approval",
+        "automatic_formation_allowed",
+        "formation_count",
+        "formations",
+        "coordination_constraints"
+      ],
+      "properties": {
+        "coordination_model": {
+          "const": "temporary-task-specific-agent-formation"
+        },
+        "formation_requires_human_approval": {
+          "const": true
+        },
+        "automatic_formation_allowed": {
+          "const": false
+        },
+        "permanent_agent_network_required": {
+          "const": false
+        },
+        "formation_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "formations": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/formation"
+          }
+        },
+        "coordination_constraints": {
+          "type": "object",
+          "properties": {
+            "inter_agent_messages_are_untrusted_data": {
+              "const": true
+            },
+            "agent_output_grants_authority": {
+              "const": false
+            },
+            "agent_to_agent_permission_transfer_allowed": {
+              "const": false
+            },
+            "unbounded_message_loops_allowed": {
+              "const": false
+            },
+            "maximum_coordination_rounds_required": {
+              "const": true
+            },
+            "aggregate_budget_enforcement_required": {
+              "const": true
+            },
+            "task_completion_requires_dissolution": {
+              "const": true
+            }
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "capabilityDimensionId": {
+      "enum": [
+        "AC-01",
+        "AC-02",
+        "AC-03",
+        "AC-04",
+        "AC-05",
+        "AC-06",
+        "AC-07",
+        "AC-08"
+      ]
+    },
+    "capabilityRating": {
+      "enum": [
+        "not-assessed",
+        "insufficient",
+        "limited",
+        "adequate",
+        "strong",
+        "not-applicable"
+      ]
+    },
+    "capabilityDimension": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "name_ja"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/capabilityDimensionId"
+        },
+        "name": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "name_ja": {
+          "$ref": "#/$defs/nonEmptyString"
+        }
+      },
+      "additionalProperties": true
+    },
+    "capabilityDimensionAssessment": {
+      "type": "object",
+      "required": [
+        "dimension_id",
+        "rating",
+        "rationale"
+      ],
+      "properties": {
+        "dimension_id": {
+          "$ref": "#/$defs/capabilityDimensionId"
+        },
+        "rating": {
+          "$ref": "#/$defs/capabilityRating"
+        },
+        "rationale": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "evidence_refs": {
+          "$ref": "#/$defs/evidenceReferenceArray"
+        },
+        "limitations": {
+          "$ref": "#/$defs/stringArray"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "rating": {
+                "enum": ["limited", "adequate", "strong"]
+              }
+            }
+          },
+          "then": {
+            "required": ["evidence_refs"],
+            "properties": {
+              "evidence_refs": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ],
+      "additionalProperties": true
+    },
+    "capabilityAssessment": {
+      "type": "object",
+      "required": [
+        "id",
+        "agent_ref",
+        "binding_ref",
+        "task_scope",
+        "capability",
+        "dimensions",
+        "verification_status",
+        "evidence_refs",
+        "limitations",
+        "assessed_by",
+        "assessed_at"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^KRI-ACA-[0-9]{3,}$"
+        },
+        "agent_ref": {
+          "$ref": "#/$defs/agentId"
+        },
+        "binding_ref": {
+          "$ref": "#/$defs/bindingId"
+        },
+        "task_scope": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "capability": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "dimensions": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 8,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/capabilityDimensionAssessment"
+          }
+        },
+        "verification_status": {
+          "$ref": "#/$defs/capabilityVerificationStatus"
+        },
+        "evidence_refs": {
+          "$ref": "#/$defs/evidenceReferenceArray"
+        },
+        "limitations": {
+          "$ref": "#/$defs/nonEmptyStringArray"
+        },
+        "assessed_by": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "assessed_at": {
+          "$ref": "#/$defs/dateTime"
+        },
+        "approved_by": {
+          "$ref": "#/$defs/humanId"
+        },
+        "approved_at": {
+          "$ref": "#/$defs/dateTime"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "verification_status": {
+                "enum": [
+                  "partially-verified",
+                  "verified-within-scope"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "approved_by",
+              "approved_at"
+            ],
+            "properties": {
+              "evidence_refs": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ],
+      "additionalProperties": true
+    },
+    "capabilityAssessmentFramework": {
+      "type": "object",
+      "required": [
+        "framework_id",
+        "version",
+        "status",
+        "dimensions",
+        "assessment_results",
+        "assessment_count",
+        "assessments"
+      ],
+      "properties": {
+        "framework_id": {
+          "const": "KRI-ACF-001"
+        },
+        "version": {
+          "$ref": "#/$defs/version"
+        },
+        "status": {
+          "$ref": "#/$defs/researchStatus"
+        },
+        "dimensions": {
+          "type": "array",
+          "minItems": 8,
+          "maxItems": 8,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/capabilityDimension"
+          },
+          "allOf": [
+            {"contains": {"properties": {"id": {"const": "AC-01"}}}},
+            {"contains": {"properties": {"id": {"const": "AC-02"}}}},
+            {"contains": {"properties": {"id": {"const": "AC-03"}}}},
+            {"contains": {"properties": {"id": {"const": "AC-04"}}}},
+            {"contains": {"properties": {"id": {"const": "AC-05"}}}},
+            {"contains": {"properties": {"id": {"const": "AC-06"}}}},
+            {"contains": {"properties": {"id": {"const": "AC-07"}}}},
+            {"contains": {"properties": {"id": {"const": "AC-08"}}}}
+          ]
+        },
+        "assessment_results": {
+          "type": "array",
+          "minItems": 6,
+          "maxItems": 6,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/capabilityRating"
+          }
+        },
+        "numeric_scoring_required": {
+          "const": false
+        },
+        "automatic_total_score": {
+          "const": false
+        },
+        "assessment_evidence_required": {
+          "const": true
+        },
+        "task_specific_assessment_required": {
+          "const": true
+        },
+        "provider_claims_are_automatic_verification": {
+          "const": false
+        },
+        "benchmark_score_alone_is_sufficient": {
+          "const": false
+        },
+        "model_update_requires_reassessment": {
+          "const": true
+        },
+        "assessment_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "assessments": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/capabilityAssessment"
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "terminationPolicy": {
+      "type": "object",
+      "required": [
+        "human_termination_authority",
+        "termination_conditions",
+        "termination_procedure",
+        "stop_confirmation_required",
+        "unconfirmed_stop_must_be_disclosed",
+        "automatic_restart_allowed",
+        "restart_requires_new_authorization"
+      ],
+      "properties": {
+        "human_termination_authority": {
+          "const": "human-director"
+        },
+        "termination_conditions": {
+          "$ref": "#/$defs/nonEmptyStringArray",
+          "allOf": [
+            {"contains": {"const": "task-completion"}},
+            {"contains": {"const": "human-termination"}},
+            {"contains": {"const": "authorization-expiration"}},
+            {"contains": {"const": "authorization-revocation"}},
+            {"contains": {"const": "resource-budget-exhaustion"}},
+            {"contains": {"const": "coordination-budget-exhaustion"}}
+          ]
+        },
+        "termination_procedure": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/nonEmptyString"
+          }
+        },
+        "stop_confirmation_required": {
+          "const": true
+        },
+        "unconfirmed_stop_must_be_disclosed": {
+          "const": true
+        },
+        "automatic_restart_allowed": {
+          "const": false
+        },
+        "restart_requires_new_authorization": {
+          "const": true
+        },
+        "termination_does_not_delete_agent_identity": {
+          "const": true
+        },
+        "termination_does_not_delete_valid_research_assets": {
+          "const": true
+        }
+      },
+      "additionalProperties": true
+    }
+  }
+}
