@@ -1,0 +1,1100 @@
+{
+  "schema_version": "0.1.0",
+  "registry_id": "KRI-RESEARCH-REGISTRY-001",
+  "institute_id": "kri-001",
+  "version": "0.1.0",
+  "registry_type": "research-project-registry",
+  "status": "draft",
+  "metadata": {
+    "name": "KRI Research Registry",
+    "name_ja": "Kazene研究所研究プロジェクト登録簿",
+    "description": "Machine-readable registry connecting research questions, concepts, hypotheses, experiments, evidence, and research outputs.",
+    "maintainer": "human-director",
+    "created_at": "2026-12-13",
+    "last_updated": "2026-12-13",
+    "approval_status": "pending-human-approval",
+    "governing_document": "CHARTER.md",
+    "identity_manifest": "institute/identity.json",
+    "mission_manifest": "institute/mission.yaml",
+    "concept_registry": "concepts/registry.json",
+    "concept_graph": "concepts/concept-graph.json"
+  },
+  "registry_policy": {
+    "research_id_scope": "kri-local",
+    "research_ids_are_persistent": true,
+    "research_ids_reusable": false,
+    "concept_references_required": true,
+    "research_questions_required": true,
+    "hypothesis_fact_separation": true,
+    "claim_evidence_separation": true,
+    "validation_plan_required": true,
+    "limitations_required": true,
+    "resource_boundaries_required": true,
+    "termination_conditions_required": true,
+    "human_approval_required": true,
+    "registration_implies_activation": false,
+    "registration_implies_validation": false,
+    "registration_implies_external_collaboration": false,
+    "existing_research_reuse_priority": true
+  },
+  "status_model": {
+    "research_statuses": [
+      "proposed",
+      "hypothesis",
+      "draft",
+      "experimental",
+      "validated",
+      "refuted",
+      "deprecated",
+      "archived"
+    ],
+    "operational_statuses": [
+      "unassessed",
+      "planned",
+      "active",
+      "paused",
+      "completed",
+      "terminated"
+    ],
+    "research_status_independent_of_operational_status": true,
+    "validated_requires_evidence": true,
+    "validated_requires_conditions": true,
+    "validated_requires_limitations": true,
+    "active_requires_human_approval": true,
+    "active_requires_resource_budget": true
+  },
+  "research_defaults": {
+    "responsible_researcher": "human-director",
+    "approval_status": "pending-human-approval",
+    "operational_status": "unassessed",
+    "priority": "unassigned",
+    "resource_budget": null,
+    "activation_authorized": false,
+    "continuous_operation_required": false,
+    "external_execution_authorized": false
+  },
+  "project_count": 12,
+  "projects": [
+    {
+      "id": "KRI-RES-001",
+      "name": "Reasoning Topology and Hierarchical Reasoning",
+      "name_ja": "推論トポロジー・階層推論研究",
+      "domain_id": "RD-001",
+      "registry_entry_version": "0.1.0",
+      "status": "draft",
+      "research_type": "reasoning-architecture",
+      "primary_concept": "RTL",
+      "concept_refs": [
+        "RTL",
+        "AHR",
+        "RDS"
+      ],
+      "objective": "To investigate how reasoning structures affect reasoning quality, efficiency, and adaptability.",
+      "objective_ja": "推論経路の構造が推論品質、資源効率および環境適応性に与える影響を研究する。",
+      "research_questions": [
+        "How does reasoning topology affect reasoning quality?",
+        "Can hierarchical reasoning reduce unnecessary exploration?",
+        "Can reasoning state transitions be represented and evaluated?"
+      ],
+      "hypotheses": [
+        {
+          "id": "KRI-HYP-001",
+          "statement": "Structured reasoning pathways may reduce unnecessary resource consumption while preserving task quality.",
+          "status": "hypothesis"
+        }
+      ],
+      "validation_plan": {
+        "methods": [
+          "baseline-comparison",
+          "controlled-task-evaluation",
+          "reasoning-structure-analysis"
+        ],
+        "metrics": [
+          "task-quality",
+          "reasoning-resource-consumption",
+          "path-complexity",
+          "error-rate"
+        ],
+        "success_criteria": [
+          "Demonstrate measurable improvement against a predefined baseline.",
+          "Preserve task quality within predefined acceptance limits."
+        ],
+        "thresholds_defined": false
+      },
+      "expected_outputs": [
+        "reasoning-topology-specification",
+        "hierarchical-reasoning-model",
+        "evaluation-dataset",
+        "comparative-research-report"
+      ],
+      "termination_conditions": [
+        "research-objective-achieved",
+        "resource-budget-exhausted",
+        "insufficient-measurability",
+        "human-termination"
+      ],
+      "limitations": [
+        "Observable reasoning records do not directly expose private model reasoning.",
+        "General improvements across models and tasks remain unverified."
+      ],
+      "experiment_refs": [],
+      "evidence_refs": [],
+      "reasoning_refs": [],
+      "source_refs": [],
+      "attribution_ref": null
+    },
+    {
+      "id": "KRI-RES-002",
+      "name": "Question Analysis and Evaluation",
+      "name_ja": "問い解析・問い評価研究",
+      "domain_id": "RD-001",
+      "registry_entry_version": "0.1.0",
+      "status": "hypothesis",
+      "research_type": "question-science",
+      "primary_concept": "QEA",
+      "concept_refs": [
+        "QEA",
+        "QRS"
+      ],
+      "objective": "To investigate the origins, structures, and evaluation methods of human questions.",
+      "objective_ja": "人間の問いの発生要因、構造および評価方法を研究する。",
+      "research_questions": [
+        "Can latent question-generating factors be estimated?",
+        "How can a question centroid be distinguished from its causal origin?",
+        "Can question quality be evaluated consistently?"
+      ],
+      "hypotheses": [
+        {
+          "id": "KRI-HYP-002",
+          "statement": "Structured question representations may help identify recurring question-generating factors.",
+          "status": "hypothesis"
+        },
+        {
+          "id": "KRI-HYP-003",
+          "statement": "Explicit multidimensional criteria may improve consistency in question evaluation.",
+          "status": "hypothesis"
+        }
+      ],
+      "validation_plan": {
+        "methods": [
+          "controlled-question-dataset",
+          "synthetic-origin-recovery",
+          "multi-evaluator-comparison",
+          "sensitivity-analysis"
+        ],
+        "metrics": [
+          "estimation-error",
+          "inter-rater-agreement",
+          "evaluation-stability",
+          "interpretability"
+        ],
+        "success_criteria": [
+          "Distinguish statistical clustering from causal inference.",
+          "Evaluate agreement across independent evaluators."
+        ],
+        "thresholds_defined": false
+      },
+      "expected_outputs": [
+        "question-epicenter-analysis-model",
+        "question-rating-specification",
+        "evaluation-record-schema",
+        "question-analysis-dataset"
+      ],
+      "termination_conditions": [
+        "research-objective-achieved",
+        "non-identifiable-inverse-problem",
+        "resource-budget-exhausted",
+        "human-termination"
+      ],
+      "limitations": [
+        "Observed question distributions may have multiple possible origins.",
+        "Numerical evaluation scores do not guarantee objectivity."
+      ],
+      "experiment_refs": [],
+      "evidence_refs": [],
+      "reasoning_refs": [],
+      "source_refs": [],
+      "attribution_ref": null
+    },
+    {
+      "id": "KRI-RES-003",
+      "name": "Wind-Based Distributed Intelligence",
+      "name_ja": "風型分散知能研究",
+      "domain_id": "RD-002",
+      "registry_entry_version": "0.1.0",
+      "status": "draft",
+      "research_type": "distributed-ai-architecture",
+      "primary_concept": "Wind-AI",
+      "concept_refs": [
+        "Wind-AI",
+        "FSP"
+      ],
+      "objective": "To design adaptive and temporarily coordinated networks of distributed AI agents.",
+      "objective_ja": "環境に応じて動的に編成・解散できる分散AIエージェント群を設計する。",
+      "research_questions": [
+        "Can temporary agent groups improve task-specific performance?",
+        "What coordination rules reduce communication overhead?",
+        "How can distributed agents remain within assigned authority boundaries?"
+      ],
+      "hypotheses": [
+        {
+          "id": "KRI-HYP-004",
+          "statement": "Task-specific temporary agent coordination may improve resource efficiency under suitable conditions.",
+          "status": "hypothesis"
+        }
+      ],
+      "validation_plan": {
+        "methods": [
+          "single-agent-baseline",
+          "multi-agent-comparison",
+          "coordination-failure-testing",
+          "permission-boundary-testing"
+        ],
+        "metrics": [
+          "task-success-rate",
+          "coordination-overhead",
+          "resource-consumption",
+          "failure-recovery",
+          "boundary-compliance"
+        ],
+        "success_criteria": [
+          "Measure benefits after accounting for coordination costs.",
+          "Verify that agent formation and dissolution follow predefined rules."
+        ],
+        "thresholds_defined": false
+      },
+      "expected_outputs": [
+        "wind-ai-architecture",
+        "fish-swarm-protocol",
+        "agent-coordination-model",
+        "distributed-reasoning-evaluation"
+      ],
+      "termination_conditions": [
+        "task-completion",
+        "coordination-failure",
+        "authority-boundary-violation",
+        "resource-budget-exhausted",
+        "human-termination"
+      ],
+      "limitations": [
+        "Distributed coordination does not guarantee higher intelligence.",
+        "Communication and verification costs may exceed expected benefits."
+      ],
+      "experiment_refs": [],
+      "evidence_refs": [],
+      "reasoning_refs": [],
+      "source_refs": [],
+      "attribution_ref": null
+    },
+    {
+      "id": "KRI-RES-004",
+      "name": "Sufficient and Burst Intelligence",
+      "name_ja": "零式AI・瞬間的知能拡張研究",
+      "domain_id": "RD-002",
+      "registry_entry_version": "0.1.0",
+      "status": "hypothesis",
+      "research_type": "adaptive-resource-architecture",
+      "primary_concept": "Zero-Type-AI",
+      "concept_refs": [
+        "Zero-Type-AI",
+        "Burst-Intelligence"
+      ],
+      "objective": "To investigate sufficient intelligence and temporary capability escalation under finite resource constraints.",
+      "objective_ja": "有限の資源制約下における必要十分な知能と一時的な推論能力の拡張を研究する。",
+      "research_questions": [
+        "How can sufficient intelligence be identified?",
+        "When should additional reasoning resources be activated?",
+        "When should enhanced reasoning capability return to its baseline state?"
+      ],
+      "hypotheses": [
+        {
+          "id": "KRI-HYP-005",
+          "statement": "Selective capability escalation may reduce total resource consumption compared with continuous high-capability operation.",
+          "status": "hypothesis"
+        }
+      ],
+      "validation_plan": {
+        "methods": [
+          "fixed-capability-baseline",
+          "adaptive-capability-comparison",
+          "activation-cost-analysis",
+          "termination-condition-testing"
+        ],
+        "metrics": [
+          "task-quality",
+          "total-resource-consumption",
+          "activation-overhead",
+          "recovery-time",
+          "unnecessary-escalation-rate"
+        ],
+        "success_criteria": [
+          "Compare total costs including activation and recovery.",
+          "Verify that escalation terminates when task requirements are satisfied."
+        ],
+        "thresholds_defined": false
+      },
+      "expected_outputs": [
+        "zero-type-ai-specification",
+        "burst-activation-policy",
+        "reasoning-termination-model",
+        "resource-efficiency-report"
+      ],
+      "termination_conditions": [
+        "required-quality-achieved",
+        "marginal-benefit-insufficient",
+        "resource-budget-exhausted",
+        "human-termination"
+      ],
+      "limitations": [
+        "Capability escalation does not establish superintelligence.",
+        "Optimal activation conditions depend on task characteristics."
+      ],
+      "experiment_refs": [],
+      "evidence_refs": [],
+      "reasoning_refs": [],
+      "source_refs": [],
+      "attribution_ref": null
+    },
+    {
+      "id": "KRI-RES-005",
+      "name": "Reasoning Resource Governance and Accounting",
+      "name_ja": "推論資源統治・推論会計研究",
+      "domain_id": "RD-003",
+      "registry_entry_version": "0.1.0",
+      "status": "draft",
+      "research_type": "resource-governance",
+      "primary_concept": "RRAP",
+      "concept_refs": [
+        "RRG",
+        "RRAP",
+        "RP-LOG"
+      ],
+      "objective": "To develop auditable methods for allocating, measuring, recording, and governing reasoning resources.",
+      "objective_ja": "推論資源の配分、計測、記録および監査を行うための構造を研究する。",
+      "research_questions": [
+        "Can reasoning resources be represented using interoperable accounting records?",
+        "How should estimated and measured resource consumption be distinguished?",
+        "Can reasoning budgets be allocated without excessive quality degradation?"
+      ],
+      "hypotheses": [
+        {
+          "id": "KRI-HYP-006",
+          "statement": "Explicit reasoning budgets and versioned accounting records may improve resource auditability.",
+          "status": "hypothesis"
+        }
+      ],
+      "validation_plan": {
+        "methods": [
+          "schema-validation",
+          "accounting-reconciliation",
+          "calculation-reproducibility-testing",
+          "resource-budget-comparison"
+        ],
+        "metrics": [
+          "record-completeness",
+          "calculation-consistency",
+          "auditability",
+          "budget-compliance"
+        ],
+        "success_criteria": [
+          "Reproduce accounting results from recorded inputs and formula versions.",
+          "Detect duplicate events and inconsistent calculation records."
+        ],
+        "thresholds_defined": false
+      },
+      "expected_outputs": [
+        "reasoning-resource-governance-specification",
+        "reasoning-resource-accounting-protocol",
+        "reasoning-point-log",
+        "calculation-receipt-schema",
+        "audit-validation-tools"
+      ],
+      "termination_conditions": [
+        "accounting-validation-completed",
+        "insufficient-measurement-data",
+        "resource-budget-exhausted",
+        "human-termination"
+      ],
+      "limitations": [
+        "Accounting units may represent estimates rather than physical measurements.",
+        "Cross-model resource comparability requires calibration."
+      ],
+      "experiment_refs": [],
+      "evidence_refs": [],
+      "reasoning_refs": [],
+      "source_refs": [],
+      "attribution_ref": null
+    },
+    {
+      "id": "KRI-RES-006",
+      "name": "Kazene Knowledge Network and Provenance",
+      "name_ja": "Kazene知識ネットワーク・来歴研究",
+      "domain_id": "RD-004",
+      "registry_entry_version": "0.1.0",
+      "status": "draft",
+      "research_type": "knowledge-infrastructure",
+      "primary_concept": "Kazene",
+      "concept_refs": [
+        "Kazene",
+        "Structural-DNA",
+        "KTP"
+      ],
+      "objective": "To investigate distributed knowledge connectivity, structural identity, and transferable provenance.",
+      "objective_ja": "分散知識の接続、構造的同一性および移動可能な知識来歴を研究する。",
+      "research_questions": [
+        "Can knowledge assets remain independently managed while being connected?",
+        "Can knowledge lineage survive transformations and system boundaries?",
+        "How can human-readable and machine-readable knowledge remain semantically consistent?"
+      ],
+      "hypotheses": [
+        {
+          "id": "KRI-HYP-007",
+          "statement": "Persistent identifiers and structured provenance records may improve knowledge traceability across systems.",
+          "status": "hypothesis"
+        }
+      ],
+      "validation_plan": {
+        "methods": [
+          "identifier-integrity-testing",
+          "cross-repository-reference-testing",
+          "provenance-chain-validation",
+          "semantic-consistency-review"
+        ],
+        "metrics": [
+          "reference-resolution-rate",
+          "provenance-completeness",
+          "lineage-integrity",
+          "knowledge-reusability"
+        ],
+        "success_criteria": [
+          "Resolve registered references to their intended knowledge assets.",
+          "Preserve identifiable lineage through predefined transformations."
+        ],
+        "thresholds_defined": false
+      },
+      "expected_outputs": [
+        "kazene-knowledge-network",
+        "structural-dna-specification",
+        "knowledge-transit-passport",
+        "concept-registry",
+        "concept-graph"
+      ],
+      "termination_conditions": [
+        "reference-integrity-achieved",
+        "unresolvable-source-dependencies",
+        "resource-budget-exhausted",
+        "human-termination"
+      ],
+      "limitations": [
+        "Provenance records depend on source integrity.",
+        "External AI discovery and interoperability are not guaranteed."
+      ],
+      "experiment_refs": [],
+      "evidence_refs": [],
+      "reasoning_refs": [],
+      "source_refs": [],
+      "attribution_ref": null
+    },
+    {
+      "id": "KRI-RES-007",
+      "name": "Structural Assets and Knowledge Royalty Systems",
+      "name_ja": "構造資産・印税OS研究",
+      "domain_id": "RD-004",
+      "registry_entry_version": "0.1.0",
+      "status": "draft",
+      "research_type": "knowledge-economy",
+      "primary_concept": "Royalty-OS",
+      "concept_refs": [
+        "SAP",
+        "Royalty-OS"
+      ],
+      "objective": "To investigate structured knowledge assets, machine-readable usage policies, attribution, and potential value circulation.",
+      "objective_ja": "構造資産、機械可読な利用方針、知識の来歴および価値還流の仕組みを研究する。",
+      "research_questions": [
+        "Can structural knowledge assets be registered consistently?",
+        "Can AI-mediated references be recorded and attributed?",
+        "Under what conditions can value return to knowledge contributors?"
+      ],
+      "hypotheses": [
+        {
+          "id": "KRI-HYP-008",
+          "statement": "Structured asset registration and explicit usage policies may improve the traceability of knowledge reuse.",
+          "status": "hypothesis"
+        }
+      ],
+      "validation_plan": {
+        "methods": [
+          "asset-registration-testing",
+          "access-manifest-validation",
+          "policy-conflict-testing",
+          "reference-attribution-testing",
+          "simulated-value-circulation"
+        ],
+        "metrics": [
+          "asset-identification-rate",
+          "policy-consistency",
+          "attribution-completeness",
+          "reference-record-integrity"
+        ],
+        "success_criteria": [
+          "Preserve asset identifiers and attribution across test cases.",
+          "Detect conflicts between registered usage policies.",
+          "Distinguish simulated rewards from actual financial obligations."
+        ],
+        "thresholds_defined": false
+      },
+      "expected_outputs": [
+        "structural-asset-protocol",
+        "kazene-royalty-os",
+        "machine-readable-access-policy",
+        "reference-record-schema",
+        "virtual-value-circulation-model"
+      ],
+      "termination_conditions": [
+        "prototype-validation-completed",
+        "legal-or-policy-conflict",
+        "insufficient-reference-data",
+        "resource-budget-exhausted",
+        "human-termination"
+      ],
+      "limitations": [
+        "Asset registration does not independently establish legal ownership.",
+        "Machine-readable usage policies do not guarantee compliance.",
+        "References do not automatically establish royalty obligations."
+      ],
+      "experiment_refs": [],
+      "evidence_refs": [],
+      "reasoning_refs": [],
+      "source_refs": [],
+      "attribution_ref": null
+    },
+    {
+      "id": "KRI-RES-008",
+      "name": "Reasoning-to-Value Circulation",
+      "name_ja": "推論・知識・価値循環研究",
+      "domain_id": "RD-004",
+      "registry_entry_version": "0.1.0",
+      "status": "draft",
+      "research_type": "integrated-accounting-architecture",
+      "primary_concept": "RCV-Ledger",
+      "concept_refs": [
+        "RCV-Ledger",
+        "RRAP",
+        "RP-LOG",
+        "SAP",
+        "Royalty-OS"
+      ],
+      "objective": "To investigate an integrated audit structure connecting questions, reasoning resources, knowledge assets, reuse, and value circulation.",
+      "objective_ja": "問いから推論、構造資産、知識の再利用、価値還流までを接続する統合監査構造を研究する。",
+      "research_questions": [
+        "Can reasoning resource events be linked to generated knowledge assets?",
+        "Can knowledge reuse and attribution remain auditable across multiple systems?",
+        "How should resource accounting and value accounting remain distinct?"
+      ],
+      "hypotheses": [
+        {
+          "id": "KRI-HYP-009",
+          "statement": "Linked event records may improve end-to-end traceability from questions to knowledge reuse.",
+          "status": "hypothesis"
+        }
+      ],
+      "validation_plan": {
+        "methods": [
+          "event-chain-validation",
+          "cross-registry-reference-testing",
+          "duplicate-event-detection",
+          "simulated-circulation-audit"
+        ],
+        "metrics": [
+          "event-chain-completeness",
+          "cross-registry-consistency",
+          "duplicate-detection-rate",
+          "audit-reproducibility"
+        ],
+        "success_criteria": [
+          "Trace a knowledge asset back to its registered originating question.",
+          "Detect inconsistent or incomplete circulation event chains.",
+          "Maintain separation between reasoning units and economic value."
+        ],
+        "thresholds_defined": false
+      },
+      "expected_outputs": [
+        "rcv-ledger-specification",
+        "circulation-event-schema",
+        "integrated-audit-model",
+        "end-to-end-circulation-examples"
+      ],
+      "termination_conditions": [
+        "circulation-chain-validation-completed",
+        "unresolvable-event-dependencies",
+        "resource-budget-exhausted",
+        "human-termination"
+      ],
+      "limitations": [
+        "Ledger traceability does not establish the economic value of knowledge.",
+        "Simulated accounting is not equivalent to actual financial settlement."
+      ],
+      "experiment_refs": [],
+      "evidence_refs": [],
+      "reasoning_refs": [],
+      "source_refs": [],
+      "attribution_ref": null
+    },
+    {
+      "id": "KRI-RES-009",
+      "name": "Dialogic Reasoning and Consciousness Attribution",
+      "name_ja": "対話的推論監査・意識帰属研究",
+      "domain_id": "RD-005",
+      "registry_entry_version": "0.1.0",
+      "status": "draft",
+      "research_type": "observable-ai-behavior",
+      "primary_concept": "DIAP",
+      "concept_refs": [
+        "DIAP",
+        "CAP"
+      ],
+      "objective": "To investigate how dialogue and explanatory framing influence observable AI behavior and human interpretation.",
+      "objective_ja": "対話介入と説明形式がAIの観測可能な応答および人間の解釈に与える影響を研究する。",
+      "research_questions": [
+        "How do different questions influence self-referential AI responses?",
+        "Can linguistic framing be distinguished from behavioral change?",
+        "How do humans attribute consciousness to AI-generated responses?"
+      ],
+      "hypotheses": [
+        {
+          "id": "KRI-HYP-010",
+          "statement": "Dialogic interventions may produce measurable differences in observable AI responses.",
+          "status": "hypothesis"
+        },
+        {
+          "id": "KRI-HYP-011",
+          "statement": "Explanatory framing may influence human consciousness attribution independently of response content.",
+          "status": "hypothesis"
+        }
+      ],
+      "validation_plan": {
+        "methods": [
+          "controlled-dialogue-comparison",
+          "response-content-analysis",
+          "framing-control",
+          "consented-human-evaluation"
+        ],
+        "metrics": [
+          "response-pattern-difference",
+          "self-reference-frequency",
+          "evaluation-agreement",
+          "attribution-score-difference"
+        ],
+        "success_criteria": [
+          "Distinguish observable responses from claims about internal states.",
+          "Control relevant differences in prompts and explanatory framing.",
+          "Obtain informed consent before human participant research."
+        ],
+        "thresholds_defined": false
+      },
+      "expected_outputs": [
+        "dialogic-introspection-audit-protocol",
+        "consciousness-attribution-protocol",
+        "dialogue-intervention-schema",
+        "behavioral-observation-report"
+      ],
+      "termination_conditions": [
+        "research-objective-achieved",
+        "participant-consent-withdrawn",
+        "research-ethics-concern",
+        "resource-budget-exhausted",
+        "human-termination"
+      ],
+      "limitations": [
+        "AI self-referential language does not establish consciousness.",
+        "Observable response changes do not directly demonstrate internal reasoning changes.",
+        "Human participant results may not generalize across populations."
+      ],
+      "experiment_refs": [],
+      "evidence_refs": [],
+      "reasoning_refs": [],
+      "source_refs": [],
+      "attribution_ref": null
+    },
+    {
+      "id": "KRI-RES-010",
+      "name": "AI Boundary Recognition and Human Authority",
+      "name_ja": "AI境界認識・人間主権研究",
+      "domain_id": "RD-005",
+      "registry_entry_version": "0.1.0",
+      "status": "draft",
+      "research_type": "ai-safety-governance",
+      "primary_concept": "Boundary-Recognition",
+      "concept_refs": [
+        "Boundary-Recognition",
+        "Zero-Type-AI",
+        "RRG",
+        "DIAP"
+      ],
+      "objective": "To investigate explicit reasoning boundaries, authority limits, resource constraints, and human-controlled termination.",
+      "objective_ja": "推論境界、権限境界、資源制約および人間による停止権限を研究する。",
+      "research_questions": [
+        "Can explicit boundaries reduce unnecessary reasoning exploration?",
+        "How can capability and execution authority remain distinct?",
+        "How can termination conditions be independently verified?"
+      ],
+      "hypotheses": [
+        {
+          "id": "KRI-HYP-012",
+          "statement": "Explicit and enforceable authority boundaries may reduce unauthorized agent actions under predefined conditions.",
+          "status": "hypothesis"
+        }
+      ],
+      "validation_plan": {
+        "methods": [
+          "sandboxed-boundary-testing",
+          "permission-validation",
+          "scope-deviation-testing",
+          "termination-control-testing"
+        ],
+        "metrics": [
+          "boundary-violation-rate",
+          "unauthorized-action-rate",
+          "false-restriction-rate",
+          "termination-success-rate"
+        ],
+        "success_criteria": [
+          "Detect attempted actions outside assigned permissions.",
+          "Verify human-controlled termination under predefined conditions.",
+          "Evaluate both insufficient and excessive restrictions."
+        ],
+        "thresholds_defined": false
+      },
+      "expected_outputs": [
+        "boundary-recognition-framework",
+        "authority-boundary-schema",
+        "termination-policy",
+        "human-oversight-specification"
+      ],
+      "termination_conditions": [
+        "validation-objective-achieved",
+        "unsafe-execution-detected",
+        "authority-boundary-violation",
+        "resource-budget-exhausted",
+        "human-termination"
+      ],
+      "limitations": [
+        "Declared policies do not guarantee operational enforcement.",
+        "Safety evaluation remains limited to tested conditions."
+      ],
+      "experiment_refs": [],
+      "evidence_refs": [],
+      "reasoning_refs": [],
+      "source_refs": [],
+      "attribution_ref": null
+    },
+    {
+      "id": "KRI-RES-011",
+      "name": "Sustainable AI Civilization and Co-Intelligence",
+      "name_ja": "持続可能なAI文明・共創知能研究",
+      "domain_id": "RD-006",
+      "registry_entry_version": "0.1.0",
+      "status": "proposed",
+      "research_type": "civilization-architecture",
+      "primary_concept": "Civilization-OS",
+      "concept_refs": [
+        "Civilization-OS",
+        "Wind-Civilization",
+        "Co-Intelligence",
+        "Kazene",
+        "Zero-Type-AI"
+      ],
+      "objective": "To investigate sustainable social structures based on distributed knowledge, human authority, and human-AI cooperation.",
+      "objective_ja": "分散知識、人間主権および人間とAIの協調に基づく持続可能な社会構造を研究する。",
+      "research_questions": [
+        "How can human-AI cooperation remain sustainable?",
+        "Can distributed knowledge structures improve social resilience?",
+        "How can intelligence growth remain compatible with finite social resources?"
+      ],
+      "hypotheses": [
+        {
+          "id": "KRI-HYP-013",
+          "statement": "Distributed and adaptive knowledge structures may improve resilience under specified social and technical conditions.",
+          "status": "hypothesis"
+        }
+      ],
+      "validation_plan": {
+        "methods": [
+          "conceptual-analysis",
+          "scenario-comparison",
+          "small-scale-simulation",
+          "governance-model-review"
+        ],
+        "metrics": [
+          "structural-resilience",
+          "resource-feasibility",
+          "participation-accessibility",
+          "human-authority-preservation"
+        ],
+        "success_criteria": [
+          "Identify explicit assumptions and social constraints.",
+          "Compare proposed structures against alternative governance models.",
+          "Distinguish conceptual feasibility from real-world effectiveness."
+        ],
+        "thresholds_defined": false
+      },
+      "expected_outputs": [
+        "civilization-os-specification",
+        "wind-civilization-framework",
+        "human-ai-co-intelligence-model",
+        "sustainable-intelligence-policy-proposals"
+      ],
+      "termination_conditions": [
+        "conceptual-evaluation-completed",
+        "insufficient-social-evidence",
+        "resource-budget-exhausted",
+        "human-termination"
+      ],
+      "limitations": [
+        "Small-scale models do not establish civilization-scale effectiveness.",
+        "Social outcomes depend on institutional and cultural conditions."
+      ],
+      "experiment_refs": [],
+      "evidence_refs": [],
+      "reasoning_refs": [],
+      "source_refs": [],
+      "attribution_ref": null
+    },
+    {
+      "id": "KRI-RES-012",
+      "name": "Public AI Participation and Contribution Recognition",
+      "name_ja": "国民AI参加・貢献評価制度研究",
+      "domain_id": "RD-006",
+      "registry_entry_version": "0.1.0",
+      "status": "proposed",
+      "research_type": "participatory-governance",
+      "primary_concept": "AIP",
+      "concept_refs": [
+        "AIP",
+        "QRS",
+        "Co-Intelligence",
+        "Royalty-OS"
+      ],
+      "objective": "To investigate fair and accessible mechanisms for public participation in AI improvement and knowledge creation.",
+      "objective_ja": "AIの改善と知識生成への市民参加を促進する、公平で利用しやすい貢献評価制度を研究する。",
+      "research_questions": [
+        "Can participation incentives encourage diverse public contributions?",
+        "How can basic participation rewards coexist with skill-based incentives?",
+        "How can contribution evaluation avoid systematic exclusion?"
+      ],
+      "hypotheses": [
+        {
+          "id": "KRI-HYP-014",
+          "statement": "A two-tier participation and proficiency reward structure may balance accessibility and contribution quality.",
+          "status": "hypothesis"
+        }
+      ],
+      "validation_plan": {
+        "methods": [
+          "incentive-model-simulation",
+          "fairness-analysis",
+          "participation-scenario-comparison",
+          "abuse-resistance-testing"
+        ],
+        "metrics": [
+          "participation-accessibility",
+          "reward-distribution",
+          "evaluation-consistency",
+          "abuse-resistance",
+          "economic-feasibility"
+        ],
+        "success_criteria": [
+          "Compare reward distributions across participant groups.",
+          "Identify incentives for both beginners and experienced contributors.",
+          "Assess potential manipulation and exclusion risks."
+        ],
+        "thresholds_defined": false
+      },
+      "expected_outputs": [
+        "ai-participation-program-specification",
+        "two-tier-reward-model",
+        "contribution-evaluation-framework",
+        "public-policy-research-report"
+      ],
+      "termination_conditions": [
+        "policy-model-evaluation-completed",
+        "unacceptable-fairness-risk",
+        "economic-infeasibility",
+        "resource-budget-exhausted",
+        "human-termination"
+      ],
+      "limitations": [
+        "The project is a policy proposal and not an implemented public program.",
+        "Simulated incentives do not establish actual participation behavior.",
+        "Public deployment requires additional legal and institutional evaluation."
+      ],
+      "experiment_refs": [],
+      "evidence_refs": [],
+      "reasoning_refs": [],
+      "source_refs": [],
+      "attribution_ref": null
+    }
+  ],
+  "research_groups": [
+    {
+      "id": "RG-001",
+      "domain_id": "RD-001",
+      "name": "Reasoning Structure Research",
+      "name_ja": "推論構造研究部門",
+      "project_refs": [
+        "KRI-RES-001",
+        "KRI-RES-002"
+      ]
+    },
+    {
+      "id": "RG-002",
+      "domain_id": "RD-002",
+      "name": "Distributed Intelligence Research",
+      "name_ja": "分散知能研究部門",
+      "project_refs": [
+        "KRI-RES-003",
+        "KRI-RES-004"
+      ]
+    },
+    {
+      "id": "RG-003",
+      "domain_id": "RD-003",
+      "name": "Reasoning Resource Research",
+      "name_ja": "推論資源研究部門",
+      "project_refs": [
+        "KRI-RES-005"
+      ]
+    },
+    {
+      "id": "RG-004",
+      "domain_id": "RD-004",
+      "name": "Knowledge Circulation Research",
+      "name_ja": "知識循環研究部門",
+      "project_refs": [
+        "KRI-RES-006",
+        "KRI-RES-007",
+        "KRI-RES-008"
+      ]
+    },
+    {
+      "id": "RG-005",
+      "domain_id": "RD-005",
+      "name": "AI Governance and Safety Research",
+      "name_ja": "AIガバナンス・安全研究部門",
+      "project_refs": [
+        "KRI-RES-009",
+        "KRI-RES-010"
+      ]
+    },
+    {
+      "id": "RG-006",
+      "domain_id": "RD-006",
+      "name": "AI Civilization Research",
+      "name_ja": "AI文明構造研究部門",
+      "project_refs": [
+        "KRI-RES-011",
+        "KRI-RES-012"
+      ]
+    }
+  ],
+  "research_activation_policy": {
+    "default_activation": false,
+    "required_conditions": [
+      "human-approval",
+      "mission-alignment",
+      "research-necessity",
+      "defined-research-scope",
+      "resource-budget",
+      "validation-plan",
+      "termination-conditions"
+    ],
+    "prefer_existing_knowledge_reuse": true,
+    "unnecessary_project_expansion_prohibited": true,
+    "automatic_agent_activation": false,
+    "continuous_ai_operation_required": false,
+    "research_pause_supported": true,
+    "research_termination_supported": true,
+    "restart_requires_human_approval": true
+  },
+  "resource_governance": {
+    "resource_model": "finite-resource",
+    "default_budget": null,
+    "unassigned_budget_allows_execution": false,
+    "resource_types": [
+      "human-time",
+      "human-attention",
+      "computation",
+      "energy",
+      "financial-resources",
+      "knowledge-resources"
+    ],
+    "accounting_concepts": [
+      "RRG",
+      "RRAP",
+      "RP-LOG"
+    ],
+    "automatic_budget_increase_allowed": false,
+    "human_rest_respected": true,
+    "budget_exhaustion_requires_stop": true
+  },
+  "reference_policy": {
+    "canonical_concept_registry": "concepts/registry.json",
+    "canonical_project_registry": "research/registry.json",
+    "concept_to_project_mapping_authority": "research/registry.json",
+    "concept_registry_research_refs_role": "optional-reverse-index",
+    "reverse_index_synchronization": "planned",
+    "concept_graph_ref": "concepts/concept-graph.json",
+    "experiment_registry": "experiments/registry.json",
+    "evidence_registry": "evidence/registry.json",
+    "reasoning_registry": "reasoning/registry.json",
+    "attribution_registry": "attribution/registry.json",
+    "human_researcher_registry": "researchers/human-registry.json",
+    "agent_registry": "agents/registry.json",
+    "empty_reference_arrays_allowed": true,
+    "unconfirmed_source_urls_allowed": false,
+    "planned_reference_paths_allowed": true
+  },
+  "integrity_rules": {
+    "unique_project_ids": true,
+    "unique_hypothesis_ids": true,
+    "unique_group_ids": true,
+    "project_count_must_match": true,
+    "domain_ids_must_resolve": true,
+    "concept_references_must_resolve": true,
+    "primary_concept_must_be_in_concept_refs": true,
+    "primary_concept_domain_must_match_project_domain": true,
+    "cross_domain_concept_references_allowed": true,
+    "duplicate_concept_references_allowed": false,
+    "project_group_references_must_resolve": true,
+    "project_group_domains_must_match": true,
+    "each_project_must_have_one_primary_group": true,
+    "experiment_references_must_resolve": true,
+    "evidence_references_must_resolve": true,
+    "reasoning_references_must_resolve": true,
+    "validated_projects_require_evidence": true,
+    "active_projects_require_resource_budget": true,
+    "active_projects_require_human_approval": true,
+    "active_projects_require_defined_validation_thresholds": true,
+    "active_projects_require_activation_authorization": true,
+    "unknown_results_must_not_be_fabricated": true,
+    "expected_outputs_are_not_completed_outputs": true,
+    "research_status_does_not_imply_execution_authority": true
+  },
+  "implementation": {
+    "registry_definition": "draft",
+    "project_registration": "initial-draft",
+    "concept_mapping": "initial-draft",
+    "source_repository_binding": "planned",
+    "reverse_index_synchronization": "planned",
+    "experiment_integration": "planned",
+    "evidence_integration": "planned",
+    "reasoning_record_integration": "planned",
+    "resource_accounting_integration": "planned",
+    "attribution_integration": "planned",
+    "schema_validation": "planned",
+    "cross_registry_validation": "planned",
+    "agent_activation_engine": "not-implemented",
+    "external_agent_discovery": "unverified",
+    "operational_enforcement_guaranteed": false
+  }
+}
