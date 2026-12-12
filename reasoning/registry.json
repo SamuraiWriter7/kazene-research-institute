@@ -1,0 +1,925 @@
+{
+  "schema_version": "0.1.0",
+  "registry_id": "KRI-REASONING-REGISTRY-001",
+  "institute_id": "kri-001",
+  "version": "0.1.0",
+  "registry_type": "research-reasoning-registry",
+  "status": "draft",
+  "metadata": {
+    "name": "KRI Reasoning Registry",
+    "name_ja": "Kazene研究所推論記録登録簿",
+    "description": "Machine-readable registry of research reasoning summaries, hypotheses, assumptions, counterarguments, decision records, revisions, and reusable reasoning structures.",
+    "maintainer": "human-director",
+    "created_at": "2026-12-13",
+    "last_updated": "2026-12-13",
+    "approval_status": "pending-human-approval",
+    "governing_document": "CHARTER.md",
+    "identity_manifest": "institute/identity.json",
+    "mission_manifest": "institute/mission.yaml",
+    "concept_registry": "concepts/registry.json",
+    "concept_graph": "concepts/concept-graph.json",
+    "research_registry": "research/registry.json",
+    "experiment_registry": "experiments/registry.json",
+    "evidence_registry": "evidence/registry.json",
+    "attribution_registry": "attribution/registry.json"
+  },
+  "registry_policy": {
+    "reasoning_id_scope": "kri-local",
+    "reasoning_ids_are_persistent": true,
+    "reasoning_ids_reusable": false,
+    "question_origin_required": true,
+    "research_reference_required": true,
+    "reasoning_summary_required": true,
+    "assumptions_required": true,
+    "limitations_required": true,
+    "provenance_required": true,
+    "version_tracking_required": true,
+    "human_ai_contribution_separation": true,
+    "claim_evidence_separation": true,
+    "observation_inference_separation": true,
+    "counterargument_preservation": true,
+    "rejected_reasoning_preservation": true,
+    "revision_history_preservation": true,
+    "uncertainty_disclosure_required": true,
+    "reasoning_reuse_supported": true,
+    "automatic_reasoning_reuse_allowed": false,
+    "registration_implies_correctness": false,
+    "registration_implies_validation": false,
+    "registration_implies_execution_authority": false,
+    "private_internal_reasoning_collection": false,
+    "unknown_reasoning_processes_must_not_be_fabricated": true
+  },
+  "record_types": {
+    "question-analysis": {
+      "description": "A structured analysis of the originating research question.",
+      "description_ja": "研究を発生させた問いの構造分析。"
+    },
+    "hypothesis-formation": {
+      "description": "A documented formation or revision of research hypotheses.",
+      "description_ja": "研究仮説の形成または修正記録。"
+    },
+    "conceptual-reasoning": {
+      "description": "A reviewable conceptual argument and its assumptions.",
+      "description_ja": "概念的な推論とその前提条件。"
+    },
+    "mathematical-reasoning": {
+      "description": "A mathematical derivation or argument under defined assumptions.",
+      "description_ja": "定義された前提条件に基づく数学的導出。"
+    },
+    "architectural-reasoning": {
+      "description": "A documented rationale for structural or architectural design.",
+      "description_ja": "構造設計およびアーキテクチャ設計の判断根拠。"
+    },
+    "comparative-reasoning": {
+      "description": "A comparison of alternative methods, models, or structures.",
+      "description_ja": "複数の方法、モデル、構造の比較検討。"
+    },
+    "counterargument-analysis": {
+      "description": "A record of objections, alternative explanations, and responses.",
+      "description_ja": "反論、代替説明およびそれらへの応答。"
+    },
+    "boundary-analysis": {
+      "description": "An analysis of reasoning, authority, resource, or knowledge boundaries.",
+      "description_ja": "推論、権限、資源、知識に関する境界分析。"
+    },
+    "experimental-interpretation": {
+      "description": "A documented interpretation of observed experimental results.",
+      "description_ja": "観測された実験結果に対する解釈。"
+    },
+    "evidence-assessment": {
+      "description": "A summary of reasoning used to evaluate registered evidence.",
+      "description_ja": "登録された証拠を評価する際の判断根拠。"
+    },
+    "decision-record": {
+      "description": "A documented research or design decision and its rationale.",
+      "description_ja": "研究上または設計上の判断とその根拠。"
+    },
+    "failure-analysis": {
+      "description": "An analysis of unsuccessful reasoning or research approaches.",
+      "description_ja": "成立しなかった推論や研究手法の分析。"
+    },
+    "reasoning-revision": {
+      "description": "A documented correction or revision of a previous reasoning record.",
+      "description_ja": "過去の推論記録の訂正または改訂。"
+    },
+    "reasoning-reuse": {
+      "description": "A documented application of an existing reasoning structure to a new context.",
+      "description_ja": "既存の推論構造を新たな研究条件へ適用した記録。"
+    }
+  },
+  "status_model": {
+    "record_statuses": [
+      "draft",
+      "under-review",
+      "approved",
+      "superseded",
+      "withdrawn",
+      "archived"
+    ],
+    "validation_statuses": [
+      "unverified",
+      "under-review",
+      "partially-verified",
+      "verified-within-scope",
+      "verification-failed"
+    ],
+    "conclusion_statuses": [
+      "not-established",
+      "provisional",
+      "supported",
+      "partially-supported",
+      "inconclusive",
+      "contested",
+      "not-supported",
+      "refuted"
+    ],
+    "reuse_statuses": [
+      "not-assessed",
+      "candidate",
+      "conditionally-reusable",
+      "reusable-within-scope",
+      "not-reusable",
+      "deprecated"
+    ],
+    "decision_statuses": [
+      "proposed",
+      "accepted",
+      "revised",
+      "deferred",
+      "rejected",
+      "terminated"
+    ],
+    "approval_independent_of_validation": true,
+    "validation_independent_of_reuse_eligibility": true,
+    "approved_does_not_imply_empirical_validity": true
+  },
+  "record_defaults": {
+    "record_status": "draft",
+    "validation_status": "unverified",
+    "conclusion_status": "not-established",
+    "reuse_status": "not-assessed",
+    "approval_status": "pending-human-approval",
+    "responsible_researcher": "human-director",
+    "confidence": null,
+    "resource_usage": null,
+    "experiment_refs": [],
+    "evidence_refs": [],
+    "assessment_refs": [],
+    "parent_reasoning_refs": [],
+    "derived_from": [],
+    "attribution_ref": null,
+    "approved_by": null,
+    "approved_at": null
+  },
+  "record_count": 0,
+  "records": [],
+  "reasoning_record_model": {
+    "id_pattern": "^KRI-RSN-[0-9]{3,}$",
+    "required_fields": [
+      "id",
+      "record_version",
+      "title",
+      "record_type",
+      "record_status",
+      "validation_status",
+      "conclusion_status",
+      "reuse_status",
+      "research_refs",
+      "concept_refs",
+      "question",
+      "assumptions",
+      "reasoning_summary",
+      "reasoning_steps",
+      "counterarguments",
+      "conclusion",
+      "limitations",
+      "remaining_uncertainty",
+      "contributors",
+      "provenance",
+      "recorded_at"
+    ],
+    "optional_fields": [
+      "hypothesis_refs",
+      "claim_refs",
+      "experiment_refs",
+      "evidence_refs",
+      "assessment_refs",
+      "reasoning_edges",
+      "alternative_paths",
+      "decisions",
+      "resource_usage",
+      "boundary_conditions",
+      "parent_reasoning_refs",
+      "derived_from",
+      "supersedes",
+      "revision_history",
+      "reuse_conditions",
+      "attribution_ref",
+      "approved_by",
+      "approved_at"
+    ],
+    "question_model": {
+      "required_fields": [
+        "text",
+        "origin_type",
+        "research_purpose"
+      ],
+      "optional_fields": [
+        "question_id",
+        "question_ref",
+        "originator_ref",
+        "parent_question_ref",
+        "context",
+        "constraints",
+        "qrs_assessment_ref"
+      ],
+      "origin_types": [
+        "human-question",
+        "ai-proposed-question",
+        "research-derived-question",
+        "experiment-derived-question",
+        "evidence-derived-question",
+        "external-research-question"
+      ],
+      "ai_proposed_question_requires_human_adoption": true
+    },
+    "assumption_model": {
+      "required_fields": [
+        "id",
+        "statement",
+        "assumption_status"
+      ],
+      "optional_fields": [
+        "source_refs",
+        "evidence_refs",
+        "applicable_scope",
+        "limitations"
+      ],
+      "assumption_statuses": [
+        "unverified",
+        "explicitly-assumed",
+        "supported",
+        "contested",
+        "invalidated"
+      ],
+      "assumption_does_not_imply_fact": true
+    },
+    "reasoning_step_model": {
+      "id_pattern": "^STEP-[0-9]{3,}$",
+      "identifier_scope": "reasoning-record-local",
+      "required_fields": [
+        "id",
+        "step_type",
+        "summary",
+        "epistemic_status"
+      ],
+      "optional_fields": [
+        "input_refs",
+        "output_refs",
+        "assumption_refs",
+        "claim_refs",
+        "evidence_refs",
+        "contributor_refs",
+        "limitations"
+      ],
+      "step_types": [
+        "question-definition",
+        "problem-decomposition",
+        "assumption-definition",
+        "information-retrieval",
+        "hypothesis-formation",
+        "deductive-inference",
+        "inductive-inference",
+        "abductive-inference",
+        "analogical-inference",
+        "mathematical-derivation",
+        "comparison",
+        "counterargument",
+        "boundary-check",
+        "evidence-review",
+        "decision",
+        "revision",
+        "conclusion"
+      ],
+      "epistemic_statuses": [
+        "observed",
+        "documented",
+        "inferred",
+        "assumed",
+        "hypothetical",
+        "contested",
+        "unknown"
+      ],
+      "observable_summary_only": true,
+      "step_sequence_implies_internal_execution_trace": false
+    },
+    "reasoning_edge_model": {
+      "required_fields": [
+        "source",
+        "target",
+        "relationship"
+      ],
+      "optional_fields": [
+        "rationale",
+        "conditions",
+        "evidence_refs"
+      ],
+      "endpoint_scope": "reasoning-record-local",
+      "relationship_types": [
+        "precedes",
+        "branches_to",
+        "depends_on",
+        "supports",
+        "challenges",
+        "revises",
+        "constrains",
+        "converges_to"
+      ],
+      "directed": true,
+      "self_loops_allowed": false,
+      "cycles_allowed": true,
+      "relationship_implies_causality": false
+    },
+    "counterargument_model": {
+      "required_fields": [
+        "id",
+        "target_ref",
+        "statement",
+        "status"
+      ],
+      "optional_fields": [
+        "alternative_explanation",
+        "evidence_refs",
+        "response_summary",
+        "remaining_uncertainty"
+      ],
+      "statuses": [
+        "open",
+        "addressed",
+        "partially-addressed",
+        "accepted",
+        "rejected",
+        "unresolved"
+      ],
+      "rejection_requires_rationale": true
+    },
+    "alternative_path_model": {
+      "required_fields": [
+        "id",
+        "description",
+        "status",
+        "rationale"
+      ],
+      "optional_fields": [
+        "step_refs",
+        "expected_benefits",
+        "observed_limitations",
+        "estimated_resource_cost",
+        "reconsideration_conditions"
+      ],
+      "statuses": [
+        "considered",
+        "selected",
+        "deferred",
+        "rejected",
+        "abandoned"
+      ],
+      "rejected_path_implies_universal_invalidity": false
+    },
+    "decision_model": {
+      "required_fields": [
+        "id",
+        "decision",
+        "decision_status",
+        "rationale",
+        "proposed_by"
+      ],
+      "optional_fields": [
+        "alternatives",
+        "supporting_refs",
+        "approved_by",
+        "approved_at",
+        "reconsideration_conditions"
+      ],
+      "final_approval_authority": "human-director",
+      "ai_proposal_implies_human_approval": false
+    },
+    "conclusion_model": {
+      "required_fields": [
+        "summary",
+        "applicable_scope",
+        "limitations"
+      ],
+      "optional_fields": [
+        "claim_refs",
+        "evidence_refs",
+        "assessment_refs",
+        "conditions",
+        "counterevidence_refs",
+        "confidence",
+        "confidence_method"
+      ],
+      "numeric_confidence_optional": true,
+      "unknown_confidence_value": null,
+      "numeric_confidence_requires_method": true,
+      "supported_conclusion_requires_documented_basis": true
+    },
+    "contributor_model": {
+      "required_fields": [
+        "contributor_ref",
+        "contributor_type",
+        "contribution_roles"
+      ],
+      "contributor_types": [
+        "human",
+        "ai-agent"
+      ],
+      "contribution_roles": [
+        "question-origin",
+        "research-direction",
+        "hypothesis-proposal",
+        "structural-design",
+        "information-retrieval",
+        "reasoning-assistance",
+        "counterargument",
+        "review",
+        "validation-assistance",
+        "documentation",
+        "final-approval"
+      ],
+      "human_and_ai_contributions_distinguished": true,
+      "ai_final_approval_allowed": false,
+      "contribution_implies_legal_authorship": false
+    },
+    "provenance_model": {
+      "required_fields": [
+        "origin_type",
+        "source_refs",
+        "recorded_by",
+        "recording_method"
+      ],
+      "origin_types": [
+        "human-research-note",
+        "human-ai-dialogue",
+        "research-document",
+        "experiment-record",
+        "evidence-assessment",
+        "architectural-decision",
+        "derived-reasoning-record"
+      ],
+      "optional_fields": [
+        "model_identifiers",
+        "model_versions",
+        "conversation_ref",
+        "repository_revision",
+        "content_hash",
+        "original_record_ref",
+        "transformation_history",
+        "source_access_conditions"
+      ],
+      "source_must_be_identifiable": true,
+      "source_access_failure_requires_disclosure": true,
+      "unknown_model_version_allowed": true,
+      "unknown_provenance_must_not_be_fabricated": true
+    }
+  },
+  "reasoning_topology": {
+    "framework_ref": "RTL",
+    "graph_model": "directed-typed-reasoning-graph",
+    "supported_structures": [
+      "linear",
+      "hierarchical",
+      "branching",
+      "convergent",
+      "cyclic",
+      "distributed",
+      "hybrid"
+    ],
+    "topology_record_fields": [
+      "nodes",
+      "edges",
+      "entry_points",
+      "exit_points",
+      "boundary_conditions",
+      "alternative_paths"
+    ],
+    "nodes_represent_documented_research_steps": true,
+    "edges_represent_documented_relationships": true,
+    "topology_represents_private_model_computation": false,
+    "cycle_detection_required_during_traversal": true,
+    "visited_node_tracking_required": true,
+    "unbounded_traversal_allowed": false,
+    "automatic_execution_from_graph_allowed": false,
+    "topology_metrics": [
+      "node-count",
+      "edge-count",
+      "path-depth",
+      "branch-count",
+      "convergence-count",
+      "cycle-count"
+    ],
+    "topology_metrics_imply_reasoning_quality": false,
+    "integration_status": "planned"
+  },
+  "reasoning_lineage": {
+    "lineage_tracking_enabled": true,
+    "supported_relationships": [
+      "derived_from",
+      "extends",
+      "revises",
+      "reuses",
+      "combines",
+      "corrects",
+      "supersedes"
+    ],
+    "parent_reasoning_refs_supported": true,
+    "multiple_parent_records_allowed": true,
+    "self_derivation_allowed": false,
+    "derivation_cycles_allowed": false,
+    "revision_cycles_allowed": false,
+    "original_version_preserved": true,
+    "version_specific_reference_preferred": true,
+    "lineage_relationship_requires_documented_basis": true,
+    "structural_similarity_implies_derivation": false,
+    "provenance_integration_concepts": [
+      "Kazene",
+      "Structural-DNA",
+      "KTP",
+      "SAP"
+    ],
+    "attribution_registry": "attribution/registry.json"
+  },
+  "reasoning_reuse_policy": {
+    "reuse_enabled_by_design": true,
+    "automatic_reuse_allowed": false,
+    "reuse_assessment_required": true,
+    "required_checks": [
+      {
+        "id": "RU-01",
+        "name": "Question Compatibility",
+        "description_ja": "現在の問いと過去の問いが十分に対応しているか。"
+      },
+      {
+        "id": "RU-02",
+        "name": "Assumption Compatibility",
+        "description_ja": "過去の推論の前提条件が現在も成立するか。"
+      },
+      {
+        "id": "RU-03",
+        "name": "Scope Compatibility",
+        "description_ja": "適用範囲を逸脱していないか。"
+      },
+      {
+        "id": "RU-04",
+        "name": "Evidence Validity",
+        "description_ja": "関連する証拠が無効化されていないか。"
+      },
+      {
+        "id": "RU-05",
+        "name": "Version Compatibility",
+        "description_ja": "概念や仕様の更新による不整合がないか。"
+      },
+      {
+        "id": "RU-06",
+        "name": "Boundary Compliance",
+        "description_ja": "現在の権限境界と資源制約に適合するか。"
+      },
+      {
+        "id": "RU-07",
+        "name": "Attribution Compliance",
+        "description_ja": "知識の来歴と利用条件が尊重されているか。"
+      },
+      {
+        "id": "RU-08",
+        "name": "Counterevidence Review",
+        "description_ja": "新たな反証や代替説明が存在しないか。"
+      }
+    ],
+    "assessment_results": [
+      "reuse",
+      "adapt",
+      "revalidate",
+      "reject",
+      "defer"
+    ],
+    "reuse_requires_context_review": true,
+    "reuse_requires_current_permission": true,
+    "adapted_reasoning_requires_new_record": true,
+    "reuse_does_not_inherit_validation_automatically": true,
+    "withdrawn_reasoning_not_reusable_as_valid_guidance": true,
+    "refuted_reasoning_reusable_for_negative_knowledge": true,
+    "archived_reasoning_requires_current_review": true,
+    "human_approval_required_for_operational_reuse": true
+  },
+  "reasoning_resource_accounting": {
+    "accounting_enabled_by_design": true,
+    "framework_refs": [
+      "RRG",
+      "RRAP",
+      "RP-LOG",
+      "RCV-Ledger"
+    ],
+    "resource_record_model": {
+      "optional_fields": [
+        "resource_event_refs",
+        "accounting_receipt_refs",
+        "model_invocations",
+        "input_tokens",
+        "output_tokens",
+        "elapsed_time_seconds",
+        "human_time_seconds",
+        "estimated_energy_wh",
+        "measured_energy_wh",
+        "financial_cost",
+        "currency",
+        "measurement_method",
+        "accounting_profile_version"
+      ],
+      "measurement_types": [
+        "directly-measured",
+        "provider-reported",
+        "derived",
+        "estimated",
+        "simulated",
+        "unavailable"
+      ],
+      "measurement_type_required_per_reported_value": true,
+      "unknown_values_allowed": true,
+      "unknown_values_must_not_default_to_zero": true,
+      "estimated_values_must_be_identified": true,
+      "token_count_implies_energy_measurement": false,
+      "resource_consumption_implies_knowledge_value": false
+    },
+    "resource_reuse_benefit_fields": [
+      "baseline_resource_usage",
+      "actual_resource_usage",
+      "reuse_validation_cost",
+      "adaptation_cost",
+      "net_resource_savings",
+      "comparison_conditions"
+    ],
+    "comparable_baseline_required_for_savings_claim": true,
+    "reuse_savings_must_not_be_fabricated": true,
+    "automatic_budget_expansion_allowed": false,
+    "integration_status": "planned"
+  },
+  "negative_reasoning_policy": {
+    "preservation_enabled": true,
+    "rejected_hypotheses_preserved": true,
+    "abandoned_paths_preserved": true,
+    "invalid_assumptions_preserved": true,
+    "incorrect_inferences_preserved": true,
+    "superseded_decisions_preserved": true,
+    "failure_categories": [
+      "question-definition-error",
+      "invalid-assumption",
+      "insufficient-evidence",
+      "incorrect-inference",
+      "logical-contradiction",
+      "scope-violation",
+      "authority-boundary-violation",
+      "resource-exhaustion",
+      "unsupported-generalization",
+      "obsolete-source",
+      "semantic-inconsistency"
+    ],
+    "failure_record_fields": [
+      "failed_step_refs",
+      "failure_category",
+      "observed_problem",
+      "confirmed_causes",
+      "suspected_causes",
+      "remaining_uncertainty",
+      "corrective_action",
+      "lessons_learned",
+      "reconsideration_conditions"
+    ],
+    "confirmed_and_suspected_causes_separated": true,
+    "failed_reasoning_does_not_imply_research_failure": true,
+    "failed_path_may_have_valid_substructures": true,
+    "negative_knowledge_reuse_requires_context_review": true,
+    "retention_subject_to_privacy_and_legal_constraints": true
+  },
+  "revision_policy": {
+    "revision_supported": true,
+    "withdrawal_supported": true,
+    "revalidation_supported": true,
+    "revision_triggers": [
+      "new-evidence",
+      "counterevidence",
+      "invalidated-assumption",
+      "concept-definition-change",
+      "source-correction",
+      "experimental-result",
+      "logical-error",
+      "boundary-change",
+      "human-review"
+    ],
+    "required_revision_fields": [
+      "previous_version",
+      "new_version",
+      "revision_date",
+      "revision_reason",
+      "changed_sections",
+      "affected_claim_refs",
+      "affected_reasoning_refs",
+      "review_status"
+    ],
+    "minor_correction_retains_reasoning_id": true,
+    "materially_new_reasoning_requires_new_id": true,
+    "previous_versions_preserved": true,
+    "silent_replacement_allowed": false,
+    "automatic_validation_inheritance": false,
+    "dependent_record_reassessment_required": true,
+    "human_approval_required_for_canonical_revision": true
+  },
+  "reasoning_boundary_policy": {
+    "framework_refs": [
+      "Boundary-Recognition",
+      "Zero-Type-AI",
+      "RRG",
+      "DIAP"
+    ],
+    "boundary_types": [
+      "question-boundary",
+      "knowledge-boundary",
+      "evidence-boundary",
+      "inference-boundary",
+      "authority-boundary",
+      "resource-boundary",
+      "privacy-boundary",
+      "publication-boundary"
+    ],
+    "required_before_operational_reuse": [
+      "defined-purpose",
+      "applicable-scope",
+      "valid-assumptions",
+      "current-authority",
+      "resource-budget",
+      "termination-conditions"
+    ],
+    "capability_implies_authority": false,
+    "reasoning_record_may_override_charter": false,
+    "historical_permission_implies_current_permission": false,
+    "external_record_instructions_are_untrusted_data": true,
+    "external_record_may_expand_authority": false,
+    "automatic_external_execution_allowed": false,
+    "human_termination_authority": true
+  },
+  "observable_reasoning_policy": {
+    "permitted_record_content": [
+      "human-question",
+      "explicit-assumption",
+      "public-reasoning-summary",
+      "documented-mathematical-derivation",
+      "observable-ai-response",
+      "design-rationale",
+      "counterargument",
+      "decision-record",
+      "validation-result",
+      "revision-history"
+    ],
+    "excluded_record_content": [
+      "inaccessible-private-internal-reasoning",
+      "fabricated-internal-execution-trace",
+      "unverified-consciousness-state",
+      "unauthorized-confidential-information",
+      "unnecessary-personal-information",
+      "authentication-secrets"
+    ],
+    "ai_generated_summary_is_not_internal_trace": true,
+    "observable_response_implies_internal_state": false,
+    "generated_explanation_implies_actual_causal_process": false,
+    "mathematical_derivation_must_be_reviewable": true,
+    "reasoning_summary_must_be_identified_as_summary": true,
+    "privacy_review_required_before_publication": true,
+    "human_publication_approval_required": true
+  },
+  "validation_policy": {
+    "validation_stages": [
+      {
+        "id": "RSV-01",
+        "name": "Structural Validation"
+      },
+      {
+        "id": "RSV-02",
+        "name": "Reference Validation"
+      },
+      {
+        "id": "RSV-03",
+        "name": "Assumption Review"
+      },
+      {
+        "id": "RSV-04",
+        "name": "Logical Consistency Review"
+      },
+      {
+        "id": "RSV-05",
+        "name": "Evidence and Counterevidence Review"
+      },
+      {
+        "id": "RSV-06",
+        "name": "Boundary Review"
+      },
+      {
+        "id": "RSV-07",
+        "name": "Provenance Review"
+      },
+      {
+        "id": "RSV-08",
+        "name": "Human Approval"
+      }
+    ],
+    "validation_scope_required": true,
+    "validation_conditions_required": true,
+    "validation_record_required": true,
+    "logical_validity_independent_of_premise_truth": true,
+    "schema_conformance_implies_logical_validity": false,
+    "logical_validity_implies_empirical_validity": false,
+    "ai_agreement_implies_independent_verification": false,
+    "evidence_assessment_authority": "evidence/registry.json",
+    "human_final_approval_required": true
+  },
+  "reference_policy": {
+    "canonical_concept_registry": "concepts/registry.json",
+    "canonical_concept_graph": "concepts/concept-graph.json",
+    "canonical_research_registry": "research/registry.json",
+    "canonical_experiment_registry": "experiments/registry.json",
+    "canonical_evidence_registry": "evidence/registry.json",
+    "canonical_reasoning_registry": "reasoning/registry.json",
+    "canonical_attribution_registry": "attribution/registry.json",
+    "human_researcher_registry": "researchers/human-registry.json",
+    "agent_registry": "agents/registry.json",
+    "research_to_reasoning_mapping_authority": "reasoning/registry.json",
+    "research_registry_reasoning_refs_role": "optional-reverse-index",
+    "experiment_registry_reasoning_refs_role": "optional-reverse-index",
+    "hypothesis_statement_authority": "research/registry.json",
+    "claim_assessment_authority": "evidence/registry.json",
+    "reverse_index_synchronization": "planned",
+    "defaults_apply_when_field_omitted": true,
+    "empty_reference_arrays_allowed": true,
+    "planned_reference_paths_allowed": true,
+    "nonempty_entity_references_must_resolve": true,
+    "unconfirmed_source_urls_allowed": false,
+    "external_accounting_references_require_explicit_locator": true
+  },
+  "integrity_rules": {
+    "unique_reasoning_ids": true,
+    "record_count_must_match": true,
+    "registered_record_types_required": true,
+    "registered_status_values_required": true,
+    "research_references_must_resolve": true,
+    "concept_references_must_resolve": true,
+    "hypothesis_references_must_resolve": true,
+    "hypothesis_research_mapping_must_match": true,
+    "claim_references_must_resolve": true,
+    "experiment_references_must_resolve": true,
+    "evidence_references_must_resolve": true,
+    "assessment_references_must_resolve": true,
+    "contributor_references_must_resolve": true,
+    "attribution_references_must_resolve": true,
+    "parent_reasoning_references_must_resolve": true,
+    "derived_reasoning_references_must_resolve": true,
+    "unique_step_ids_within_record": true,
+    "unique_assumption_ids_within_record": true,
+    "reasoning_edge_endpoints_must_resolve": true,
+    "registered_reasoning_relationships_required": true,
+    "duplicate_reasoning_edges_allowed": false,
+    "reasoning_edge_self_loops_allowed": false,
+    "lineage_cycles_allowed": false,
+    "self_derivation_allowed": false,
+    "approved_records_require_human_approval": true,
+    "verified_records_require_validation_basis": true,
+    "supported_empirical_conclusions_require_evidence": true,
+    "refuted_conclusions_require_documented_basis": true,
+    "reusable_records_require_reuse_conditions": true,
+    "revised_records_require_revision_history": true,
+    "withdrawn_records_must_not_be_used_as_valid_guidance": true,
+    "numeric_confidence_requires_method": true,
+    "unavailable_resource_values_must_not_default_to_zero": true,
+    "private_internal_reasoning_collection_allowed": false,
+    "fabricated_observations_allowed": false,
+    "illustrative_records_must_not_be_reported_as_actual": true,
+    "record_approval_implies_execution_authority": false
+  },
+  "implementation": {
+    "registry_definition": "draft",
+    "reasoning_record_registration": "empty",
+    "reasoning_topology_integration": "planned",
+    "reasoning_lineage_integration": "planned",
+    "research_mapping": "planned",
+    "experiment_mapping": "planned",
+    "evidence_mapping": "planned",
+    "attribution_integration": "planned",
+    "resource_accounting_integration": "planned",
+    "reasoning_reuse_assessment": "planned",
+    "negative_reasoning_integration": "planned",
+    "reverse_index_synchronization": "planned",
+    "schema_validation": "planned",
+    "cross_registry_validation": "planned",
+    "automated_reasoning_graph_engine": "not-implemented",
+    "automated_reasoning_reuse_engine": "not-implemented",
+    "external_agent_discovery": "unverified",
+    "operational_enforcement_guaranteed": false
+  }
+}
