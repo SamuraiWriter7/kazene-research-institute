@@ -1,0 +1,741 @@
+{
+  "schema_version": "0.1.0",
+  "registry_id": "KRI-HUMAN-REGISTRY-001",
+  "institute_id": "kri-001",
+  "version": "0.1.0",
+  "registry_type": "human-researcher-registry",
+  "status": "draft",
+  "metadata": {
+    "name": "KRI Human Researcher Registry",
+    "name_ja": "Kazene研究所人間研究者登録簿",
+    "description": "Machine-readable registry defining human researchers, institutional roles, research responsibilities, authority boundaries, and human accountability.",
+    "maintainer": "human-director",
+    "created_at": "2026-12-13",
+    "last_updated": "2026-12-13",
+    "approval_status": "pending-human-approval",
+    "governing_document": "CHARTER.md",
+    "identity_manifest": "institute/identity.json",
+    "mission_manifest": "institute/mission.yaml",
+    "research_registry": "research/registry.json",
+    "agent_registry": "agents/registry.json",
+    "attribution_registry": "attribution/registry.json"
+  },
+  "registry_policy": {
+    "researcher_id_scope": "kri-local",
+    "researcher_ids_are_persistent": true,
+    "researcher_ids_reusable": false,
+    "human_authority_required": true,
+    "human_accountability_required": true,
+    "person_role_separation": true,
+    "multiple_roles_per_researcher_allowed": true,
+    "role_assignment_requires_human_approval": true,
+    "authority_expansion_requires_human_approval": true,
+    "public_display_name_allowed": true,
+    "legal_name_publication_required": false,
+    "personal_information_minimization": true,
+    "external_membership_requires_consent": true,
+    "registration_implies_employment": false,
+    "registration_implies_academic_qualification": false,
+    "registration_implies_external_affiliation": false,
+    "ai_agents_cannot_be_registered_as_humans": true,
+    "unknown_personal_information_must_not_be_fabricated": true
+  },
+  "status_model": {
+    "membership_statuses": [
+      "proposed",
+      "registered",
+      "active",
+      "inactive",
+      "suspended",
+      "withdrawn",
+      "archived"
+    ],
+    "activity_statuses": [
+      "unassessed",
+      "available",
+      "researching",
+      "resting",
+      "unavailable",
+      "on-leave"
+    ],
+    "approval_statuses": [
+      "pending-human-approval",
+      "approved",
+      "rejected",
+      "revoked"
+    ],
+    "membership_independent_of_activity": true,
+    "inactive_does_not_imply_membership_termination": true,
+    "continuous_activity_required": false
+  },
+  "role_definitions": [
+    {
+      "id": "ROLE-H001",
+      "name": "Research Director",
+      "name_ja": "研究所長",
+      "role_type": "governance",
+      "description": "Defines institutional direction and holds final research approval authority.",
+      "responsibilities": [
+        "mission-definition",
+        "research-direction",
+        "resource-allocation",
+        "authority-management",
+        "publication-approval",
+        "research-termination",
+        "institutional-accountability"
+      ],
+      "human_only": true,
+      "delegable_final_authority": false
+    },
+    {
+      "id": "ROLE-H002",
+      "name": "Structural Architect",
+      "name_ja": "構造設計者",
+      "role_type": "research-design",
+      "description": "Designs conceptual frameworks, reasoning architectures, protocols, and knowledge structures.",
+      "responsibilities": [
+        "concept-definition",
+        "architecture-design",
+        "protocol-design",
+        "structural-integration",
+        "design-boundary-definition"
+      ],
+      "human_only": true,
+      "ai_assistance_allowed": true
+    },
+    {
+      "id": "ROLE-H003",
+      "name": "Principal Researcher",
+      "name_ja": "主任研究者",
+      "role_type": "research",
+      "description": "Directs research questions, hypotheses, experiments, and interpretation of research findings.",
+      "responsibilities": [
+        "question-formation",
+        "hypothesis-selection",
+        "research-planning",
+        "experiment-approval",
+        "result-interpretation",
+        "research-quality-review"
+      ],
+      "human_only": true,
+      "ai_assistance_allowed": true
+    },
+    {
+      "id": "ROLE-H004",
+      "name": "Knowledge Steward",
+      "name_ja": "知識資産管理者",
+      "role_type": "knowledge-governance",
+      "description": "Maintains knowledge identity, provenance, attribution, and research asset integrity.",
+      "responsibilities": [
+        "knowledge-registration",
+        "provenance-review",
+        "attribution-review",
+        "version-management",
+        "access-policy-review",
+        "knowledge-preservation"
+      ],
+      "human_only": true,
+      "ai_assistance_allowed": true
+    },
+    {
+      "id": "ROLE-H005",
+      "name": "Research Reviewer",
+      "name_ja": "研究査読・検証担当者",
+      "role_type": "validation",
+      "description": "Reviews research methods, evidence, assumptions, limitations, and conclusions.",
+      "responsibilities": [
+        "methodological-review",
+        "evidence-review",
+        "counterargument-review",
+        "reproducibility-review",
+        "limitation-review"
+      ],
+      "human_only": true,
+      "ai_assistance_allowed": true,
+      "independence_required_for_independent_review": true
+    },
+    {
+      "id": "ROLE-H006",
+      "name": "Research Collaborator",
+      "name_ja": "共同研究者",
+      "role_type": "collaboration",
+      "description": "Contributes to explicitly authorized research projects.",
+      "responsibilities": [
+        "authorized-research-participation",
+        "knowledge-contribution",
+        "experiment-assistance",
+        "collaboration-documentation"
+      ],
+      "human_only": true,
+      "authority_scope": "assigned-research-projects"
+    },
+    {
+      "id": "ROLE-H007",
+      "name": "External Contributor",
+      "name_ja": "外部研究協力者",
+      "role_type": "external-contribution",
+      "description": "Provides limited research contributions without requiring institutional membership.",
+      "responsibilities": [
+        "authorized-contribution",
+        "feedback",
+        "external-knowledge-sharing"
+      ],
+      "human_only": true,
+      "institutional_membership_required": false,
+      "institutional_governance_authority": false
+    }
+  ],
+  "researcher_count": 1,
+  "researchers": [
+    {
+      "id": "human-director",
+      "display_name": "風の仙人",
+      "research_alias": "Kazene",
+      "entity_type": "human",
+      "registry_entry_version": "0.1.0",
+      "membership_type": "founding-researcher",
+      "membership_status": "registered",
+      "activity_status": "unassessed",
+      "approval_status": "pending-human-approval",
+      "registered_at": "2026-12-13",
+      "institutional_position": {
+        "title": "Founding Research Director",
+        "title_ja": "創設者・研究所長",
+        "organization": "Kazene Research Institute",
+        "legal_employment_status": "not-applicable",
+        "external_affiliations": []
+      },
+      "profile": {
+        "primary_role": "Structural Designer",
+        "primary_role_ja": "構造設計者",
+        "description": "An independent researcher and structural designer exploring human-AI co-intelligence, reasoning architectures, distributed knowledge, and sustainable intelligence systems.",
+        "description_ja": "人間とAIの共創知能、推論構造、分散知識および持続可能な知能システムを研究する独立型構造設計者。",
+        "research_approach": [
+          "structure-first-design",
+          "question-centered-research",
+          "human-ai-collaboration",
+          "concept-centered-knowledge-management",
+          "protocol-specification",
+          "incremental-validation",
+          "knowledge-circulation",
+          "resource-aware-research"
+        ]
+      },
+      "role_refs": [
+        "ROLE-H001",
+        "ROLE-H002",
+        "ROLE-H003",
+        "ROLE-H004"
+      ],
+      "research_domain_refs": [
+        "RD-001",
+        "RD-002",
+        "RD-003",
+        "RD-004",
+        "RD-005",
+        "RD-006"
+      ],
+      "research_refs": [
+        "KRI-RES-001",
+        "KRI-RES-002",
+        "KRI-RES-003",
+        "KRI-RES-004",
+        "KRI-RES-005",
+        "KRI-RES-006",
+        "KRI-RES-007",
+        "KRI-RES-008",
+        "KRI-RES-009",
+        "KRI-RES-010",
+        "KRI-RES-011",
+        "KRI-RES-012"
+      ],
+      "research_assignment_status": "proposed",
+      "research_interests": [
+        "reasoning-topology",
+        "hierarchical-reasoning",
+        "reasoning-dynamics",
+        "question-analysis",
+        "distributed-intelligence",
+        "reasoning-resource-governance",
+        "knowledge-provenance",
+        "structural-assets",
+        "knowledge-value-circulation",
+        "ai-boundary-recognition",
+        "ai-governance",
+        "sustainable-ai-civilization"
+      ],
+      "authority_profile_ref": "AUTH-H001",
+      "contribution_profile": {
+        "question_originator": true,
+        "concept_originator": true,
+        "structural_design": true,
+        "research_direction": true,
+        "human_review": true,
+        "final_approval": true,
+        "knowledge_stewardship": true
+      },
+      "publication_channels": [
+        {
+          "platform": "GitHub",
+          "purpose": "specifications-and-research-assets",
+          "url": null
+        },
+        {
+          "platform": "note",
+          "purpose": "research-articles-and-conceptual-discussions",
+          "url": null
+        },
+        {
+          "platform": "Hatena Blog",
+          "purpose": "technical-and-structural-publications",
+          "url": null
+        },
+        {
+          "platform": "Kindle",
+          "purpose": "systematized-research-publications",
+          "url": null
+        },
+        {
+          "platform": "Medium",
+          "purpose": "international-research-communication",
+          "url": null
+        }
+      ],
+      "source_refs": [],
+      "attribution_refs": [],
+      "public_identity": {
+        "display_name_public": true,
+        "research_alias_public": true,
+        "legal_name_required": false,
+        "personal_contact_required": false,
+        "private_identity_collection": false
+      }
+    }
+  ],
+  "authority_profiles": [
+    {
+      "id": "AUTH-H001",
+      "name": "Founding Director Authority",
+      "holder_ref": "human-director",
+      "authority_status": "proposed",
+      "scope": "institute-wide",
+      "authority_basis": [
+        "CHARTER.md",
+        "institute/identity.json",
+        "institute/mission.yaml"
+      ],
+      "permissions": {
+        "mission_definition": true,
+        "mission_amendment": true,
+        "charter_amendment": true,
+        "research_creation": true,
+        "research_approval": true,
+        "research_activation": true,
+        "research_suspension": true,
+        "research_termination": true,
+        "experiment_approval": true,
+        "resource_allocation": true,
+        "resource_budget_modification": true,
+        "agent_registration": true,
+        "agent_activation": true,
+        "agent_deactivation": true,
+        "agent_permission_assignment": true,
+        "agent_permission_revocation": true,
+        "concept_registration": true,
+        "evidence_review": true,
+        "research_result_approval": true,
+        "knowledge_publication": true,
+        "knowledge_withdrawal": true,
+        "access_policy_modification": true,
+        "external_collaboration_approval": true,
+        "institutional_structure_modification": true,
+        "emergency_termination": true
+      },
+      "constraints": [
+        "applicable-law",
+        "third-party-rights",
+        "contractual-obligations",
+        "research-integrity",
+        "privacy-and-confidentiality",
+        "resource-finiteness",
+        "research-ethics",
+        "documented-governance-procedures"
+      ],
+      "authority_profile_implies_external_legal_power": false,
+      "authority_profile_implies_unlimited_system_access": false,
+      "core_constant_changes_require_foundational_redefinition": true,
+      "final_accountability_retained_by_human": true
+    }
+  ],
+  "human_authority_policy": {
+    "final_authority_holder": "human-director",
+    "authority_model": "human-directed",
+    "ai_final_authority_allowed": false,
+    "ai_autonomous_authority_expansion_allowed": false,
+    "ai_autonomous_mission_change_allowed": false,
+    "ai_autonomous_charter_change_allowed": false,
+    "ai_autonomous_financial_commitment_allowed": false,
+    "ai_autonomous_external_publication_allowed": false,
+    "ai_autonomous_membership_approval_allowed": false,
+    "human_override_supported": true,
+    "human_emergency_termination_supported": true,
+    "human_approval_required_for": [
+      "research-activation",
+      "experiment-execution",
+      "resource-budget-expansion",
+      "agent-permission-expansion",
+      "external-publication",
+      "canonical-claim-validation",
+      "canonical-reasoning-approval",
+      "external-contract",
+      "financial-commitment",
+      "membership-admission",
+      "organizational-change",
+      "mission-amendment",
+      "charter-amendment"
+    ],
+    "human_absence_policy": {
+      "new_authorization_automatically_granted": false,
+      "authority_transferred_to_ai": false,
+      "new_external_commitment_allowed": false,
+      "new_research_activation_allowed": false,
+      "previously_authorized_bounded_activity_allowed": true,
+      "existing_authorization_must_remain_valid": true,
+      "default_action_when_authority_is_unclear": "defer"
+    }
+  },
+  "role_assignment_policy": {
+    "person_role_separation": true,
+    "multiple_roles_allowed": true,
+    "temporary_roles_supported": true,
+    "project_specific_roles_supported": true,
+    "role_assignment_requires_consent": true,
+    "role_assignment_requires_human_approval": true,
+    "role_revocation_supported": true,
+    "assignment_history_preserved": true,
+    "role_assignment_record_fields": [
+      "researcher_ref",
+      "role_ref",
+      "assignment_scope",
+      "assigned_by",
+      "assigned_at",
+      "approval_status",
+      "expiration_at",
+      "revocation_status"
+    ],
+    "unapproved_roles_grant_authority": false,
+    "expired_roles_grant_authority": false,
+    "revoked_roles_grant_authority": false,
+    "role_accumulation_implies_independent_review": false
+  },
+  "responsibility_model": {
+    "responsibility_domains": [
+      {
+        "id": "RESP-001",
+        "name": "Institutional Governance",
+        "accountable_role": "ROLE-H001"
+      },
+      {
+        "id": "RESP-002",
+        "name": "Structural Design",
+        "accountable_role": "ROLE-H002"
+      },
+      {
+        "id": "RESP-003",
+        "name": "Research Integrity",
+        "accountable_role": "ROLE-H003"
+      },
+      {
+        "id": "RESP-004",
+        "name": "Knowledge Stewardship",
+        "accountable_role": "ROLE-H004"
+      },
+      {
+        "id": "RESP-005",
+        "name": "Publication Approval",
+        "accountable_role": "ROLE-H001"
+      },
+      {
+        "id": "RESP-006",
+        "name": "AI Agent Authorization",
+        "accountable_role": "ROLE-H001"
+      },
+      {
+        "id": "RESP-007",
+        "name": "Research Resource Governance",
+        "accountable_role": "ROLE-H001"
+      }
+    ],
+    "responsibility_must_be_identifiable": true,
+    "responsibility_may_be_shared": true,
+    "ai_assistance_eliminates_human_accountability": false,
+    "delegated_task_implies_transferred_final_authority": false,
+    "internal_responsibility_implies_third_party_legal_liability": false
+  },
+  "independent_review_policy": {
+    "self_review_allowed": true,
+    "self_review_is_independent_review": false,
+    "ai_assisted_review_allowed": true,
+    "ai_assisted_review_is_automatically_independent": false,
+    "multiple_roles_held_by_same_person_are_independent": false,
+    "independent_human_review_status": "unavailable-within-initial-membership",
+    "external_review_supported": true,
+    "reviewer_conflict_of_interest_disclosure_required": true,
+    "independent_review_claim_requires_documented_basis": true,
+    "absence_of_independent_review_requires_disclosure": true,
+    "research_validation_status_must_reflect_review_limitations": true
+  },
+  "human_ai_collaboration": {
+    "collaboration_model": "human-directed-ai-assisted",
+    "human_functions": [
+      "question-origin",
+      "purpose-definition",
+      "value-judgment",
+      "research-direction",
+      "boundary-definition",
+      "resource-authorization",
+      "critical-review",
+      "final-decision",
+      "accountability"
+    ],
+    "ai_assisted_functions": [
+      "hypothesis-proposal",
+      "information-retrieval",
+      "reasoning-assistance",
+      "structural-design-assistance",
+      "counterargument-generation",
+      "document-review",
+      "validation-assistance",
+      "knowledge-organization",
+      "documentation"
+    ],
+    "human_and_ai_contributions_recorded_separately": true,
+    "ai_proposal_requires_human_adoption_when_applicable": true,
+    "ai_output_requires_contextual_review": true,
+    "ai_agreement_replaces_human_approval": false,
+    "ai_agent_has_independent_institutional_authority": false,
+    "agent_registry": "agents/registry.json",
+    "collaboration_policy": "agents/collaboration-policy.md"
+  },
+  "membership_policy": {
+    "initial_membership_model": "single-human-researcher",
+    "external_membership_enabled_by_design": true,
+    "external_membership_operational_status": "planned",
+    "membership_categories": [
+      "founding-researcher",
+      "internal-researcher",
+      "project-collaborator",
+      "external-contributor"
+    ],
+    "admission_requirements": [
+      "explicit-consent",
+      "mission-alignment",
+      "defined-research-role",
+      "defined-authority-boundary",
+      "research-integrity-agreement",
+      "human-director-approval"
+    ],
+    "academic_degree_mandatory": false,
+    "institutional_affiliation_mandatory": false,
+    "financial_contribution_mandatory": false,
+    "participation_fee_required_by_registry": false,
+    "continuous_participation_required": false,
+    "membership_implies_unrestricted_resource_access": false,
+    "membership_implies_employment_relationship": false,
+    "voluntary_withdrawal_supported": true,
+    "role_revocation_supported": true,
+    "contribution_history_preservation": true
+  },
+  "collaboration_policy": {
+    "default_external_collaboration_authorized": false,
+    "project_specific_collaboration_supported": true,
+    "temporary_collaboration_supported": true,
+    "external_contribution_without_membership_supported": true,
+    "required_collaboration_fields": [
+      "collaborator_ref",
+      "research_refs",
+      "purpose",
+      "assigned_roles",
+      "authorized_scope",
+      "resource_boundary",
+      "access_permissions",
+      "attribution_conditions",
+      "publication_conditions",
+      "termination_conditions",
+      "approval_record"
+    ],
+    "automatic_collaboration_activation_allowed": false,
+    "automatic_access_expansion_allowed": false,
+    "external_collaboration_implies_partnership": false,
+    "collaboration_end_requires_access_review": true
+  },
+  "human_resource_governance": {
+    "resource_model": "finite-human-resource",
+    "framework_refs": [
+      "Zero-Type-AI",
+      "RRG",
+      "RRAP"
+    ],
+    "human_resources": [
+      "time",
+      "attention",
+      "research-effort",
+      "decision-capacity",
+      "financial-resources"
+    ],
+    "human_time_is_finite": true,
+    "human_attention_is_finite": true,
+    "human_rest_respected": true,
+    "continuous_availability_required": false,
+    "continuous_ai_dialogue_required": false,
+    "minimum_publication_frequency_required": false,
+    "minimum_research_output_required": false,
+    "research_pause_allowed": true,
+    "research_resumption_allowed": true,
+    "research_termination_allowed": true,
+    "automatic_workload_expansion_allowed": false,
+    "ai_may_propose_additional_research": true,
+    "ai_may_assign_mandatory_human_work": false,
+    "researcher_availability_controls_new_task_assignment": true,
+    "personal_health_data_collection_required": false,
+    "human_wellbeing_scoring_required": false
+  },
+  "continuity_policy": {
+    "principle": "Continuity without Continuous Operation.",
+    "researcher_absence_supported": true,
+    "institutional_pause_supported": true,
+    "knowledge_assets_preserved_during_pause": true,
+    "research_identity_preserved_during_pause": true,
+    "continuous_agent_operation_required": false,
+    "human_absence_triggers_ai_successorship": false,
+    "automatic_transfer_of_human_authority_to_ai": false,
+    "succession_policy": {
+      "succession_supported_by_design": true,
+      "designated_successor_ref": null,
+      "succession_status": "undefined",
+      "human_authorization_required": true,
+      "documented_transfer_required": true,
+      "automatic_succession_allowed": false,
+      "ai_successor_allowed": false,
+      "absence_of_successor_default": "suspend-new-governance-decisions"
+    }
+  },
+  "attribution_policy": {
+    "canonical_attribution_registry": "attribution/registry.json",
+    "human_question_origin_tracking": true,
+    "concept_origin_tracking": true,
+    "structural_design_contribution_tracking": true,
+    "research_direction_tracking": true,
+    "human_review_tracking": true,
+    "final_approval_tracking": true,
+    "ai_assistance_tracking": true,
+    "contribution_requires_documented_basis": true,
+    "registration_implies_authorship_of_all_assets": false,
+    "institutional_role_implies_ownership_of_all_assets": false,
+    "contribution_record_implies_automatic_payment_obligation": false,
+    "legal_authorship_and_contribution_records_are_distinct": true,
+    "third_party_rights_respected": true
+  },
+  "privacy_policy": {
+    "privacy_model": "data-minimization",
+    "public_fields": [
+      "id",
+      "display_name",
+      "research_alias",
+      "entity_type",
+      "institutional_position",
+      "profile",
+      "role_refs",
+      "research_domain_refs",
+      "research_refs",
+      "research_interests",
+      "publication_channels"
+    ],
+    "excluded_personal_data": [
+      "private-legal-name",
+      "residential-address",
+      "private-phone-number",
+      "private-email-address",
+      "government-identifier",
+      "financial-account-information",
+      "authentication-credentials",
+      "medical-information",
+      "biometric-information",
+      "private-availability-schedule"
+    ],
+    "unnecessary_personal_information_collection_allowed": false,
+    "consent_required_before_publication": true,
+    "private_identity_disclosure_required": false,
+    "external_ai_access_expands_data_collection_authority": false,
+    "correction_supported": true,
+    "withdrawal_supported": true,
+    "retention_subject_to_privacy_and_legal_constraints": true
+  },
+  "reference_policy": {
+    "canonical_human_researcher_registry": "researchers/human-registry.json",
+    "canonical_agent_registry": "agents/registry.json",
+    "canonical_research_registry": "research/registry.json",
+    "canonical_reasoning_registry": "reasoning/registry.json",
+    "canonical_attribution_registry": "attribution/registry.json",
+    "research_domain_authority": "institute/identity.json",
+    "human_director_identifier": "human-director",
+    "researcher_id_namespace_separate_from_agent_ids": true,
+    "researcher_and_agent_ids_must_not_collide": true,
+    "human_identity_authority": "researchers/human-registry.json",
+    "ai_identity_authority": "agents/registry.json",
+    "research_responsibility_authority": "research/registry.json",
+    "asset_contribution_authority": "attribution/registry.json",
+    "empty_reference_arrays_allowed": true,
+    "unconfirmed_source_urls_allowed": false,
+    "unknown_publication_urls_allowed_as_null": true,
+    "planned_reference_paths_allowed": true
+  },
+  "integrity_rules": {
+    "unique_researcher_ids": true,
+    "unique_role_ids": true,
+    "unique_authority_profile_ids": true,
+    "researcher_count_must_match": true,
+    "human_director_reference_must_resolve": true,
+    "human_entity_type_required": true,
+    "role_references_must_resolve": true,
+    "research_domain_references_must_resolve": true,
+    "research_references_must_resolve": true,
+    "authority_profile_references_must_resolve": true,
+    "authority_holder_references_must_resolve": true,
+    "attribution_references_must_resolve": true,
+    "duplicate_role_references_allowed": false,
+    "duplicate_research_references_allowed": false,
+    "ai_agent_registration_as_human_allowed": false,
+    "approved_membership_requires_consent": true,
+    "active_authority_requires_human_approval": true,
+    "final_authority_must_be_human": true,
+    "human_absence_does_not_authorize_ai": true,
+    "human_approval_cannot_be_fabricated": true,
+    "unconfirmed_qualifications_must_not_be_fabricated": true,
+    "unconfirmed_affiliations_must_not_be_fabricated": true,
+    "unconfirmed_contributions_must_not_be_fabricated": true,
+    "external_membership_requires_explicit_approval": true,
+    "independent_review_requires_independence": true,
+    "unnecessary_personal_information_allowed": false,
+    "registry_entry_does_not_establish_legal_employment": true,
+    "registry_entry_does_not_establish_legal_ownership": true
+  },
+  "implementation": {
+    "registry_definition": "draft",
+    "founding_researcher_registration": "initial-draft",
+    "human_approval": "pending",
+    "role_definition": "initial-design",
+    "authority_profile_definition": "initial-design",
+    "research_assignment_mapping": "proposed",
+    "external_membership": "planned",
+    "independent_human_review": "not-established",
+    "agent_registry_integration": "planned",
+    "attribution_integration": "planned",
+    "resource_accounting_integration": "planned",
+    "schema_validation": "planned",
+    "cross_registry_validation": "planned",
+    "automated_authority_enforcement": "not-implemented",
+    "external_identity_verification": "not-performed",
+    "operational_enforcement_guaranteed": false
+  }
+}
