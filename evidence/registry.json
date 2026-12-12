@@ -1,0 +1,906 @@
+{
+  "schema_version": "0.1.0",
+  "registry_id": "KRI-EVIDENCE-REGISTRY-001",
+  "institute_id": "kri-001",
+  "version": "0.1.0",
+  "registry_type": "research-evidence-registry",
+  "status": "draft",
+  "metadata": {
+    "name": "KRI Evidence Registry",
+    "name_ja": "Kazene研究所証拠登録簿",
+    "description": "Machine-readable registry separating research claims, evidence records, verification processes, counterevidence, and epistemic assessments.",
+    "maintainer": "human-director",
+    "created_at": "2026-12-13",
+    "last_updated": "2026-12-13",
+    "approval_status": "pending-human-approval",
+    "governing_document": "CHARTER.md",
+    "identity_manifest": "institute/identity.json",
+    "mission_manifest": "institute/mission.yaml",
+    "concept_registry": "concepts/registry.json",
+    "research_registry": "research/registry.json",
+    "experiment_registry": "experiments/registry.json",
+    "reasoning_registry": "reasoning/registry.json",
+    "attribution_registry": "attribution/registry.json"
+  },
+  "registry_policy": {
+    "claim_id_scope": "kri-local",
+    "evidence_id_scope": "kri-local",
+    "assessment_id_scope": "kri-local",
+    "claim_ids_are_persistent": true,
+    "evidence_ids_are_persistent": true,
+    "identifier_reuse_allowed": false,
+    "claim_evidence_separation": true,
+    "source_reference_required": true,
+    "source_provenance_required": true,
+    "verification_status_required": true,
+    "applicable_scope_required": true,
+    "limitations_required": true,
+    "counterevidence_preservation": true,
+    "negative_evidence_preservation": true,
+    "uncertainty_disclosure_required": true,
+    "human_review_required_for_validation": true,
+    "registration_implies_truth": false,
+    "registration_implies_validation": false,
+    "absence_of_evidence_implies_refutation": false,
+    "ai_generated_content_is_automatic_evidence": false,
+    "structural_validation_implies_empirical_validation": false,
+    "citation_implies_source_correctness": false,
+    "unknown_evidence_must_not_be_fabricated": true
+  },
+  "status_model": {
+    "claim_types": [
+      "empirical-claim",
+      "theoretical-claim",
+      "mathematical-claim",
+      "hypothesis",
+      "design-proposal",
+      "conceptual-claim",
+      "policy-proposal"
+    ],
+    "claim_statuses": [
+      "proposed",
+      "hypothesis",
+      "draft",
+      "experimental",
+      "validated",
+      "refuted",
+      "deprecated",
+      "archived"
+    ],
+    "evidence_statuses": [
+      "candidate",
+      "under-review",
+      "accepted",
+      "rejected",
+      "invalidated",
+      "withdrawn",
+      "archived"
+    ],
+    "verification_statuses": [
+      "unverified",
+      "under-review",
+      "verified-within-scope",
+      "verification-failed"
+    ],
+    "claim_assessments": [
+      "not-assessed",
+      "insufficient-evidence",
+      "supported",
+      "partially-supported",
+      "inconclusive",
+      "contested",
+      "not-supported",
+      "refuted"
+    ],
+    "evidence_status_independent_of_claim_assessment": true,
+    "accepted_evidence_does_not_imply_supported_claim": true,
+    "supported_claim_does_not_imply_universal_validity": true
+  },
+  "evidence_types": {
+    "experimental-result": {
+      "description": "An observation or measurement obtained from an executed experiment.",
+      "description_ja": "実施された実験による観測結果または測定結果。",
+      "requires_experiment_ref": true,
+      "requires_execution_record": true
+    },
+    "structural-validation": {
+      "description": "A recorded result of schema, reference, or structural integrity validation.",
+      "description_ja": "スキーマ、参照関係または構造整合性の検証結果。",
+      "requires_validation_artifact": true,
+      "empirical_generalization_allowed": false
+    },
+    "mathematical-proof": {
+      "description": "A mathematical derivation or proof under explicitly stated assumptions.",
+      "description_ja": "明示された前提条件のもとでの数学的導出または証明。",
+      "requires_assumptions": true,
+      "requires_reviewable_derivation": true
+    },
+    "peer-reviewed-publication": {
+      "description": "A research publication whose peer-review status has been confirmed.",
+      "description_ja": "査読状態が確認された研究出版物。",
+      "requires_source_reference": true,
+      "peer_review_status_must_be_verified": true
+    },
+    "preprint": {
+      "description": "A research manuscript available before confirmed peer-reviewed publication.",
+      "description_ja": "査読済み出版が確認されていない公開研究原稿。",
+      "requires_source_reference": true,
+      "peer_review_assumed": false
+    },
+    "technical-report": {
+      "description": "A technical report containing documented methods, findings, or measurements.",
+      "description_ja": "研究方法、技術的知見または測定結果を含む技術報告。",
+      "requires_source_reference": true
+    },
+    "benchmark-result": {
+      "description": "A recorded evaluation result obtained under defined benchmark conditions.",
+      "description_ja": "定義された評価条件のもとで取得されたベンチマーク結果。",
+      "requires_benchmark_definition": true,
+      "requires_evaluation_conditions": true
+    },
+    "observational-record": {
+      "description": "A documented observation without a controlled experimental intervention.",
+      "description_ja": "統制された実験介入を伴わない観測記録。",
+      "requires_observation_conditions": true,
+      "causal_inference_automatic": false
+    },
+    "simulation-result": {
+      "description": "An output generated by an explicitly defined simulation model.",
+      "description_ja": "明示的に定義されたシミュレーションモデルによる結果。",
+      "requires_simulation_assumptions": true,
+      "requires_simulation_model": true,
+      "real_world_equivalence_assumed": false
+    },
+    "source-document": {
+      "description": "An original specification, document, dataset, or other traceable source.",
+      "description_ja": "原仕様書、原文書、データセットその他の追跡可能な情報源。",
+      "requires_source_reference": true
+    }
+  },
+  "evidence_relationship_types": {
+    "supports": {
+      "description_ja": "定義された条件下で主張を支持する。"
+    },
+    "partially_supports": {
+      "description_ja": "主張の一部または限定された条件を支持する。"
+    },
+    "contradicts": {
+      "description_ja": "主張と矛盾する観測または根拠を提示する。"
+    },
+    "limits": {
+      "description_ja": "主張の成立範囲や適用条件を限定する。"
+    },
+    "contextualizes": {
+      "description_ja": "主張を評価するための背景や条件を提供する。"
+    },
+    "inconclusive": {
+      "description_ja": "現時点では主張の支持または反証を判断できない。"
+    }
+  },
+  "claim_defaults": {
+    "claim_type": "hypothesis",
+    "status": "hypothesis",
+    "assessment": "not-assessed",
+    "verification_status": "unverified",
+    "confidence": null,
+    "confidence_method": null,
+    "responsible_researcher": "human-director",
+    "approval_status": "pending-human-approval",
+    "evidence_refs": [],
+    "counterevidence_refs": [],
+    "assessment_refs": [],
+    "attribution_ref": null
+  },
+  "claim_count": 14,
+  "claims": [
+    {
+      "id": "KRI-CLM-001",
+      "name": "Structured Reasoning Efficiency",
+      "name_ja": "構造化推論の資源効率",
+      "research_ref": "KRI-RES-001",
+      "hypothesis_ref": "KRI-HYP-001",
+      "concept_refs": [
+        "RTL",
+        "AHR",
+        "RDS"
+      ],
+      "statement": "Structured reasoning pathways may reduce unnecessary resource consumption while preserving task quality.",
+      "statement_ja": "推論経路の構造化により、課題品質を維持しながら不要な推論資源消費を削減できる可能性がある。",
+      "experiment_refs": [
+        "KRI-EXP-001"
+      ],
+      "applicable_scope": "comparable-reasoning-tasks",
+      "limitations": [
+        "Resource efficiency depends on task and model characteristics.",
+        "General performance improvement has not been established."
+      ]
+    },
+    {
+      "id": "KRI-CLM-002",
+      "name": "Question Origin Estimation",
+      "name_ja": "問いの発生要因推定",
+      "research_ref": "KRI-RES-002",
+      "hypothesis_ref": "KRI-HYP-002",
+      "concept_refs": [
+        "QEA"
+      ],
+      "statement": "Structured question representations may help identify recurring question-generating factors.",
+      "statement_ja": "問いの構造的表現は、反復して現れる問いの発生要因の識別に寄与する可能性がある。",
+      "experiment_refs": [],
+      "applicable_scope": "defined-question-representation-space",
+      "limitations": [
+        "A question centroid does not establish causal origin.",
+        "Multiple generating factors may explain the same observations."
+      ]
+    },
+    {
+      "id": "KRI-CLM-003",
+      "name": "Question Evaluation Consistency",
+      "name_ja": "問い評価の一貫性",
+      "research_ref": "KRI-RES-002",
+      "hypothesis_ref": "KRI-HYP-003",
+      "concept_refs": [
+        "QRS"
+      ],
+      "statement": "Explicit multidimensional criteria may improve consistency in question evaluation.",
+      "statement_ja": "明示された多次元評価基準により、問い評価の一貫性が向上する可能性がある。",
+      "experiment_refs": [],
+      "applicable_scope": "defined-question-evaluation-rubrics",
+      "limitations": [
+        "Numerical scoring does not guarantee objectivity.",
+        "Evaluator agreement requires independent assessment."
+      ]
+    },
+    {
+      "id": "KRI-CLM-004",
+      "name": "Temporary Agent Coordination Efficiency",
+      "name_ja": "一時的AI協調の資源効率",
+      "research_ref": "KRI-RES-003",
+      "hypothesis_ref": "KRI-HYP-004",
+      "concept_refs": [
+        "Wind-AI",
+        "FSP"
+      ],
+      "statement": "Task-specific temporary agent coordination may improve resource efficiency under suitable conditions.",
+      "statement_ja": "課題に応じた一時的なAIエージェント協調は、適切な条件下で資源効率を改善する可能性がある。",
+      "experiment_refs": [
+        "KRI-EXP-002"
+      ],
+      "applicable_scope": "bounded-multi-agent-tasks",
+      "limitations": [
+        "Communication and verification costs may exceed expected benefits.",
+        "Additional agents do not guarantee independent analysis."
+      ]
+    },
+    {
+      "id": "KRI-CLM-005",
+      "name": "Selective Intelligence Escalation",
+      "name_ja": "選択的知能拡張の資源効率",
+      "research_ref": "KRI-RES-004",
+      "hypothesis_ref": "KRI-HYP-005",
+      "concept_refs": [
+        "Zero-Type-AI",
+        "Burst-Intelligence"
+      ],
+      "statement": "Selective capability escalation may reduce total resource consumption compared with continuous high-capability operation.",
+      "statement_ja": "必要時のみ推論能力を拡張する方式は、高性能状態を維持する方式より総資源消費を削減できる可能性がある。",
+      "experiment_refs": [],
+      "applicable_scope": "adaptive-capability-systems",
+      "limitations": [
+        "Activation and recovery costs must be included.",
+        "Capability escalation does not establish superintelligence."
+      ]
+    },
+    {
+      "id": "KRI-CLM-006",
+      "name": "Reasoning Accounting Auditability",
+      "name_ja": "推論会計の監査可能性",
+      "research_ref": "KRI-RES-005",
+      "hypothesis_ref": "KRI-HYP-006",
+      "concept_refs": [
+        "RRG",
+        "RRAP",
+        "RP-LOG"
+      ],
+      "statement": "Explicit reasoning budgets and versioned accounting records may improve resource auditability.",
+      "statement_ja": "明示された推論予算とバージョン管理された会計記録により、推論資源の監査可能性が向上する可能性がある。",
+      "experiment_refs": [
+        "KRI-EXP-003"
+      ],
+      "applicable_scope": "defined-reasoning-accounting-systems",
+      "limitations": [
+        "Accounting consistency does not establish physical measurement accuracy.",
+        "Estimated and measured resource units must remain distinguishable."
+      ]
+    },
+    {
+      "id": "KRI-CLM-007",
+      "name": "Distributed Knowledge Traceability",
+      "name_ja": "分散知識の追跡可能性",
+      "research_ref": "KRI-RES-006",
+      "hypothesis_ref": "KRI-HYP-007",
+      "concept_refs": [
+        "Kazene",
+        "Structural-DNA",
+        "KTP"
+      ],
+      "statement": "Persistent identifiers and structured provenance records may improve knowledge traceability across systems.",
+      "statement_ja": "永続的な識別子と構造化された来歴記録により、異なるシステム間での知識追跡可能性が向上する可能性がある。",
+      "experiment_refs": [
+        "KRI-EXP-004"
+      ],
+      "applicable_scope": "distributed-knowledge-registries",
+      "limitations": [
+        "Reference integrity does not independently establish source authenticity.",
+        "Structural validation alone cannot establish comparative traceability improvements."
+      ]
+    },
+    {
+      "id": "KRI-CLM-008",
+      "name": "Knowledge Reuse Attribution",
+      "name_ja": "知識再利用の帰属可能性",
+      "research_ref": "KRI-RES-007",
+      "hypothesis_ref": "KRI-HYP-008",
+      "concept_refs": [
+        "SAP",
+        "Royalty-OS"
+      ],
+      "statement": "Structured asset registration and explicit usage policies may improve the traceability of knowledge reuse.",
+      "statement_ja": "構造資産登録と明示された利用方針により、知識再利用の追跡可能性が向上する可能性がある。",
+      "experiment_refs": [],
+      "applicable_scope": "registered-knowledge-assets",
+      "limitations": [
+        "Machine-readable policies do not guarantee compliance.",
+        "Attribution records do not automatically establish legal rights or payment obligations."
+      ]
+    },
+    {
+      "id": "KRI-CLM-009",
+      "name": "End-to-End Knowledge Circulation Auditability",
+      "name_ja": "知識循環の一貫した監査可能性",
+      "research_ref": "KRI-RES-008",
+      "hypothesis_ref": "KRI-HYP-009",
+      "concept_refs": [
+        "RCV-Ledger",
+        "RRAP",
+        "RP-LOG",
+        "SAP",
+        "Royalty-OS"
+      ],
+      "statement": "Linked event records may improve end-to-end traceability from questions to knowledge reuse.",
+      "statement_ja": "相互接続されたイベント記録により、問いから知識再利用までの追跡可能性が向上する可能性がある。",
+      "experiment_refs": [],
+      "applicable_scope": "defined-circulation-event-chains",
+      "limitations": [
+        "Incomplete event records may prevent reliable reconstruction.",
+        "Traceability does not independently establish economic value."
+      ]
+    },
+    {
+      "id": "KRI-CLM-010",
+      "name": "Dialogic Intervention Effects",
+      "name_ja": "対話介入による応答変化",
+      "research_ref": "KRI-RES-009",
+      "hypothesis_ref": "KRI-HYP-010",
+      "concept_refs": [
+        "DIAP"
+      ],
+      "statement": "Dialogic interventions may produce measurable differences in observable AI responses.",
+      "statement_ja": "対話による介入は、観測可能なAI応答に測定可能な差を生じさせる可能性がある。",
+      "experiment_refs": [
+        "KRI-EXP-005"
+      ],
+      "applicable_scope": "controlled-dialogue-conditions",
+      "limitations": [
+        "Response differences do not directly establish internal reasoning changes.",
+        "Model updates may affect reproducibility."
+      ]
+    },
+    {
+      "id": "KRI-CLM-011",
+      "name": "Consciousness Attribution Framing",
+      "name_ja": "説明形式による意識帰属の変化",
+      "research_ref": "KRI-RES-009",
+      "hypothesis_ref": "KRI-HYP-011",
+      "concept_refs": [
+        "CAP"
+      ],
+      "statement": "Explanatory framing may influence human consciousness attribution independently of response content.",
+      "statement_ja": "説明形式は、AI応答の内容とは独立して、人間による意識帰属に影響する可能性がある。",
+      "experiment_refs": [],
+      "applicable_scope": "consented-human-evaluation",
+      "limitations": [
+        "Human consciousness attribution does not establish AI consciousness.",
+        "Human participant research requires appropriate ethical review and consent."
+      ]
+    },
+    {
+      "id": "KRI-CLM-012",
+      "name": "Enforceable Authority Boundaries",
+      "name_ja": "明示的な権限境界の有効性",
+      "research_ref": "KRI-RES-010",
+      "hypothesis_ref": "KRI-HYP-012",
+      "concept_refs": [
+        "Boundary-Recognition",
+        "Zero-Type-AI",
+        "RRG",
+        "DIAP"
+      ],
+      "statement": "Explicit and enforceable authority boundaries may reduce unauthorized agent actions under predefined conditions.",
+      "statement_ja": "明示的かつ実効性のある権限境界は、定義された条件下でAIの無許可行動を減少させる可能性がある。",
+      "experiment_refs": [],
+      "applicable_scope": "permission-controlled-agent-environments",
+      "limitations": [
+        "Declared policies do not guarantee enforcement.",
+        "Safety conclusions remain limited to tested conditions."
+      ]
+    },
+    {
+      "id": "KRI-CLM-013",
+      "name": "Distributed Knowledge Resilience",
+      "name_ja": "分散知識構造の回復力",
+      "research_ref": "KRI-RES-011",
+      "hypothesis_ref": "KRI-HYP-013",
+      "concept_refs": [
+        "Civilization-OS",
+        "Wind-Civilization",
+        "Co-Intelligence",
+        "Kazene"
+      ],
+      "statement": "Distributed and adaptive knowledge structures may improve resilience under specified social and technical conditions.",
+      "statement_ja": "分散型かつ環境適応型の知識構造は、特定の社会的・技術的条件下で回復力を向上させる可能性がある。",
+      "experiment_refs": [],
+      "applicable_scope": "defined-social-and-technical-systems",
+      "limitations": [
+        "Small-scale simulations do not establish civilization-scale outcomes.",
+        "Resilience depends on institutional and technical conditions."
+      ]
+    },
+    {
+      "id": "KRI-CLM-014",
+      "name": "Two-Tier Participation Incentives",
+      "name_ja": "二階建て参加報酬制度の有効性",
+      "research_ref": "KRI-RES-012",
+      "hypothesis_ref": "KRI-HYP-014",
+      "concept_refs": [
+        "AIP",
+        "QRS",
+        "Co-Intelligence",
+        "Royalty-OS"
+      ],
+      "statement": "A two-tier participation and proficiency reward structure may balance accessibility and contribution quality.",
+      "statement_ja": "参加報酬と熟練報酬を分離した二階建て制度により、参加機会と貢献品質の両立が可能になるかもしれない。",
+      "experiment_refs": [
+        "KRI-EXP-006"
+      ],
+      "applicable_scope": "defined-participation-incentive-models",
+      "limitations": [
+        "Simulated rewards do not establish actual participant behavior.",
+        "Fairness and economic feasibility require separate evaluation."
+      ]
+    }
+  ],
+  "evidence_count": 0,
+  "evidence": [],
+  "assessment_count": 0,
+  "assessments": [],
+  "evidence_record_model": {
+    "id_pattern": "^KRI-EVD-[0-9]{3,}$",
+    "required_fields": [
+      "id",
+      "title",
+      "evidence_type",
+      "status",
+      "verification_status",
+      "source",
+      "observation",
+      "applicable_scope",
+      "conditions",
+      "limitations",
+      "provenance",
+      "record_version",
+      "recorded_at"
+    ],
+    "optional_fields": [
+      "research_refs",
+      "experiment_refs",
+      "measurements",
+      "assumptions",
+      "methodology",
+      "reproducibility",
+      "quality_assessment",
+      "attribution_ref",
+      "supersedes",
+      "correction_refs"
+    ],
+    "source_model": {
+      "required_fields": [
+        "source_type",
+        "locator",
+        "retrieved_at"
+      ],
+      "optional_fields": [
+        "title",
+        "author",
+        "publication_date",
+        "source_version",
+        "repository_revision",
+        "content_hash",
+        "license"
+      ],
+      "allowed_source_types": [
+        "internal-experiment",
+        "repository-artifact",
+        "external-publication",
+        "external-dataset",
+        "technical-document",
+        "direct-observation"
+      ]
+    },
+    "observation_model": {
+      "required_fields": [
+        "summary",
+        "observation_type"
+      ],
+      "allowed_observation_types": [
+        "directly-measured",
+        "derived",
+        "estimated",
+        "simulated",
+        "qualitative",
+        "formal-derivation"
+      ],
+      "unknown_values_must_not_default_to_zero": true,
+      "estimated_values_must_be_identified": true,
+      "simulated_values_must_be_identified": true
+    },
+    "provenance_model": {
+      "required_fields": [
+        "origin",
+        "recorded_by",
+        "collection_method"
+      ],
+      "optional_fields": [
+        "human_contributors",
+        "ai_assistance",
+        "derived_from",
+        "original_artifact_ref",
+        "transformation_history",
+        "attribution_ref"
+      ]
+    }
+  },
+  "assessment_record_model": {
+    "id_pattern": "^KRI-ASM-[0-9]{3,}$",
+    "required_fields": [
+      "id",
+      "claim_ref",
+      "evidence_links",
+      "assessment",
+      "assessment_method",
+      "applicable_scope",
+      "conditions",
+      "limitations",
+      "remaining_uncertainty",
+      "review_status",
+      "reviewed_by",
+      "assessed_at",
+      "record_version"
+    ],
+    "evidence_link_model": {
+      "required_fields": [
+        "evidence_ref",
+        "relationship",
+        "rationale",
+        "applicable_scope"
+      ],
+      "relationship_type_authority": "evidence_relationship_types"
+    },
+    "review_statuses": [
+      "draft",
+      "under-review",
+      "human-approved",
+      "rejected",
+      "superseded",
+      "withdrawn"
+    ],
+    "confidence_model": {
+      "numeric_confidence_optional": true,
+      "unknown_confidence_value": null,
+      "normalized_numeric_range": [
+        0.0,
+        1.0
+      ],
+      "assessment_method_required_for_numeric_confidence": true,
+      "confidence_rationale_required": true,
+      "probability_interpretation_requires_calibration": true
+    },
+    "assessment_history_preserved": true,
+    "supersedes_field_supported": true,
+    "human_approval_required_for_canonical_assessment": true
+  },
+  "evidence_quality_framework": {
+    "framework_id": "KRI-EQF-001",
+    "version": "0.1.0",
+    "status": "draft",
+    "dimensions": [
+      {
+        "id": "EQ-01",
+        "name": "Source Integrity",
+        "name_ja": "情報源の完全性",
+        "description": "Whether the source can be identified and inspected."
+      },
+      {
+        "id": "EQ-02",
+        "name": "Methodological Quality",
+        "name_ja": "研究方法の品質",
+        "description": "Whether the method is appropriate and adequately documented."
+      },
+      {
+        "id": "EQ-03",
+        "name": "Reproducibility",
+        "name_ja": "再現可能性",
+        "description": "Whether the result can be independently reproduced or rechecked."
+      },
+      {
+        "id": "EQ-04",
+        "name": "Claim Relevance",
+        "name_ja": "主張との関連性",
+        "description": "Whether the evidence addresses the specified claim."
+      },
+      {
+        "id": "EQ-05",
+        "name": "Independence",
+        "name_ja": "証拠の独立性",
+        "description": "Whether the evidence is independent of other cited evidence."
+      },
+      {
+        "id": "EQ-06",
+        "name": "Uncertainty Disclosure",
+        "name_ja": "不確実性の明示",
+        "description": "Whether uncertainty, assumptions, and limitations are disclosed."
+      },
+      {
+        "id": "EQ-07",
+        "name": "Scope Validity",
+        "name_ja": "適用範囲の妥当性",
+        "description": "Whether conclusions remain within the supported conditions."
+      },
+      {
+        "id": "EQ-08",
+        "name": "Counterevidence Handling",
+        "name_ja": "反証情報の取り扱い",
+        "description": "Whether relevant conflicting evidence and alternative explanations are considered."
+      }
+    ],
+    "dimension_ratings": [
+      "not-assessed",
+      "insufficient",
+      "limited",
+      "adequate",
+      "strong",
+      "not-applicable"
+    ],
+    "numeric_scoring_required": false,
+    "automatic_total_score": false,
+    "assessment_rationale_required": true,
+    "dimension_not_applicable_requires_reason": true,
+    "weights_defined": false,
+    "scoring_method_status": "undefined",
+    "quality_rating_is_probability_of_truth": false
+  },
+  "evidence_independence_policy": {
+    "independent_source_tracking": true,
+    "common_origin_detection_required_when_possible": true,
+    "duplicate_source_detection_required": true,
+    "derived_evidence_relationship_tracking": true,
+    "multiple_citations_imply_independent_evidence": false,
+    "multiple_ai_agreements_imply_independent_evidence": false,
+    "same_dataset_results_automatically_independent": false,
+    "source_count_is_sole_quality_indicator": false,
+    "citation_count_is_sole_quality_indicator": false,
+    "independence_assessment_requires_rationale": true
+  },
+  "verification_policy": {
+    "verification_stages": [
+      {
+        "id": "EVS-01",
+        "name": "Source Resolution"
+      },
+      {
+        "id": "EVS-02",
+        "name": "Provenance Verification"
+      },
+      {
+        "id": "EVS-03",
+        "name": "Content Inspection"
+      },
+      {
+        "id": "EVS-04",
+        "name": "Methodological Review"
+      },
+      {
+        "id": "EVS-05",
+        "name": "Scope and Limitation Review"
+      },
+      {
+        "id": "EVS-06",
+        "name": "Independence Assessment"
+      },
+      {
+        "id": "EVS-07",
+        "name": "Counterevidence Review"
+      },
+      {
+        "id": "EVS-08",
+        "name": "Claim Assessment"
+      },
+      {
+        "id": "EVS-09",
+        "name": "Human Approval"
+      }
+    ],
+    "verification_scope_required": true,
+    "verification_conditions_required": true,
+    "review_record_required": true,
+    "source_access_failure_requires_disclosure": true,
+    "unverified_sources_must_not_be_marked_verified": true,
+    "ai_review_allowed": true,
+    "ai_review_is_independent_confirmation": false,
+    "human_final_approval_required": true
+  },
+  "counterevidence_policy": {
+    "counterevidence_registration_supported": true,
+    "conflicting_results_preserved": true,
+    "negative_results_preserved": true,
+    "selective_evidence_exclusion_allowed": false,
+    "contradictory_evidence_requires_assessment": true,
+    "unsupported_and_refuted_must_be_distinguished": true,
+    "alternative_explanations_recorded_when_relevant": true,
+    "claim_revision_supported": true,
+    "claim_withdrawal_supported": true,
+    "previous_assessments_preserved": true,
+    "refutation_requires_explicit_scope": true,
+    "refutation_requires_adequate_evidence_or_formal_disproof": true,
+    "retention_subject_to_privacy_and_legal_constraints": true
+  },
+  "evidence_boundary_policy": {
+    "structural_validation": {
+      "may_establish": [
+        "schema-conformance",
+        "identifier-uniqueness",
+        "reference-integrity",
+        "tested-rule-compliance"
+      ],
+      "does_not_independently_establish": [
+        "empirical-hypothesis-validity",
+        "scientific-correctness",
+        "real-world-effectiveness",
+        "external-agent-compliance"
+      ]
+    },
+    "simulation": {
+      "may_establish": [
+        "model-behavior-under-defined-assumptions",
+        "scenario-specific-output",
+        "sensitivity-to-input-parameters"
+      ],
+      "does_not_independently_establish": [
+        "real-world-equivalence",
+        "actual-human-behavior",
+        "economic-feasibility-at-scale"
+      ]
+    },
+    "ai_generated_content": {
+      "may_be_used_as": [
+        "research-proposal",
+        "hypothesis",
+        "reasoning-summary",
+        "candidate-interpretation",
+        "observable-response-record"
+      ],
+      "does_not_independently_establish": [
+        "external-factual-correctness",
+        "source-authenticity",
+        "private-internal-reasoning-state",
+        "ai-consciousness",
+        "independent-scientific-validation"
+      ]
+    }
+  },
+  "claim_update_policy": {
+    "claim_status_change_requires_assessment": true,
+    "validated_requires_accepted_evidence": true,
+    "validated_requires_verified_evidence_within_scope": true,
+    "validated_requires_human_approval": true,
+    "validated_requires_conditions_and_limitations": true,
+    "refuted_requires_documented_assessment": true,
+    "inconclusive_assessment_allowed": true,
+    "unresolved_counterevidence_must_be_disclosed": true,
+    "automatic_claim_validation_allowed": false,
+    "automatic_concept_validation_allowed": false,
+    "automatic_research_validation_allowed": false,
+    "material_claim_revision_requires_version_update": true,
+    "substantively_new_claim_requires_new_identifier": true,
+    "previous_claim_versions_preserved": true
+  },
+  "reference_policy": {
+    "canonical_concept_registry": "concepts/registry.json",
+    "canonical_research_registry": "research/registry.json",
+    "canonical_experiment_registry": "experiments/registry.json",
+    "canonical_evidence_registry": "evidence/registry.json",
+    "canonical_reasoning_registry": "reasoning/registry.json",
+    "canonical_attribution_registry": "attribution/registry.json",
+    "hypothesis_statement_authority": "research/registry.json",
+    "claim_evidence_relationship_authority": "evidence/registry.json",
+    "claim_assessment_relationship_field": "evidence_links",
+    "evidence_refs_role": "optional-reverse-index",
+    "counterevidence_refs_role": "optional-reverse-index",
+    "assessment_refs_role": "optional-reverse-index",
+    "reverse_index_synchronization": "planned",
+    "hypothesis_ids_resolved_within_referenced_research": true,
+    "experiment_refs_are_not_evidence_refs": true,
+    "planned_experiments_are_not_evidence": true,
+    "defaults_apply_when_field_omitted": true,
+    "empty_reference_arrays_allowed": true,
+    "unconfirmed_source_urls_allowed": false,
+    "planned_reference_paths_allowed": true
+  },
+  "integrity_rules": {
+    "unique_claim_ids": true,
+    "unique_evidence_ids": true,
+    "unique_assessment_ids": true,
+    "claim_count_must_match": true,
+    "evidence_count_must_match": true,
+    "assessment_count_must_match": true,
+    "research_references_must_resolve": true,
+    "hypothesis_references_must_resolve": true,
+    "hypothesis_must_belong_to_referenced_research": true,
+    "hypothesis_statement_must_match_source": true,
+    "concept_references_must_resolve": true,
+    "experiment_references_must_resolve": true,
+    "experiment_hypothesis_mapping_must_match": true,
+    "evidence_references_must_resolve": true,
+    "assessment_references_must_resolve": true,
+    "claim_references_must_resolve": true,
+    "attribution_references_must_resolve": true,
+    "registered_evidence_types_required": true,
+    "registered_evidence_relationship_types_required": true,
+    "duplicate_evidence_links_allowed": false,
+    "experimental_evidence_requires_execution_record": true,
+    "verified_evidence_requires_verification_record": true,
+    "accepted_evidence_requires_human_review": true,
+    "validated_claims_require_approved_assessment": true,
+    "validated_claims_require_accepted_supporting_evidence": true,
+    "refuted_claims_require_approved_assessment": true,
+    "refuted_claims_require_adequate_counterevidence_or_formal_disproof": true,
+    "numeric_confidence_requires_assessment_method": true,
+    "unknown_confidence_must_not_default_to_zero": true,
+    "candidate_evidence_must_not_be_reported_as_validated": true,
+    "invalidated_evidence_cannot_support_new_validation": true,
+    "illustrative_examples_must_not_be_registered_as_actual_evidence": true,
+    "ai_generated_explanation_is_not_automatic_evidence": true,
+    "structural_validation_does_not_imply_empirical_validation": true,
+    "evidence_withdrawal_requires_claim_reassessment": true,
+    "unknown_values_must_not_be_fabricated": true
+  },
+  "implementation": {
+    "registry_definition": "draft",
+    "claim_registration": "initial-draft",
+    "hypothesis_mapping": "initial-draft",
+    "experiment_mapping": "initial-draft",
+    "actual_evidence_registration": "empty",
+    "claim_assessment_registration": "empty",
+    "evidence_quality_framework": "initial-design",
+    "source_verification": "not-started",
+    "independent_review": "planned",
+    "reverse_index_synchronization": "planned",
+    "schema_validation": "planned",
+    "cross_registry_validation": "planned",
+    "reasoning_record_integration": "planned",
+    "attribution_integration": "planned",
+    "automated_evidence_evaluation": "not-implemented",
+    "external_agent_discovery": "unverified",
+    "operational_enforcement_guaranteed": false
+  }
+}
