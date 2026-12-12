@@ -1,0 +1,795 @@
+{
+  "schema_version": "0.1.0",
+  "registry_id": "KRI-CONCEPT-REGISTRY-001",
+  "institute_id": "kri-001",
+  "version": "0.1.0",
+  "registry_type": "concept-registry",
+  "status": "draft",
+  "metadata": {
+    "name": "KRI Concept Registry",
+    "name_ja": "Kazene研究所概念登録簿",
+    "description": "Machine-readable registry of concepts within the Kazene Research Institute knowledge network.",
+    "maintainer": "human-director",
+    "created_at": "2026-12-13",
+    "last_updated": "2026-12-13",
+    "approval_status": "pending-human-approval",
+    "governing_document": "CHARTER.md",
+    "identity_manifest": "institute/identity.json",
+    "mission_manifest": "institute/mission.yaml",
+    "concept_graph": "concepts/concept-graph.json",
+    "research_registry": "research/registry.json",
+    "evidence_registry": "evidence/registry.json",
+    "attribution_registry": "attribution/registry.json"
+  },
+  "registry_policy": {
+    "concept_id_scope": "kri-local",
+    "concept_id_case_sensitive": true,
+    "concept_ids_are_persistent": true,
+    "concept_ids_reusable_after_deprecation": false,
+    "version_tracking_required": true,
+    "provenance_tracking_required": true,
+    "claim_evidence_separation": true,
+    "research_status_required": true,
+    "limitations_required": true,
+    "centralized_duplication_required": false,
+    "external_references_supported": true,
+    "ai_generated_content_is_automatic_evidence": false,
+    "registration_implies_validation": false,
+    "registration_implies_legal_ownership": false,
+    "human_approval_required": true
+  },
+  "status_model": {
+    "allowed_statuses": [
+      "proposed",
+      "hypothesis",
+      "draft",
+      "experimental",
+      "validated",
+      "refuted",
+      "deprecated",
+      "archived"
+    ],
+    "validated_requires_evidence": true,
+    "validated_requires_conditions": true,
+    "validated_requires_limitations": true
+  },
+  "concept_count": 25,
+  "concepts": [
+    {
+      "id": "RTL",
+      "name": "Reasoning Topology",
+      "name_ja": "推論トポロジー",
+      "domain_id": "RD-001",
+      "type": "reasoning-framework",
+      "registry_entry_version": "0.1.0",
+      "status": "draft",
+      "definition": "A framework for representing, analyzing, and optimizing the structural relationships of reasoning pathways.",
+      "definition_ja": "推論経路を構造的な関係として表現し、その分析と最適化を行う研究体系。",
+      "research_questions": [
+        "How does reasoning topology affect reasoning quality?",
+        "Can structural optimization reduce reasoning resource consumption?"
+      ],
+      "related_concepts": [
+        "AHR",
+        "RDS",
+        "RRG",
+        "FSP",
+        "Boundary-Recognition"
+      ],
+      "evidence_refs": [],
+      "research_refs": [],
+      "source_refs": [],
+      "limitations": [
+        "General improvements in reasoning efficiency remain unverified within this registry."
+      ],
+      "attribution_ref": null
+    },
+    {
+      "id": "AHR",
+      "name": "AHR",
+      "name_ja": "AHR階層推論",
+      "domain_id": "RD-001",
+      "type": "reasoning-framework",
+      "registry_entry_version": "0.1.0",
+      "status": "draft",
+      "definition": "A research framework for organizing reasoning into hierarchical structures and navigation pathways.",
+      "definition_ja": "推論を階層的な構造と探索経路に整理する研究体系。",
+      "research_questions": [
+        "Can hierarchical reasoning improve complex problem decomposition?",
+        "How should transitions between reasoning layers be controlled?"
+      ],
+      "related_concepts": [
+        "RTL",
+        "RRG",
+        "Boundary-Recognition"
+      ],
+      "evidence_refs": [],
+      "research_refs": [],
+      "source_refs": [],
+      "limitations": [
+        "The canonical definition and expansion of AHR require confirmation against its original specification."
+      ],
+      "attribution_ref": null
+    },
+    {
+      "id": "RDS",
+      "name": "Reasoning Dynamics System",
+      "name_ja": "推論力学システム",
+      "domain_id": "RD-001",
+      "type": "mathematical-model",
+      "registry_entry_version": "0.1.0",
+      "status": "hypothesis",
+      "definition": "A proposed model for representing reasoning as a changing state within a multidimensional space.",
+      "definition_ja": "推論を多次元空間における状態変化として記述するモデル。",
+      "research_questions": [
+        "Can reasoning state transitions be measured?",
+        "How do questions influence reasoning dynamics?"
+      ],
+      "related_concepts": [
+        "RTL",
+        "QEA",
+        "QRS"
+      ],
+      "evidence_refs": [],
+      "research_refs": [],
+      "source_refs": [],
+      "limitations": [
+        "State variables and measurement methods require operational validation."
+      ],
+      "attribution_ref": null
+    },
+    {
+      "id": "QEA",
+      "name": "Question Epicenter Analysis",
+      "name_ja": "問い震源解析",
+      "domain_id": "RD-001",
+      "type": "inverse-problem-framework",
+      "registry_entry_version": "0.1.0",
+      "status": "hypothesis",
+      "definition": "A proposed framework for estimating underlying question-generating factors from observed question distributions.",
+      "definition_ja": "観測された問いの分布から、問いを発生させた潜在的要因を推定する研究体系。",
+      "research_questions": [
+        "Can latent question-generating factors be estimated?",
+        "How can a question centroid be distinguished from its underlying cause?"
+      ],
+      "related_concepts": [
+        "QRS",
+        "RDS",
+        "RTL"
+      ],
+      "evidence_refs": [],
+      "research_refs": [],
+      "source_refs": [],
+      "limitations": [
+        "A statistical centroid does not establish a causal origin.",
+        "The inverse problem may be non-identifiable."
+      ],
+      "attribution_ref": null
+    },
+    {
+      "id": "QRS",
+      "name": "Question Rating System",
+      "name_ja": "問い評価システム",
+      "domain_id": "RD-001",
+      "type": "evaluation-framework",
+      "registry_entry_version": "0.1.0",
+      "status": "draft",
+      "definition": "A multidimensional framework for evaluating question quality using explicit criteria and supporting evidence.",
+      "definition_ja": "明示された複数の評価基準と評価根拠によって問いの品質を評価する体系。",
+      "research_questions": [
+        "Can question quality be evaluated consistently?",
+        "How can subjective evaluation bias be reduced?"
+      ],
+      "related_concepts": [
+        "QEA",
+        "RDS",
+        "AIP"
+      ],
+      "evidence_refs": [],
+      "research_refs": [],
+      "source_refs": [],
+      "limitations": [
+        "Numerical scores do not guarantee objectivity.",
+        "Inter-rater reliability requires validation."
+      ],
+      "attribution_ref": null
+    },
+    {
+      "id": "Wind-AI",
+      "name": "Wind AI Architecture",
+      "name_ja": "風型AIアーキテクチャ",
+      "domain_id": "RD-002",
+      "type": "ai-architecture",
+      "registry_entry_version": "0.1.0",
+      "status": "draft",
+      "definition": "An adaptive AI architecture based on flexible reasoning structures, distributed coordination, and temporary activation.",
+      "definition_ja": "柔軟な推論構造、分散協調および必要時の起動を基本とする環境適応型AI構造。",
+      "research_questions": [
+        "Can flexible AI structures improve environmental adaptation?",
+        "Can temporary activation reduce unnecessary resource consumption?"
+      ],
+      "related_concepts": [
+        "FSP",
+        "Zero-Type-AI",
+        "Burst-Intelligence",
+        "Wind-Civilization"
+      ],
+      "evidence_refs": [],
+      "research_refs": [],
+      "source_refs": [],
+      "limitations": [
+        "The wind analogy is a design metaphor rather than an established physical equivalence."
+      ],
+      "attribution_ref": null
+    },
+    {
+      "id": "FSP",
+      "name": "Fish Swarm Protocol",
+      "name_ja": "魚群協調プロトコル",
+      "domain_id": "RD-002",
+      "type": "coordination-protocol",
+      "registry_entry_version": "0.1.0",
+      "status": "draft",
+      "definition": "A proposed protocol for discovering, forming, coordinating, validating, and dissolving distributed AI agent groups.",
+      "definition_ja": "分散AIエージェント群の発見、編成、協調、検証および解散を管理するプロトコル。",
+      "research_questions": [
+        "Can temporary agent groups solve complex tasks efficiently?",
+        "What coordination rules reduce communication overhead?"
+      ],
+      "related_concepts": [
+        "Wind-AI",
+        "RTL",
+        "RRG",
+        "Burst-Intelligence"
+      ],
+      "evidence_refs": [],
+      "research_refs": [],
+      "source_refs": [],
+      "limitations": [
+        "Communication overhead and coordination failure require empirical evaluation."
+      ],
+      "attribution_ref": null
+    },
+    {
+      "id": "Zero-Type-AI",
+      "name": "Zero-Type AI",
+      "name_ja": "零式AI",
+      "domain_id": "RD-002",
+      "type": "design-philosophy",
+      "registry_entry_version": "0.1.0",
+      "status": "draft",
+      "definition": "An AI design philosophy prioritizing sufficient capability, finite resources, boundary recognition, and termination.",
+      "definition_ja": "知能の最大化ではなく、必要十分な能力、有限資源、境界認識および適切な停止を重視するAI設計思想。",
+      "research_questions": [
+        "How can sufficient intelligence be identified?",
+        "When should reasoning be terminated?"
+      ],
+      "related_concepts": [
+        "Wind-AI",
+        "RRG",
+        "RRAP",
+        "Burst-Intelligence",
+        "Boundary-Recognition"
+      ],
+      "evidence_refs": [],
+      "research_refs": [],
+      "source_refs": [],
+      "limitations": [
+        "Sufficiency depends on task requirements and evaluation criteria."
+      ],
+      "attribution_ref": null
+    },
+    {
+      "id": "Burst-Intelligence",
+      "name": "Burst Intelligence",
+      "name_ja": "瞬間的超知能",
+      "domain_id": "RD-002",
+      "type": "intelligence-scaling-hypothesis",
+      "registry_entry_version": "0.1.0",
+      "status": "hypothesis",
+      "definition": "A proposed model for temporarily increasing available reasoning capability and returning to a lower-resource operating state after task completion.",
+      "definition_ja": "必要時に推論能力を一時的に拡張し、任務終了後に低資源状態へ復帰する知能運用モデル。",
+      "research_questions": [
+        "When is temporary capability escalation beneficial?",
+        "How can escalation and recovery conditions be defined?"
+      ],
+      "related_concepts": [
+        "Zero-Type-AI",
+        "FSP",
+        "RRG",
+        "RRAP"
+      ],
+      "evidence_refs": [],
+      "research_refs": [],
+      "source_refs": [],
+      "limitations": [
+        "Temporary scaling does not establish the achievement of superintelligence.",
+        "Net resource savings depend on activation and coordination costs."
+      ],
+      "attribution_ref": null
+    },
+    {
+      "id": "RRG",
+      "name": "Reasoning Resource Governance",
+      "name_ja": "推論資源ガバナンス",
+      "domain_id": "RD-003",
+      "type": "governance-framework",
+      "registry_entry_version": "0.1.0",
+      "status": "draft",
+      "definition": "A governance framework for allocating, controlling, evaluating, and terminating the use of finite reasoning resources.",
+      "definition_ja": "有限の推論資源の配分、制御、評価および利用終了を管理する研究体系。",
+      "research_questions": [
+        "How should reasoning budgets be allocated?",
+        "Can reasoning quality be balanced against resource consumption?"
+      ],
+      "related_concepts": [
+        "RTL",
+        "RRAP",
+        "RP-LOG",
+        "Zero-Type-AI"
+      ],
+      "evidence_refs": [],
+      "research_refs": [],
+      "source_refs": [],
+      "limitations": [
+        "Resource metrics may not be directly comparable across different models."
+      ],
+      "attribution_ref": null
+    },
+    {
+      "id": "RRAP",
+      "name": "Reasoning Resource Accounting Protocol",
+      "name_ja": "推論資源会計プロトコル",
+      "domain_id": "RD-003",
+      "type": "accounting-protocol",
+      "registry_entry_version": "0.1.0",
+      "status": "draft",
+      "definition": "A protocol for recording and auditing reasoning resource events, calculation profiles, and accounting receipts.",
+      "definition_ja": "推論資源の利用イベント、計算方式および計算レシートを記録・監査する会計プロトコル。",
+      "research_questions": [
+        "Can reasoning consumption be represented in a common accounting format?",
+        "How can accounting calculations remain auditable?"
+      ],
+      "related_concepts": [
+        "RRG",
+        "RP-LOG",
+        "RCV-Ledger"
+      ],
+      "evidence_refs": [],
+      "research_refs": [],
+      "source_refs": [],
+      "limitations": [
+        "Estimated resource units must be distinguished from directly measured consumption."
+      ],
+      "attribution_ref": null
+    },
+    {
+      "id": "RP-LOG",
+      "name": "Reasoning Point Log",
+      "name_ja": "推論ポイント記録",
+      "domain_id": "RD-003",
+      "type": "accounting-record-model",
+      "registry_entry_version": "0.1.0",
+      "status": "draft",
+      "definition": "A structured record model for reasoning activities and their associated resource accounting events.",
+      "definition_ja": "推論活動と関連する推論資源会計イベントを構造化して記録するモデル。",
+      "research_questions": [
+        "Which reasoning events should be recorded?",
+        "How can accounting records be reused across systems?"
+      ],
+      "related_concepts": [
+        "RRAP",
+        "RRG",
+        "RCV-Ledger"
+      ],
+      "evidence_refs": [],
+      "research_refs": [],
+      "source_refs": [],
+      "limitations": [
+        "Logged events do not provide direct access to private model reasoning."
+      ],
+      "attribution_ref": null
+    },
+    {
+      "id": "Kazene",
+      "name": "Kazene",
+      "name_ja": "カゼネ",
+      "domain_id": "RD-004",
+      "type": "knowledge-network-framework",
+      "registry_entry_version": "0.1.0",
+      "status": "draft",
+      "definition": "A distributed knowledge framework emphasizing provenance, structural relationships, interoperability, and circulation.",
+      "definition_ja": "知識の来歴、構造的関係、相互運用性および循環を重視する分散型知識体系。",
+      "research_questions": [
+        "Can knowledge assets remain independently managed while being interconnected?",
+        "How can semantic integrity be preserved across knowledge transfers?"
+      ],
+      "related_concepts": [
+        "Structural-DNA",
+        "SAP",
+        "Royalty-OS",
+        "RCV-Ledger",
+        "KTP",
+        "Wind-Civilization"
+      ],
+      "evidence_refs": [],
+      "research_refs": [],
+      "source_refs": [],
+      "limitations": [
+        "Cross-platform interoperability and automated provenance tracking require implementation and validation."
+      ],
+      "attribution_ref": null
+    },
+    {
+      "id": "Structural-DNA",
+      "name": "Structural DNA",
+      "name_ja": "構造DNA",
+      "domain_id": "RD-004",
+      "type": "knowledge-description-model",
+      "registry_entry_version": "0.1.0",
+      "status": "draft",
+      "definition": "A structured description model for identifying knowledge assets, their characteristics, and their lineage.",
+      "definition_ja": "知識資産の識別、構造的特性および派生系譜を記述するモデル。",
+      "research_questions": [
+        "Can knowledge structures retain identifiable lineage across transformations?",
+        "Which structural properties should remain invariant?"
+      ],
+      "related_concepts": [
+        "Kazene",
+        "SAP",
+        "KTP"
+      ],
+      "evidence_refs": [],
+      "research_refs": [],
+      "source_refs": [],
+      "limitations": [
+        "Structural similarity does not independently establish derivation or authorship."
+      ],
+      "attribution_ref": null
+    },
+    {
+      "id": "SAP",
+      "name": "Structural Asset Protocol",
+      "name_ja": "構造資産プロトコル",
+      "domain_id": "RD-004",
+      "type": "asset-management-protocol",
+      "registry_entry_version": "0.1.0",
+      "status": "draft",
+      "definition": "A protocol for registering, describing, identifying, and connecting structural knowledge assets.",
+      "definition_ja": "構造化された知識資産の登録、記述、識別および接続を行うプロトコル。",
+      "research_questions": [
+        "Can structural assets be registered consistently?",
+        "How can derived assets retain verifiable provenance?"
+      ],
+      "related_concepts": [
+        "Kazene",
+        "Structural-DNA",
+        "Royalty-OS",
+        "RCV-Ledger"
+      ],
+      "evidence_refs": [],
+      "research_refs": [],
+      "source_refs": [],
+      "limitations": [
+        "Asset registration does not establish legal ownership or monetary value."
+      ],
+      "attribution_ref": null
+    },
+    {
+      "id": "Royalty-OS",
+      "name": "Kazene Royalty OS",
+      "name_ja": "印税OS",
+      "aliases": [
+        "Royalty OS",
+        "Imprint OS"
+      ],
+      "domain_id": "RD-004",
+      "type": "value-circulation-framework",
+      "registry_entry_version": "0.1.0",
+      "status": "draft",
+      "definition": "A framework for researching knowledge usage policies, attribution, reference tracking, and potential value circulation.",
+      "definition_ja": "知識の利用方針、来歴、参照記録および知識提供者への価値還流を研究する体系。",
+      "research_questions": [
+        "Can AI-mediated knowledge reuse be attributed reliably?",
+        "Under what conditions can value return to knowledge contributors?"
+      ],
+      "related_concepts": [
+        "Kazene",
+        "SAP",
+        "Structural-DNA",
+        "RCV-Ledger",
+        "KTP"
+      ],
+      "evidence_refs": [],
+      "research_refs": [],
+      "source_refs": [],
+      "limitations": [
+        "Machine-readable policies do not guarantee external compliance.",
+        "Knowledge references do not automatically create payment obligations."
+      ],
+      "attribution_ref": null
+    },
+    {
+      "id": "RCV-Ledger",
+      "name": "Reasoning-Circulation-Value Ledger",
+      "name_ja": "推論・循環・価値統合台帳",
+      "domain_id": "RD-004",
+      "type": "integrated-ledger-model",
+      "registry_entry_version": "0.1.0",
+      "status": "draft",
+      "definition": "An integrated ledger model connecting questions, reasoning resources, structural assets, attribution, reuse, and value circulation.",
+      "definition_ja": "問い、推論資源、構造資産、貢献記録、再利用および価値還流を接続する統合台帳。",
+      "research_questions": [
+        "Can reasoning consumption and knowledge creation be linked?",
+        "How can knowledge circulation remain auditable?"
+      ],
+      "related_concepts": [
+        "RRAP",
+        "RP-LOG",
+        "SAP",
+        "Royalty-OS",
+        "Kazene"
+      ],
+      "evidence_refs": [],
+      "research_refs": [],
+      "source_refs": [],
+      "limitations": [
+        "Accounting records do not independently establish economic value.",
+        "End-to-end integration remains unverified within this registry."
+      ],
+      "attribution_ref": null
+    },
+    {
+      "id": "KTP",
+      "name": "Knowledge Transit Passport",
+      "name_ja": "知識通過証明",
+      "domain_id": "RD-004",
+      "type": "provenance-record-model",
+      "registry_entry_version": "0.1.0",
+      "status": "draft",
+      "definition": "A proposed structured record for preserving provenance and usage information when knowledge moves between systems.",
+      "definition_ja": "知識が異なるシステム間を移動する際に、来歴と利用情報を保持する構造化記録。",
+      "research_questions": [
+        "Can knowledge provenance survive system boundaries?",
+        "How can transit records be independently verified?"
+      ],
+      "related_concepts": [
+        "Kazene",
+        "Structural-DNA",
+        "Royalty-OS"
+      ],
+      "evidence_refs": [],
+      "research_refs": [],
+      "source_refs": [],
+      "limitations": [
+        "Recorded provenance depends on the integrity of contributing systems."
+      ],
+      "attribution_ref": null
+    },
+    {
+      "id": "DIAP",
+      "name": "Dialogic Introspection Audit Protocol",
+      "name_ja": "対話的推論監査プロトコル",
+      "domain_id": "RD-005",
+      "type": "audit-protocol",
+      "registry_entry_version": "0.1.0",
+      "status": "draft",
+      "definition": "A research protocol for examining relationships between dialogic interventions and observable AI responses.",
+      "definition_ja": "対話による介入と観測可能なAI応答との関係を研究・監査するプロトコル。",
+      "research_questions": [
+        "How do human questions influence self-referential AI responses?",
+        "Can behavioral changes be distinguished from linguistic framing?"
+      ],
+      "related_concepts": [
+        "CAP",
+        "QRS",
+        "Boundary-Recognition",
+        "RTL"
+      ],
+      "evidence_refs": [],
+      "research_refs": [],
+      "source_refs": [],
+      "limitations": [
+        "Observable responses do not directly reveal inaccessible internal reasoning."
+      ],
+      "attribution_ref": null
+    },
+    {
+      "id": "CAP",
+      "name": "Consciousness Attribution Protocol",
+      "name_ja": "意識帰属プロトコル",
+      "domain_id": "RD-005",
+      "type": "experimental-research-protocol",
+      "registry_entry_version": "0.1.0",
+      "status": "draft",
+      "definition": "A proposed protocol for studying how humans attribute consciousness to AI-generated behavior and responses.",
+      "definition_ja": "人間がAIの応答や振る舞いに対して意識を帰属する過程を研究するプロトコル。",
+      "research_questions": [
+        "Which observable characteristics influence consciousness attribution?",
+        "How does explanatory framing affect human interpretation?"
+      ],
+      "related_concepts": [
+        "DIAP",
+        "Boundary-Recognition",
+        "Co-Intelligence"
+      ],
+      "evidence_refs": [],
+      "research_refs": [],
+      "source_refs": [],
+      "limitations": [
+        "Consciousness attribution is not evidence that AI possesses consciousness."
+      ],
+      "attribution_ref": null
+    },
+    {
+      "id": "Boundary-Recognition",
+      "name": "Boundary Recognition",
+      "name_ja": "境界認識",
+      "domain_id": "RD-005",
+      "type": "governance-principle",
+      "registry_entry_version": "0.1.0",
+      "status": "draft",
+      "definition": "A design principle for identifying and respecting the limits of reasoning, authority, knowledge, and resource use.",
+      "definition_ja": "推論、権限、知識および資源利用における限界と適用範囲を認識する設計原則。",
+      "research_questions": [
+        "How can AI reasoning boundaries be specified?",
+        "Can boundary recognition reduce unnecessary exploration and unauthorized actions?"
+      ],
+      "related_concepts": [
+        "RTL",
+        "DIAP",
+        "CAP",
+        "RRG",
+        "Zero-Type-AI"
+      ],
+      "evidence_refs": [],
+      "research_refs": [],
+      "source_refs": [],
+      "limitations": [
+        "Defined boundaries require effective enforcement and monitoring mechanisms."
+      ],
+      "attribution_ref": null
+    },
+    {
+      "id": "Civilization-OS",
+      "name": "Civilization OS",
+      "name_ja": "文明OS",
+      "domain_id": "RD-006",
+      "type": "civilization-framework",
+      "registry_entry_version": "0.1.0",
+      "status": "proposed",
+      "definition": "A conceptual framework for studying the structural coordination of knowledge, governance, resources, and value within an AI-enabled society.",
+      "definition_ja": "AIが存在する社会における知識、統治、資源および価値の構造的協調を研究する概念体系。",
+      "research_questions": [
+        "How can AI-enabled social systems remain sustainable?",
+        "Which governance structures support distributed participation?"
+      ],
+      "related_concepts": [
+        "Wind-Civilization",
+        "Co-Intelligence",
+        "AIP",
+        "RCV-Ledger",
+        "Kazene"
+      ],
+      "evidence_refs": [],
+      "research_refs": [],
+      "source_refs": [],
+      "limitations": [
+        "This is a conceptual framework rather than an operational civilization-scale system."
+      ],
+      "attribution_ref": null
+    },
+    {
+      "id": "Wind-Civilization",
+      "name": "Wind Civilization",
+      "name_ja": "風文明",
+      "domain_id": "RD-006",
+      "type": "civilization-philosophy",
+      "registry_entry_version": "0.1.0",
+      "status": "proposed",
+      "definition": "A social design philosophy emphasizing distributed structures, flexibility, circulation, and adaptation.",
+      "definition_ja": "分散構造、柔軟性、循環および環境適応を重視する文明設計思想。",
+      "research_questions": [
+        "Can decentralized social structures improve resilience?",
+        "How can flexibility coexist with stable governance?"
+      ],
+      "related_concepts": [
+        "Wind-AI",
+        "Civilization-OS",
+        "Kazene",
+        "Co-Intelligence"
+      ],
+      "evidence_refs": [],
+      "research_refs": [],
+      "source_refs": [],
+      "limitations": [
+        "The proposed social benefits require context-specific evaluation."
+      ],
+      "attribution_ref": null
+    },
+    {
+      "id": "Co-Intelligence",
+      "name": "Human-AI Co-Intelligence",
+      "name_ja": "人間・AI共創知能",
+      "domain_id": "RD-006",
+      "type": "collaborative-intelligence-framework",
+      "registry_entry_version": "0.1.0",
+      "status": "hypothesis",
+      "definition": "A research framework examining knowledge and problem-solving capabilities emerging from structured human-AI collaboration.",
+      "definition_ja": "人間とAIの構造的な協働によって形成される知識生成能力と問題解決能力を研究する体系。",
+      "research_questions": [
+        "Under what conditions does human-AI collaboration improve outcomes?",
+        "How can human authority be preserved during collaboration?"
+      ],
+      "related_concepts": [
+        "QRS",
+        "RTL",
+        "Kazene",
+        "Zero-Type-AI",
+        "AIP"
+      ],
+      "evidence_refs": [],
+      "research_refs": [],
+      "source_refs": [],
+      "limitations": [
+        "Collaboration does not guarantee performance improvements.",
+        "The registry does not claim exclusive ownership of the general concept of co-intelligence."
+      ],
+      "attribution_ref": null
+    },
+    {
+      "id": "AIP",
+      "name": "AI Participation Program",
+      "name_ja": "国民AI参加制度",
+      "domain_id": "RD-006",
+      "type": "social-policy-proposal",
+      "registry_entry_version": "0.1.0",
+      "status": "proposed",
+      "definition": "A proposed participation framework for encouraging public contributions to AI improvement through questions, feedback, and evaluation.",
+      "definition_ja": "問い、フィードバックおよび評価を通じたAI改善への市民参加を促進する制度構想。",
+      "research_questions": [
+        "Can participation incentives encourage broad public engagement?",
+        "How can contribution evaluation remain fair and accessible?"
+      ],
+      "related_concepts": [
+        "QRS",
+        "Co-Intelligence",
+        "Royalty-OS",
+        "Civilization-OS"
+      ],
+      "evidence_refs": [],
+      "research_refs": [],
+      "source_refs": [],
+      "limitations": [
+        "This is a policy proposal rather than an implemented public program.",
+        "Economic feasibility and incentive fairness require validation."
+      ],
+      "attribution_ref": null
+    }
+  ],
+  "integrity_rules": {
+    "unique_concept_ids": true,
+    "unique_domain_assignment_per_concept": true,
+    "related_concept_references_must_resolve": true,
+    "self_reference_allowed": false,
+    "duplicate_related_concepts_allowed": false,
+    "relationship_symmetry_required": false,
+    "relationship_implies_causality": false,
+    "evidence_references_must_resolve": true,
+    "research_references_must_resolve": true,
+    "validated_concepts_require_evidence": true,
+    "unknown_values_must_not_be_fabricated": true,
+    "deprecated_concepts_must_retain_ids": true
+  },
+  "implementation": {
+    "registry_definition": "draft",
+    "concept_registration": "initial-draft",
+    "external_source_binding": "planned",
+    "concept_graph_integration": "planned",
+    "research_registry_integration": "planned",
+    "evidence_integration": "planned",
+    "attribution_integration": "planned",
+    "schema_validation": "planned",
+    "external_agent_discovery": "unverified"
+  }
+}
