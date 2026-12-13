@@ -1,0 +1,104 @@
+name: KRI Structural Validation
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kri-validation-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: KRI Self-Validation Engine
+
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    env:
+      PYTHONUTF8: "1"
+      PYTHONUNBUFFERED: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install validation dependencies
+        run: |
+          python -m pip install \
+            "jsonschema==4.23.0" \
+            "PyYAML==6.0.2"
+
+      - name: Display validation environment
+        run: |
+          python --version
+          python -m pip show jsonschema PyYAML
+
+      - name: Check validator syntax
+        run: |
+          python -m py_compile scripts/validate.py
+
+      - name: Run KRI structural validation
+        shell: bash
+        run: |
+          set -o pipefail
+          python scripts/validate.py \
+            --root "$GITHUB_WORKSPACE" \
+            2>&1 | tee validation-report.txt
+
+      - name: Upload validation report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kri-validation-report
+          path: validation-report.txt
+          if-no-files-found: ignore
+          retention-days: 7
+
+      - name: Generate validation summary
+        if: always()
+        shell: bash
+        run: |
+          {
+            echo "# Kazene Research Institute"
+            echo ""
+            echo "## Structural Validation Report"
+            echo ""
+            echo "- Architecture Version: 0.1.0"
+            echo "- Validation Engine: KRI Self-Validation"
+            echo "- Commit: $GITHUB_SHA"
+            echo "- Job Status: ${{ job.status }}"
+            echo ""
+
+            if [ -f validation-report.txt ]; then
+              echo '```text'
+              tail -n 100 validation-report.txt
+              echo '```'
+            else
+              echo "Validation report unavailable."
+            fi
+
+            echo ""
+            echo "## Validation Scope"
+            echo ""
+            echo "- V1: Syntax Validation"
+            echo "- V2: JSON Schema Validation"
+            echo "- V3: Cross-Registry Reference Validation"
+            echo "- V4: Structural Policy Validation"
+            echo ""
+            echo "Structural validation does not establish scientific validity."
+            echo ""
+            echo "**Structure First. Self-Validation Second. Evolution Third.**"
+          } >> "$GITHUB_STEP_SUMMARY"
